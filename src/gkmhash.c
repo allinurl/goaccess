@@ -721,6 +721,11 @@ ht_insert_datamap (GModule module, uint32_t date, uint32_t key, const char *valu
   if (!hash)
     return -1;
 
+  /* Values are immutable: repeated requests must not allocate and discard
+   * another copy of a label that is already stored. */
+  if (kh_get (is32, hash, key) != kh_end (hash))
+    return -1;
+
   dupval = xstrdup (value);
   if ((ret = ins_is32 (hash, key, dupval)) == 0)
     cache_set_datamap (cache, ckey, dupval);

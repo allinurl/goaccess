@@ -90,6 +90,7 @@ static const GPanel paneling[] = {
   {MIME_TYPE       , add_root_to_holder , NULL} ,
   {TLS_TYPE        , add_tls_to_holder  , NULL} ,
   {UTM_CAMPAIGNS   , add_utm_to_holder  , NULL} ,
+  {IP_VERSION      , add_data_to_holder , NULL} ,
 };
 /* *INDENT-ON* */
 

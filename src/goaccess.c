@@ -147,6 +147,7 @@ static GScroll gscroll = {
      {0, 0, 0, 0, 0, NULL, 0}, /* MIME_TYPE */
      {0, 0, 0, 0, 0, NULL, 0}, /* TLS_TYPE */
      {0, 0, 0, 0, 0, NULL, 0}, /* UTM_CAMPAIGNS */
+     {0, 0, 0, 0, 0, NULL, 0}, /* IP_VERSION */
   },
   0,         /* current module */
   0,         /* main dashboard scroll */

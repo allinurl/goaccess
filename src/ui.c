@@ -89,6 +89,7 @@ static const GOutput outputting[] = {
   {MIME_TYPE       , 1 , 1 , 1 , 1 , 1 , 1 , 1 , 0 , 0 , 1 , 0 , 0} ,
   {TLS_TYPE        , 1 , 1 , 1 , 1 , 1 , 1 , 1 , 0 , 0 , 1 , 0 , 0} ,
   {UTM_CAMPAIGNS   , 1 , 1 , 1 , 1 , 1 , 1 , 1 , 0 , 0 , 1 , 1 , 1} ,
+  {IP_VERSION      , 1 , 1 , 1 , 1 , 1 , 1 , 1 , 0 , 0 , 1 , 0 , 0} ,
 };
 /* *INDENT-ON* */
 
@@ -316,6 +317,7 @@ module_to_label (GModule module) {
     MIME_TYPE_LABEL,
     TLS_TYPE_LABEL,
     UTM_CAMPAIGNS_LABEL,
+    IP_VERSION_LABEL,
   };
   return _(modules[module]);
 }
@@ -347,6 +349,7 @@ module_to_id (GModule module) {
     MIME_TYPE_ID,
     TLS_TYPE_ID,
     UTM_CAMPAIGNS_ID,
+    IP_VERSION_ID,
   };
   return _(modules[module]);
 }
@@ -378,6 +381,7 @@ module_to_head (GModule module) {
     MIME_TYPE_HEAD,
     TLS_TYPE_HEAD,
     UTM_CAMPAIGNS_HEAD,
+    IP_VERSION_HEAD,
   };
   if (!conf.ignore_crawlers)
     modules[VISITORS] = VISITORS_HEAD_BOTS;
@@ -412,6 +416,7 @@ module_to_desc (GModule module) {
     MIME_TYPE_DESC,
     TLS_TYPE_DESC,
     UTM_CAMPAIGNS_DESC,
+    IP_VERSION_DESC,
   };
   return _(modules[module]);
 }

@@ -141,6 +141,34 @@ get_continent_for_country (const char *country) {
 
 #endif
 
+/* Group a parsed client address by its family without allocating a key.
+ *
+ * On success, the family key is assigned and 0 is returned.
+ * On failure (a missing client address), 1 is returned. */
+static int
+gen_ip_version_key (GKeyData *kdata, GLogItem *logitem) {
+  static const char *const families[] = {
+    [TYPE_IPINV] = "Unknown",
+    [TYPE_IPV4] = "IPv4",
+    [TYPE_IPV6] = "IPv6",
+  };
+  int family = logitem->type_ip;
+
+  if (!logitem->host)
+    return 1;
+
+  /* Normal parsing already validated the address. With validation disabled,
+   * classify it here without rejecting hostnames or other non-IP tokens. */
+  if (family == TYPE_IPINV && conf.no_ip_validation)
+    invalid_ipaddr (logitem->host, &family);
+
+  kdata->data = families[family];
+  kdata->dhash = djb2 ((const unsigned char *) families[family]);
+  kdata->numdate = logitem->numdate;
+
+  return 0;
+}
+
 /* private prototypes */
 /* key/data generators for each module */
 
@@ -496,6 +524,21 @@ static const GParse paneling[] = {
     NULL,
     NULL,
     0, /* vkey_data */
+  }, {
+    IP_VERSION,
+    gen_ip_version_key,
+    insert_data,
+    NULL,
+    insert_hit,
+    insert_visitor,
+    insert_bw,
+    insert_cumts,
+    insert_maxts,
+    NULL,
+    NULL,
+    NULL,
+    /* Address family is fixed for a visitor, so no per-visitor set is needed. */
+    1, /* vkey_data */
   },
 };
 /* *INDENT-ON* */

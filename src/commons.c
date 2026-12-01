@@ -76,6 +76,7 @@ static const GEnum enum_modules[] = {
   {"MIME_TYPE"       , MIME_TYPE}       ,
   {"TLS_TYPE"        , TLS_TYPE}        ,
   {"UTM_CAMPAIGNS"   , UTM_CAMPAIGNS}   ,
+  {"IP_VERSION"      , IP_VERSION}      ,
 };
 /* *INDENT-ON* */
 

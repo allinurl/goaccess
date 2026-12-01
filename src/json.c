@@ -92,6 +92,7 @@ static const GPanel paneling[] = {
   {MIME_TYPE           , print_json_data , print_json_sub_items } ,
   {TLS_TYPE            , print_json_data , print_json_sub_items } ,
   {UTM_CAMPAIGNS       , print_json_data , print_json_sub_items } ,
+  {IP_VERSION          , print_json_data , NULL } ,
 
 };
 /* *INDENT-ON* */

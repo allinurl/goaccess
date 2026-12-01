@@ -91,6 +91,7 @@ static const GPanel paneling[] = {
   {MIME_TYPE       , print_csv_data} ,
   {TLS_TYPE        , print_csv_data} ,
   {UTM_CAMPAIGNS   , print_csv_data} ,
+  {IP_VERSION      , print_csv_data} ,
 };
 /* *INDENT-ON* */
 

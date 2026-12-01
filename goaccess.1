@@ -133,6 +133,21 @@ term. It also recognizes campaign ID, source platform, creative format, and
 marketing tactic parameters when present. Values are extracted from the
 requested URL and displayed as an expandable hierarchy.
 
+.IP "IP Version"
+This panel groups requests, visitors, and transferred bytes by the client
+address family recorded in the access log. IPv4-mapped IPv6 addresses are
+reported as IPv6, matching their logged address format. Non-IP host tokens
+accepted with --no-ip-validation appear as Unknown; valid IP addresses are
+still classified. Address anonymization does not change this classification.
+The panel works without geolocation databases and with the Hosts panel disabled.
+It stores at most three aggregate rows per retained day and does not create
+an additional per-visitor index.
+.IP
+Statistics cover records parsed while this panel is enabled. Older persisted
+databases do not contain this breakdown; reprocess the original logs into a
+new database directory for complete historical statistics. Normal persistence
+and --keep-last retention apply to new IP Version data.
+
 .P
 GoAccess panels can be reordered and their subitems expanded or collapsed from
 the terminal interface, keeping the most important metrics front and center.
@@ -956,6 +971,7 @@ Enable parsing and displaying the given panel.
   MIME_TYPE
   TLS_TYPE
   UTM_CAMPAIGNS
+  IP_VERSION
 .TP
 \fB\-\-fname-as-vhost=<regex>
 Use log filename(s) as virtual host(s). POSIX regex is passed to extract
@@ -1002,6 +1018,7 @@ Ignore parsing and displaying the given panel.
   MIME_TYPE
   TLS_TYPE
   UTM_CAMPAIGNS
+  IP_VERSION
 .TP
 \fB\-\-ignore-referrer=<referrer>
 Ignore referrers from being counted. Wildcards allowed. e.g.,

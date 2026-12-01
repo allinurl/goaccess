@@ -238,6 +238,7 @@
   N_("Medium > Source > Campaign > Content > Term with optional campaign attributes")
 #define UTM_CAMPAIGNS_LABEL           \
   N_("UTM Campaigns")
+
 #define UTM_MEDIUM_NOT_SET            \
   N_("(utm_medium not set)")
 #define UTM_SOURCE_NOT_SET            \
@@ -248,6 +249,13 @@
   N_("(utm_content not set)")
 #define UTM_TERM_NOT_SET              \
   N_("(utm_term not set)")
+
+#define IP_VERSION_HEAD               \
+  N_("IP Version")
+#define IP_VERSION_DESC               \
+  N_("Client address family from the access log")
+#define IP_VERSION_LABEL              \
+  N_("IP Version")
 
 /* Find Labels */
 #define CISENSITIVE                    \

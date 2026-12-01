@@ -62,6 +62,7 @@
 #define MIME_TYPE_ID       "mime_type"
 #define TLS_TYPE_ID        "tls_type"
 #define UTM_CAMPAIGNS_ID   "utm_campaigns"
+#define IP_VERSION_ID      "ip_version"
 
 /* Overall Statistics CSV/JSON Keys */
 #define OVERALL_STARTDATE     "start_date"
