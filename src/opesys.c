@@ -29,7 +29,9 @@
  */
 
 #include <errno.h>
+#include <limits.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -40,8 +42,20 @@
 #include "util.h"
 #include "xmalloc.h"
 
-/* ###NOTE: The size of the list is proportional to the run time,
- * which makes this pretty slow */
+/* Safari and iOS share version numbers from this release onward, which is also
+ * when Safari froze the iOS version reported in its user agent. */
+#define IOS_FROZEN_UA_MAJOR 26
+/* Separates an iOS device keyword from its version, e.g., "iPhone OS 18_7". */
+#define IOS_OS_TOKEN " OS "
+/* Precedes the Safari release in a user agent, e.g., "Version/26.1". */
+#define SAFARI_VERSION_TOKEN "Version/"
+
+/* Fold bytes into one word to rule out absent initials. Collisions only cause
+ * an extra substring search; they can never discard an actual OS match. */
+#define OS_CHAR_BIT(c) (UINT64_C (1) << ((unsigned char) (c) & (sizeof (uint64_t) * CHAR_BIT - 1)))
+/* Short agents often lack an OS. For longer browser agents, libc substring
+ * searches and early rule matches are cheaper than collecting every byte. */
+#define OS_CHAR_FILTER_MAX 64
 
 /* {"search string", "belongs to"} */
 static const char *const os[][2] = {
@@ -120,6 +134,11 @@ static const char *const os[][2] = {
   {"DragonFly", "BSD"},
 
   {"PlayStation", "BSD"},
+
+  /* HarmonyOS NEXT drops the Android token that earlier, Android-based
+   * HarmonyOS releases send, so those still match "Android" above. */
+  {"OpenHarmony", "HarmonyOS"},
+  {"HarmonyOS", "HarmonyOS"},
 
   {"CrOS", "Chrome OS"},
   {"Linux", "Linux"},
@@ -238,15 +257,34 @@ get_real_win (const char *win) {
   return NULL;
 }
 
+/* Extract the leading major version from a version string, e.g., "26.1",
+ * accepting only the given terminators right after the major number.
+ *
+ * On success, the positive major version is returned.
+ * On failure, 0 is returned. */
+static long
+parse_major_version (const char *version, const char *terminators) {
+  char *end = NULL;
+  long major = 0;
+
+  errno = 0;
+  major = strtol (version, &end, 10);
+  if (errno || end == version || major <= 0)
+    return 0;
+
+  if (*end != '\0' && strchr (terminators, *end) == NULL)
+    return 0;
+
+  return major;
+}
+
 /* Extract the leading major version from a macOS user-agent token.
  *
  * On success, the positive major version is returned.
  * On failure, 0 is returned. */
 static long
 get_mac_os_major (const char *osx) {
-  char *end = NULL;
   const char *version = NULL;
-  long major = 0;
 
   if (!strncmp (osx, "OS X ", 5))
     version = osx + 5;
@@ -256,12 +294,7 @@ get_mac_os_major (const char *osx) {
   if (!version)
     return 0;
 
-  errno = 0;
-  major = strtol (version, &end, 10);
-  if (errno || end == version || (*end != '.' && *end != '\0') || major <= 0)
-    return 0;
-
-  return major;
+  return parse_major_version (version, ".");
 }
 
 /* Get the Mac OS X code name (if applicable).
@@ -346,16 +379,58 @@ parse_others (char *agent, int spaces) {
   return agent;
 }
 
-/* Parse iOS string including version number.
+/* Find the Safari release that stands in for a frozen iOS version, given the
+ * reported iOS version and the user-agent text that follows it.
+ *
+ * On success, a pointer to the Safari release is returned.
+ * On failure, NULL is returned. */
+static const char *
+find_frozen_ios_version (const char *ios_version, const char *rest) {
+  const char *safari = NULL;
+
+  if ((safari = strstr (rest, SAFARI_VERSION_TOKEN)) == NULL)
+    return NULL;
+
+  safari += strlen (SAFARI_VERSION_TOKEN);
+  if (parse_major_version (safari, ". ") < IOS_FROZEN_UA_MAJOR)
+    return NULL;
+
+  /* A version at or past the freeze is the real release, e.g., a browser other
+   * than Safari that still reports it. */
+  if (parse_major_version (ios_version, "_. ") >= IOS_FROZEN_UA_MAJOR)
+    return NULL;
+
+  return safari;
+}
+
+/* Rewrite an iOS token in place as the matched keyword followed by the given
+ * version, e.g., "iPhone OS 26.1".
+ *
+ * On success, the rewritten token is returned. */
+static char *
+set_ios_version (char *agent, int tlen, const char *version) {
+  size_t token_len = strlen (IOS_OS_TOKEN), version_len = strcspn (version, " ;)");
+
+  memcpy (agent + tlen, IOS_OS_TOKEN, token_len);
+  /* The version lies further along the same buffer, so the copy may overlap. */
+  memmove (agent + tlen + token_len, version, version_len);
+  agent[tlen + token_len + version_len] = '\0';
+
+  return agent;
+}
+
+/* Parse iOS string including version number, using the Safari release when
+ * Safari reports a frozen iOS version and real OS names are requested.
  *
  * On error, the matching token is returned (no version).
  * On success, the parsed iOS is returned. */
 static char *
 parse_ios (char *agent, int tlen) {
   char *p = NULL, *q = NULL;
+  const char *safari = NULL;
   ptrdiff_t offset;
 
-  if ((p = strstr (agent, " OS ")) == NULL)
+  if ((p = strstr (agent, IOS_OS_TOKEN)) == NULL)
     goto out;
 
   if ((offset = p - agent) <= 0)
@@ -363,6 +438,9 @@ parse_ios (char *agent, int tlen) {
 
   if ((q = strstr (p, " like Mac")) == NULL)
     goto out;
+
+  if (conf.real_os && (safari = find_frozen_ios_version (p + strlen (IOS_OS_TOKEN), q)))
+    return set_ios_version (agent, tlen, safari);
 
   *q = 0;
   /* Move the version suffix to sit immediately after the matched keyword. */
@@ -399,12 +477,13 @@ parse_osx (char *agent) {
   return agent;
 }
 
-/* Parse an Android string.
+/* Parse an OS name and version up to the end of its user-agent section, e.g.,
+ * "Android 14" or "OpenHarmony 5.0".
  *
  * On error, the given name is returned.
- * On success, the parsed Android is returned. */
+ * On success, the parsed OS name and version is returned. */
 static char *
-parse_android (char *agent) {
+parse_os_token (char *agent) {
   char *p;
   p = agent;
   /* assume the following chars are within the given agent */
@@ -433,11 +512,14 @@ parse_os (char *str, char *tkn, char *os_type, int idx) {
   /* Android */
   if ((strstr (rule, "Android")) != NULL) {
     reduced_android = strstr (tkn, "Android 10; K") != NULL;
-    tkn = parse_android (tkn);
+    tkn = parse_os_token (tkn);
     if (conf.real_os && reduced_android)
       return alloc_string ("Android 10+");
     return conf.real_os ? get_real_android (tkn) : xstrdup (tkn);
   }
+  /* HarmonyOS */
+  if ((strstr (rule, "Harmony")) != NULL)
+    return xstrdup (parse_os_token (tkn));
   /* iOS */
   if ((strstr (rule, "CFNetwork")) != NULL) {
     if ((b = strchr (str, ' ')))
@@ -475,7 +557,7 @@ find_os_match (char *str, const char *rule) {
   char *match = NULL;
 
   match = strstr (str, rule);
-  if (strcmp (rule, "iOS"))
+  if (!match || strcmp (rule, "iOS"))
     return match;
 
   while (match && match != str && match[-1] != ' ' && match[-1] != '(' && match[-1] != ';')
@@ -484,26 +566,67 @@ find_os_match (char *str, const char *rule) {
   return match;
 }
 
-/* Given a user agent, determine the operating system used.
+/* Normalize plus-separated agents and collect short agents' rule-filter bytes.
  *
- * ###NOTE: The size of the list is proportional to the run time,
- * which makes this pretty slow
+ * On success, the character-presence mask is returned, or all bits for a
+ * long agent.
+ * For an empty agent, 0 is returned. */
+static uint64_t
+normalize_os_agent (char *str) {
+  uint64_t chars = 0;
+
+  if (strlen (str) > OS_CHAR_FILTER_MAX) {
+    char_replace (str, '+', ' ');
+    return UINT64_MAX;
+  }
+
+  for (; *str; str++) {
+    if (*str == '+')
+      *str = ' ';
+    chars |= OS_CHAR_BIT (*str);
+  }
+
+  return chars;
+}
+
+/* Given a user agent, find a known operating system without classifying the
+ * agent as unknown when none matches.
+ *
+ * On error or when no OS matches, NULL is returned.
+ * On success, a malloc'd string containing the OS is returned. */
+char *
+match_os (char *str, char *os_type) {
+  char *a = NULL;
+  uint64_t chars = 0;
+  size_t i = 0;
+
+  if (str == NULL || *str == '\0')
+    return NULL;
+
+  chars = normalize_os_agent (str);
+  for (i = 0; i < ARRAY_SIZE (os); i++) {
+    if (!(chars & OS_CHAR_BIT (os[i][0][0])))
+      continue;
+    if ((a = find_os_match (str, os[i][0])) != NULL)
+      return parse_os (str, a, os_type, i);
+  }
+
+  return NULL;
+}
+
+/* Given a user agent, determine the operating system used.
  *
  * On error, NULL is returned.
  * On success, a malloc'd  string containing the OS is returned. */
 char *
 verify_os (char *str, char *os_type) {
-  char *a;
-  size_t i;
+  char *name = NULL;
 
   if (str == NULL || *str == '\0')
     return NULL;
 
-  str = char_replace (str, '+', ' ');
-  for (i = 0; i < ARRAY_SIZE (os); i++) {
-    if ((a = find_os_match (str, os[i][0])) != NULL)
-      return parse_os (str, a, os_type, i);
-  }
+  if ((name = match_os (str, os_type)) != NULL)
+    return name;
 
   if (conf.unknowns_as_crawlers && strcmp (os_type, "Crawlers"))
     xstrncpy (os_type, "Crawlers", OPESYS_TYPE_LEN);

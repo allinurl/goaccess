@@ -1,5 +1,5 @@
 /**
- 6 browsers.c -- functions for dealing with browsers
+ * browsers.c -- functions for dealing with browsers
  *    ______      ___
  *   / ____/___  /   | _____________  __________
  *  / / __/ __ \/ /| |/ ___/ ___/ _ \/ ___/ ___/
@@ -212,7 +212,9 @@ static const char *const browsers[][2] = {
   {"meta-externalfetcher", BROWSER_TYPE_AI_CRAWLERS},
   {"meta-externalagent", BROWSER_TYPE_AI_CRAWLERS},
   {"meta-webindexer", BROWSER_TYPE_AI_CRAWLERS},
+  {"MistralAI-Index", BROWSER_TYPE_AI_CRAWLERS},
   {"MistralAI-User", BROWSER_TYPE_AI_CRAWLERS},
+  {"Amzn-SearchBot", BROWSER_TYPE_AI_CRAWLERS},
   {"OAI-SearchBot", BROWSER_TYPE_AI_CRAWLERS},
   {"Perplexity-User", BROWSER_TYPE_AI_CRAWLERS},
   {"PerplexityBot", BROWSER_TYPE_AI_CRAWLERS},
@@ -332,6 +334,7 @@ static const char *const browsers[][2] = {
   {"Brave", "Brave"},
   {"Vivaldi", "Vivaldi"},
   {"YaBrowser", "Yandex"},
+  {"Whale/", "Whale"},
   {"DuckDuckGo/", "DuckDuckGo Browser"},
 
   /* Chrome: place all Chrome-related user agents here */

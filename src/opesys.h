@@ -38,6 +38,7 @@ typedef struct GOpeSys_ {
   int hits;
 } GOpeSys;
 
+char *match_os (char *str, char *os_type);
 char *verify_os (char *str, char *os_type);
 
 #endif

@@ -1282,6 +1282,23 @@ gen_host_key (GKeyData *kdata, GLogItem *logitem) {
   return 0;
 }
 
+/* Assign the OS of a client in the "Others" browser category, keeping the
+ * client itself as its OS when the user agent names no platform. */
+static void
+set_others_os (GLogItem *logitem, char *agent) {
+  char os_type[OPESYS_TYPE_LEN] = "";
+
+  /* In-app browsers such as Instagram still name their platform, while
+   * generic clients such as curl do not. */
+  if ((logitem->os = match_os (agent, os_type)) != NULL) {
+    logitem->os_type = xstrdup (os_type);
+    return;
+  }
+
+  logitem->os = xstrdup (logitem->browser);
+  logitem->os_type = xstrdup (logitem->browser_type);
+}
+
 /* Add browsers/OSs our logitem structure and reuse crawlers if applicable. */
 void
 set_browser_os (GLogItem *logitem) {
@@ -1292,9 +1309,11 @@ set_browser_os (GLogItem *logitem) {
   logitem->browser = verify_browser (a1, browser_type);
   logitem->browser_type = xstrdup (browser_type);
 
-  if (is_crawler_type (logitem->browser_type) || !strcmp (logitem->browser_type, "Others")) {
+  if (is_crawler_type (logitem->browser_type)) {
     logitem->os = xstrdup (logitem->browser);
     logitem->os_type = xstrdup (browser_type);
+  } else if (!strcmp (logitem->browser_type, "Others")) {
+    set_others_os (logitem, a2);
   } else {
     logitem->os = verify_os (a2, os_type);
     logitem->os_type = xstrdup (os_type);
