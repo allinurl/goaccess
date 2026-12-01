@@ -34,10 +34,19 @@ Optionally, date specificity can be set to the hour level using
 which will display dates such as 05/Jun/2016:16, or to the minute level
 producing 05/Jun/2016:16:59. This is great if you want to track your daily
 traffic at the hour or minute level.
-.IP "Requested files"
-This panel displays the most requested (non-static) files on your web server.
-It shows hits, unique visitors, and percentage, along with the cumulative
-bandwidth, protocol, and the request method used.
+.IP "Requested URLs"
+This panel displays requested non-static URLs, excluding requests classified
+as not found. URLs are taken from the access log and can identify files,
+application routes, or rewritten paths. For example, if the log records
+/obi, that is what appears here even if the server internally rewrites it
+to /obituaries.php.
+.IP
+It shows hits, unique visitors, and percentages. Bandwidth and response-time
+columns are included when available in the log format. Method and protocol
+are shown when logged and can be disabled with
+.I --http-method=no
+and
+.IR --http-protocol=no .
 .IP "Requested static files"
 Lists the most frequently static files such as: JPG, CSS, SWF, JS, GIF, and PNG
 file types, along with the same metrics as the last panel. Additional static

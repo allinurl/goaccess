@@ -76,7 +76,7 @@
 #define T_REQUESTS_PER_SEC       _( "Total Requests / Req/s")
 #define T_STATIC_FILES           _( "Static Files")
 #define T_UNIQUE404              _( "Not Found")
-#define T_UNIQUE_FILES           _( "Requested Files")
+#define T_UNIQUE_FILES           _( "Requested URLs")
 #define T_UNIQUE_VISITORS        _( "Unique Visitors")
 #define T_VALID                  _( "Valid Requests")
 
@@ -114,93 +114,93 @@
   N_("Visitors")
 
 #define REQUESTS_HEAD                  \
-  N_("Requested Files (URLs)")
+  N_("Requested URLs")
 #define REQUESTS_DESC                  \
-  N_("Top requests sorted by hits [, avgts, cumts, maxts, mthd, proto]")
+  N_("Requests by URL")
 #define REQUESTS_LABEL                 \
   N_("Requests")
 
 #define REQUESTS_STATIC_HEAD           \
   N_("Static Requests")
 #define REQUESTS_STATIC_DESC           \
-  N_("Top static requests sorted by hits [, avgts, cumts, maxts, mthd, proto]")
+  N_("Static requests by URL")
 #define REQUESTS_STATIC_LABEL          \
   N_("Static Requests")
 
 #define VISIT_TIMES_HEAD               \
   N_("Time Distribution")
 #define VISIT_TIMES_DESC               \
-  N_("Data sorted by hour [, avgts, cumts, maxts]")
+  N_("Requests by time of day")
 #define VISIT_TIMES_LABEL              \
   N_("Time")
 
 #define VIRTUAL_HOSTS_HEAD             \
   N_("Virtual Hosts")
 #define VIRTUAL_HOSTS_DESC             \
-  N_("Data sorted by hits [, avgts, cumts, maxts]")
+  N_("Requests by virtual host")
 #define VIRTUAL_HOSTS_LABEL            \
   N_("Virtual Hosts")
 
 #define REMOTE_USER_HEAD               \
   N_("Remote User (HTTP authentication)")
 #define REMOTE_USER_DESC               \
-  N_("Data sorted by hits [, avgts, cumts, maxts]")
+  N_("Requests by authenticated user")
 #define REMOTE_USER_LABEL              \
   N_("Remote User")
 
 #define CACHE_STATUS_HEAD               \
   N_("The cache status of the object served")
 #define CACHE_STATUS_DESC               \
-  N_("Data sorted by hits [, avgts, cumts, maxts]")
+  N_("Requests by cache status")
 #define CACHE_STATUS_LABEL              \
   N_("Cache Status")
 
 #define NOT_FOUND_HEAD                 \
   N_("Not Found URLs (404s)")
 #define NOT_FOUND_DESC                 \
-  N_("Top not found URLs sorted by hits [, avgts, cumts, maxts, mthd, proto]")
+  N_("Requests for URLs not found (404s)")
 #define NOT_FOUND_LABEL                \
   N_("Not Found")
 
 #define HOSTS_HEAD                     \
   N_("Visitor Hostnames and IPs")
 #define HOSTS_DESC                     \
-  N_("Top visitor hosts sorted by hits [, avgts, cumts, maxts]")
+  N_("Requests by visitor hostname or IP address")
 #define HOSTS_LABEL                    \
   N_("Hosts")
 
 #define OS_HEAD                        \
   N_("Operating Systems")
 #define OS_DESC                        \
-  N_("Top Operating Systems sorted by hits [, avgts, cumts, maxts]")
+  N_("Requests by operating system")
 #define OS_LABEL                       \
   N_("OS")
 
 #define BROWSERS_HEAD                  \
   N_("Browsers")
 #define BROWSERS_DESC                  \
-  N_("Top Browsers sorted by hits [, avgts, cumts, maxts]")
+  N_("Requests by browser")
 #define BROWSERS_LABEL                 \
   N_("Browsers")
 
 #define REFERRERS_HEAD                 \
   N_("Referrer URLs")
 #define REFERRERS_DESC                 \
-  N_("Top Requested Referrers sorted by hits [, avgts, cumts, maxts]")
+  N_("Requests by referrer URL")
 #define REFERRERS_LABEL                \
   N_("Referrers")
 
 #define REFERRING_SITES_HEAD           \
   N_("Referring Sites")
 #define REFERRING_SITES_DESC           \
-  N_("Top Referring Sites sorted by hits [, avgts, cumts, maxts]")
+  N_("Requests by referring site")
 #define REFERRING_SITES_LABEL          \
   N_("Referring Sites")
 
 #define GEO_LOCATION_HEAD              \
   N_("Geo Location")
 #define GEO_LOCATION_DESC              \
-  N_("Continent > Country sorted by unique hits [, avgts, cumts, maxts]")
+  N_("Requests by geographic location")
 #define GEO_LOCATION_LABEL             \
   N_("Geo Location")
 
@@ -214,14 +214,14 @@
 #define STATUS_CODES_HEAD              \
   N_("HTTP Status Codes")
 #define STATUS_CODES_DESC              \
-  N_("Top HTTP Status Codes sorted by hits [, avgts, cumts, maxts]")
+  N_("Requests by HTTP status code")
 #define STATUS_CODES_LABEL             \
   N_("Status Codes")
 
 #define MIME_TYPE_HEAD                 \
   N_("MIME Types")
 #define MIME_TYPE_DESC                 \
-  N_("File types shipped out")
+  N_("Requests by media type")
 #define MIME_TYPE_LABEL                \
   N_("MIME Types")
 
