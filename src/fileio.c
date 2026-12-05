@@ -116,22 +116,74 @@ gfile_close (GFileHandle *fh) {
   free (fh);
 }
 
-/* Read a line from the file */
-char *
-gfile_gets (char *buf, int size, GFileHandle *fh) {
-  if (!fh || !buf || size <= 0)
-    return NULL;
+/* Check for file errors */
+int
+gfile_error (GFileHandle *fh) {
+  if (!fh)
+    return 1;
 
 #ifdef HAVE_ZLIB
   if (fh->is_gzipped && fh->gzfp) {
-    return gzgets (fh->gzfp, buf, size);
+    int errnum;
+    gzerror (fh->gzfp, &errnum);
+    return errnum != Z_OK && errnum != Z_STREAM_END;
   }
 #endif
 
   if (fh->fp)
-    return fgets (buf, size, fh->fp);
+    return ferror (fh->fp);
 
-  return NULL;
+  return 1;
+}
+
+/* Classify a stream read that returned no data.
+ *
+ * At the end of input, GFILE_READ_EOF is returned.
+ * Otherwise, the status matching the errno of the read is returned. */
+static GFileRead
+stream_read_status (GFileHandle *fh) {
+  /* A non-blocking stream keeps its error indicator once it has reported
+   * EAGAIN, so only the end-of-file indicator and the errno of this very read
+   * tell the outcomes apart. */
+  if (feof (fh->fp))
+    return GFILE_READ_EOF;
+
+  fh->read_errno = errno;
+  if (errno == EAGAIN || errno == EWOULDBLOCK)
+    return GFILE_READ_AGAIN;
+  if (errno == EINTR)
+    return GFILE_READ_INTR;
+
+  return GFILE_READ_ERROR;
+}
+
+/* Read a line from the file and report why when there is none.
+ *
+ * On success, GFILE_READ_OK is returned and buf holds the data read.
+ * On failure, the status describing why nothing was read is returned. */
+GFileRead
+gfile_gets (char *buf, int size, GFileHandle *fh) {
+  if (!fh || !buf || size <= 0)
+    return GFILE_READ_ERROR;
+
+#ifdef HAVE_ZLIB
+  if (fh->is_gzipped && fh->gzfp) {
+    if (gzgets (fh->gzfp, buf, size))
+      return GFILE_READ_OK;
+    /* gzgets() comes back empty for a damaged archive as it does at its end */
+    return gfile_error (fh) ? GFILE_READ_ERROR : GFILE_READ_EOF;
+  }
+#endif
+
+  if (!fh->fp)
+    return GFILE_READ_ERROR;
+
+  /* the C library never clears errno, so a stale value would be misread */
+  errno = 0;
+  if (fgets (buf, size, fh->fp))
+    return GFILE_READ_OK;
+
+  return stream_read_status (fh);
 }
 
 /* Check if end of file is reached */
@@ -215,22 +267,23 @@ gfile_tell (GFileHandle *fh) {
   return -1;
 }
 
-/* Check for file errors */
-int
-gfile_error (GFileHandle *fh) {
-  if (!fh)
-    return 1;
-
+/* Describe the failure behind a GFILE_READ_ERROR.
+ *
+ * On success, a message describing the failed read is returned.
+ * Without a usable handle, a generic message is returned. */
+const char *
+gfile_strerror (GFileHandle *fh) {
 #ifdef HAVE_ZLIB
-  if (fh->is_gzipped && fh->gzfp) {
-    int errnum;
-    gzerror (fh->gzfp, &errnum);
-    return errnum != Z_OK && errnum != Z_STREAM_END;
-  }
+  int errnum = Z_OK;
 #endif
 
-  if (fh->fp)
-    return ferror (fh->fp);
+  if (!fh)
+    return "Invalid file handle";
 
-  return 1;
+#ifdef HAVE_ZLIB
+  if (fh->is_gzipped && fh->gzfp)
+    return gzerror (fh->gzfp, &errnum);
+#endif
+
+  return strerror (fh->read_errno);
 }

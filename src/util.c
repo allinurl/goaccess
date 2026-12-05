@@ -1056,6 +1056,32 @@ is_valid_http_status (int code) {
   return code >= 0 && code <= 599 && code_type[code / 100] != NULL && codes[code] != NULL;
 }
 
+/* Convert a string made only of decimal digits into an unsigned 64-bit
+ * integer.
+ *
+ * strtoull() alone also takes leading blanks and a sign, and silently turns
+ * a "-N" input into a huge positive value.
+ *
+ * On success, 0 is returned and the converted value is assigned.
+ * On an empty, signed, non-numeric or out-of-range string, 1 is returned. */
+int
+str_to_uint64 (const char *str, uint64_t *value) {
+  char *end = NULL;
+  unsigned long long parsed = 0;
+
+  if (!isdigit ((unsigned char) *str))
+    return 1;
+
+  errno = 0;
+  parsed = strtoull (str, &end, 10);
+  if (*end != '\0' || errno == ERANGE)
+    return 1;
+
+  *value = parsed;
+
+  return 0;
+}
+
 /* Checks if the given string is within the given array.
  *
  * If not found, -1 is returned.

@@ -1474,11 +1474,14 @@ static int
 gen_tls_type_key (GKeyData *kdata, GLogItem *logitem) {
   const char *cipher = NULL, *tls = NULL;
 
-  if (!logitem->tls_type)
-    return 1;
-
   /* '-' means no TLS at all, just ignore for the panel? */
-  tls = extract_tlsmajor (logitem->tls_type);
+  if (logitem->tls_type)
+    tls = extract_tlsmajor (logitem->tls_type);
+
+  /* The logged protocol is authoritative whichever field came first; the one
+   * a numeric cipher implies only stands in when none was logged. */
+  if (!tls)
+    tls = logitem->tls_cipher_version;
 
   if (!tls)
     return 1;

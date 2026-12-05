@@ -1050,9 +1050,9 @@ parse_tail_follow (GLog *glog, GFileHandle *fh) {
   glog->bytes = 0;
 
 #ifdef WITH_GETLINE
-  while ((buf = gfile_getline (fh)) != NULL) {
+  while (gfile_getline (fh, &buf) == GFILE_READ_OK) {
 #else
-  while (gfile_gets (buf, LINE_BUFFER, fh) != NULL) {
+  while (gfile_gets (buf, LINE_BUFFER, fh) == GFILE_READ_OK) {
 #endif
     pthread_mutex_lock (&gdns_thread.mutex);
     if ((parse_line (glog, buf, 0, &logitem)) == 0 && logitem != NULL)

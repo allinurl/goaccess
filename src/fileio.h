@@ -48,16 +48,27 @@ typedef struct GFileHandle_ {
   int is_gzipped;
 #endif
   FILE *fp;
+  int read_errno;               /* errno of the last failed stream read */
 } GFileHandle;
+
+/* Outcome of an attempt to read from a file handle */
+typedef enum GFileRead_ {
+  GFILE_READ_OK,                /* data was read */
+  GFILE_READ_EOF,               /* end of input */
+  GFILE_READ_AGAIN,             /* no data yet on a non-blocking stream */
+  GFILE_READ_INTR,              /* a signal arrived before any data */
+  GFILE_READ_ERROR              /* I/O or decompression failure */
+} GFileRead;
 
 /* Function prototypes */
 GFileHandle *gfile_open (const char *filename, const char *mode);
 void gfile_close (GFileHandle * fh);
-char *gfile_gets (char *buf, int size, GFileHandle * fh);
+GFileRead gfile_gets (char *buf, int size, GFileHandle * fh);
 int gfile_eof (GFileHandle * fh);
 int gfile_read (void *buf, size_t size, size_t count, GFileHandle * fh);
 int gfile_seek (GFileHandle * fh, off_t offset, int whence);
 off_t gfile_tell (GFileHandle * fh);
 int gfile_error (GFileHandle * fh);
+const char *gfile_strerror (GFileHandle * fh);
 
 #endif /* FILEIO_H_INCLUDED */

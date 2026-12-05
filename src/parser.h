@@ -123,6 +123,7 @@ typedef struct GLogItem_ {
   char *tls_type_cypher;
   char *tls_type_cypher_group;
   char *tls_group;
+  const char *tls_cipher_version;       /* static name of the protocol a numeric cipher implies */
 
   char *errstr;
   struct tm dt;
@@ -208,8 +209,8 @@ typedef struct GRawData_ {
 
 
 char *extract_by_delim (const char **str, const char *end);
-char *gfile_getline (GFileHandle * fh);
 char **test_format (Logs * logs, int *len);
+GFileRead gfile_getline (GFileHandle * fh, char **out);
 int parse_line (GLog * glog, char *line, int dry_run, GLogItem ** logitem_out);
 int parse_log (Logs * logs, int dry_run);
 int set_glog (Logs * logs, const char *filename);
