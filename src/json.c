@@ -707,12 +707,24 @@ pprotocol (GJSON *json, GMetrics *nmetrics, int sp) {
   }
 }
 
+/* Average a panel metric over the rows of its holder.
+ *
+ * A float cannot hold the larger totals exactly, and one rounded up past the
+ * integer range is undefined to convert back, so the mean stays an integer.
+ *
+ * On success, the mean, rounded down, is returned.
+ * On a holder without rows, 0 is returned. */
+static uint64_t
+get_meta_avg (uint64_t total, uint32_t ht_size) {
+  return ht_size ? total / ht_size : 0;
+}
+
 static void
 pmeta_i64_data (GJSON *json, GHolder *h, void (*cb) (GModule, uint64_t *, uint64_t *),
                 const char *key, int show_perc, int sp) {
   int isp = 0;
   uint64_t max = 0, min = 0, total = ht_get_meta_data (h->module, key);
-  float avg = (total == 0 ? 0 : (((float) total) / h->ht_size));
+  uint64_t avg = get_meta_avg (total, h->ht_size);
 
   /* use tabs to prettify output */
   if (conf.json_pretty_print)
@@ -751,7 +763,7 @@ pmeta_i32_data (GJSON *json, GHolder *h, void (*cb) (GModule, uint32_t *, uint32
                 const char *key, int show_perc, int sp) {
   int isp = 0;
   uint32_t max = 0, min = 0, total = ht_get_meta_data (h->module, key);
-  float avg = (total == 0 ? 0 : (((float) total) / h->ht_size));
+  uint64_t avg = get_meta_avg (total, h->ht_size);
 
   /* use tabs to prettify output */
   if (conf.json_pretty_print)
