@@ -157,7 +157,7 @@ typedef struct GLog_ {
   struct tm start_time;
   char *fname_as_vhost;
   char **errors;
-  FILE *pipe;
+  GFileHandle *pipe;            /* piped stdin, kept open across reads */
   pthread_mutex_t error_mutex;  // Add mutex for error array
 } GLog;
 

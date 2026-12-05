@@ -287,9 +287,7 @@ free_logs (Logs *logs) {
     free_logerrors (glog);
     free (glog->errors);
     pthread_mutex_destroy (&glog->error_mutex);
-    if (glog->pipe) {
-      fclose (glog->pipe);
-    }
+    gfile_close (glog->pipe);
   }
   free (logs->glog);
   free (logs);
@@ -2499,6 +2497,11 @@ gfile_getline (GFileHandle *fh, char **out) {
   if (status == GFILE_READ_EOF && line)
     status = GFILE_READ_OK;
 
+  /* a pipe that ran dry inside a line longer than the buffer gets the part
+   * read so far back, to be read again once the rest has arrived */
+  if (status == GFILE_READ_AGAIN && line)
+    gfile_keep_partial (fh, line);
+
   if (status != GFILE_READ_OK) {
     free (line);
     line = NULL;
@@ -2838,15 +2841,7 @@ read_log (GLog *glog, int dry_run) {
    * conf.read_stdin without verifying for a valid FILE pointer would certainly
    * lead to issues. */
   if (glog->props.filename[0] == '-' && glog->props.filename[1] == '\0' && glog->pipe) {
-    /* For stdin pipe, we need to wrap the FILE* into a GFileHandle */
-    fh = calloc (1, sizeof (GFileHandle));
-    if (!fh)
-      FATAL ("Unable to allocate memory for file handle");
-    fh->fp = glog->pipe;
-#ifdef HAVE_ZLIB
-    fh->is_gzipped = 0;
-    fh->gzfp = NULL;
-#endif
+    fh = glog->pipe;
     glog->piping = piping = 1;
   }
   /* make sure we can open the log (if not reading from stdin) */
@@ -2865,18 +2860,14 @@ read_log (GLog *glog, int dry_run) {
   if (read_lines (fh, glog, dry_run)) {
     if (!piping)
       gfile_close (fh);
-    else
-      free (fh); /* Just free the wrapper, don't close the pipe */
     return 1;
   }
 
   persist_last_parse (glog);
 
-  /* close log file if not a pipe */
+  /* close log file if not a pipe, which is read again when following it */
   if (!piping)
     gfile_close (fh);
-  else
-    free (fh);  /* Just free the wrapper, don't close the pipe */
 
   return 0;
 }

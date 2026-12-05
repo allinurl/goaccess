@@ -40,6 +40,8 @@
 
 #include "fileio.h"
 
+#include "xmalloc.h"
+
 #ifdef HAVE_ZLIB
 /* Check if a file is gzipped by examining its magic bytes */
 static int
@@ -98,6 +100,24 @@ gfile_open (const char *filename, const char *mode) {
   return fh;
 }
 
+/* Wrap an already open pipe so that it is read like a log file.
+ *
+ * On success, the new file handle, now owning the stream, is returned.
+ * Without a stream, NULL is returned. */
+GFileHandle *
+gfile_wrap (FILE *fp) {
+  GFileHandle *fh = NULL;
+
+  if (!fp)
+    return NULL;
+
+  fh = xcalloc (1, sizeof (GFileHandle));
+  fh->fp = fp;
+  fh->piped = 1;
+
+  return fh;
+}
+
 /* Close a file handle */
 void
 gfile_close (GFileHandle *fh) {
@@ -113,6 +133,7 @@ gfile_close (GFileHandle *fh) {
     fclose (fh->fp);
   }
 
+  free (fh->partial);
   free (fh);
 }
 
@@ -157,6 +178,86 @@ stream_read_status (GFileHandle *fh) {
   return GFILE_READ_ERROR;
 }
 
+/* Keep the start of a line for the next read to return ahead of its rest.
+ *
+ * A caller that gathers a long line out of several reads holds the earlier
+ * part of it, so its text goes in front of what is already kept. */
+void
+gfile_keep_partial (GFileHandle *fh, const char *text) {
+  size_t len = strlen (text), kept = fh->partial ? strlen (fh->partial) : 0;
+  char *joined = xmalloc (len + kept + 1);
+
+  memcpy (joined, text, len);
+  if (kept)
+    memcpy (joined + len, fh->partial, kept);
+  joined[len + kept] = '\0';
+
+  free (fh->partial);
+  fh->partial = joined;
+}
+
+/* Move the kept start of a line, or as much of it as fits, into buf.
+ *
+ * On success, the number of characters moved is returned.
+ * Without a kept start, 0 is returned. */
+static int
+take_partial (GFileHandle *fh, char *buf, int size) {
+  size_t kept = 0, take = 0;
+
+  if (!fh->partial)
+    return 0;
+
+  kept = strlen (fh->partial);
+  take = kept < (size_t) size - 1 ? kept : (size_t) size - 1;
+  memcpy (buf, fh->partial, take);
+
+  if (take < kept) {
+    memmove (fh->partial, fh->partial + take, kept - take + 1);
+    return take;
+  }
+
+  free (fh->partial);
+  fh->partial = NULL;
+
+  return take;
+}
+
+/* Read a line, or the piece of it that fits, from a pipe.
+ *
+ * A pipe can run dry halfway through a line. fgets() is free to discard what
+ * it had read by then, so the line is gathered here instead and its start is
+ * kept until the rest of it arrives.
+ *
+ * On success, GFILE_READ_OK is returned and buf holds the data read.
+ * On failure, the status describing why nothing was read is returned. */
+static GFileRead
+pipe_gets (char *buf, int size, GFileHandle *fh) {
+  GFileRead status = GFILE_READ_OK;
+  int c = 0, len = take_partial (fh, buf, size);
+
+  errno = 0;
+  flockfile (fh->fp);
+  while (len < size - 1 && (c = getc_unlocked (fh->fp)) != EOF) {
+    buf[len++] = (char) c;
+    if (c == '\n')
+      break;
+  }
+  /* classified before unlocking, while errno still belongs to the read */
+  if (c == EOF)
+    status = stream_read_status (fh);
+  funlockfile (fh->fp);
+  buf[len] = '\0';
+
+  /* whatever precedes the end of the input is its last line */
+  if (status == GFILE_READ_EOF && len)
+    return GFILE_READ_OK;
+
+  if ((status == GFILE_READ_AGAIN || status == GFILE_READ_INTR) && len)
+    gfile_keep_partial (fh, buf);
+
+  return status;
+}
+
 /* Read a line from the file and report why when there is none.
  *
  * On success, GFILE_READ_OK is returned and buf holds the data read.
@@ -177,6 +278,9 @@ gfile_gets (char *buf, int size, GFileHandle *fh) {
 
   if (!fh->fp)
     return GFILE_READ_ERROR;
+
+  if (fh->piped)
+    return pipe_gets (buf, size, fh);
 
   /* the C library never clears errno, so a stale value would be misread */
   errno = 0;

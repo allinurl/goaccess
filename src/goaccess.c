@@ -1146,25 +1146,12 @@ perform_tail_follow (GLog *glog) {
   uint64_t length = 0;
 
   if (glog->props.filename[0] == '-' && glog->props.filename[1] == '\0') {
-    /* For stdin pipe, we need to wrap the FILE* into a GFileHandle */
-    fh = calloc (1, sizeof (GFileHandle));
-    if (!fh)
-      return 0;
-    fh->fp = glog->pipe;
-#ifdef HAVE_ZLIB
-    fh->is_gzipped = 0;
-    fh->gzfp = NULL;
-#endif
-
-    parse_tail_follow (glog, fh);
+    parse_tail_follow (glog, glog->pipe);
 
     /* did we read something from the pipe? */
-    if (0 == glog->bytes) {
-      free (fh);
+    if (0 == glog->bytes)
       return 0;
-    }
     glog->length += glog->bytes;
-    free (fh);
     goto out;
   }
 
@@ -1908,7 +1895,7 @@ initializer (void) {
 
   for (i = 0; i < logs->size; ++i)
     if (logs->glog[i].props.filename[0] == '-' && logs->glog[i].props.filename[1] == '\0')
-      logs->glog[i].pipe = pipe;
+      logs->glog[i].pipe = gfile_wrap (pipe);
 
   /* init parsing spinner */
   parsing_spinner = new_gspinner ();

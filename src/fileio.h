@@ -49,6 +49,8 @@ typedef struct GFileHandle_ {
 #endif
   FILE *fp;
   int read_errno;               /* errno of the last failed stream read */
+  int piped;                    /* wraps a pipe, whose reads may stop mid-line */
+  char *partial;                /* start of a line still waiting for its end */
 } GFileHandle;
 
 /* Outcome of an attempt to read from a file handle */
@@ -62,6 +64,7 @@ typedef enum GFileRead_ {
 
 /* Function prototypes */
 GFileHandle *gfile_open (const char *filename, const char *mode);
+GFileHandle *gfile_wrap (FILE * fp);
 void gfile_close (GFileHandle * fh);
 GFileRead gfile_gets (char *buf, int size, GFileHandle * fh);
 int gfile_eof (GFileHandle * fh);
@@ -70,5 +73,6 @@ int gfile_seek (GFileHandle * fh, off_t offset, int whence);
 off_t gfile_tell (GFileHandle * fh);
 int gfile_error (GFileHandle * fh);
 const char *gfile_strerror (GFileHandle * fh);
+void gfile_keep_partial (GFileHandle * fh, const char *text);
 
 #endif /* FILEIO_H_INCLUDED */
