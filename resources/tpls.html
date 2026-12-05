@@ -2,17 +2,20 @@
 <script id="tpl-general" type="text/template">
     <hgroup>
       <h2 class="gheader h4" id="overall-heading">{{head}}</h2>
-      <p>{{#from}}{{from}}{{/from}}{{#to}} – {{to}}{{/to}}</p>
+      <div id="overall-comparison" hidden></div>
+      <p class="overall-period">{{#from}}{{from}}{{/from}}{{#to}} – {{to}}{{/to}}</p>
     </hgroup>
-	<ul role="list" class="row"></ul>
+	<small class="comparison-range" aria-live="polite"></small>
+	<div class="overall-groups"></div>
 </script>
 
 <!-- TPL General Items -->
 <script id="tpl-general-items" type="text/template">
-  <li class="col-sm-6 col-md-2 {{#className}}{{className}}{{/className}}{{^className}}gray{{/className}}" aria-live="polite" aria-atomic="true">
-    <div>
-      <span><i class="fa fa-bar-chart"></i> {{#label}}{{label}}{{/label}}</span>
-      <span id="{{id}}">{{value}}</span>
+  <li class="{{#className}}{{className}}{{/className}}{{^className}}gray{{/className}}" aria-live="polite" aria-atomic="true">
+    <div class="overall-card">
+      <span class="overall-card-label" title="{{#description}}{{description}}{{/description}}{{^description}}{{label}}{{/description}}"><i class="fa fa-bar-chart" aria-hidden="true"></i> {{label}}</span>
+      <span class="overall-card-total" id="{{id}}" title="{{value}}">{{value}}</span>
+      {{#detail}}<small class="overall-card-detail">{{detail}}</small>{{/detail}}
     </div>
   </li>
 </script>

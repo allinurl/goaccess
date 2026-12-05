@@ -46,6 +46,7 @@
 #endif
 
 #include "options.h"
+#include "comparison.h"
 
 #include "error.h"
 #include "labels.h"
@@ -104,6 +105,7 @@ static const struct option long_opts[] = {
   {"anonymize-level"      , required_argument , 0 , 0  }  ,
   {"color"                , required_argument , 0 , 0  }  ,
   {"color-scheme"         , required_argument , 0 , 0  }  ,
+  {"compare-window"       , required_argument , 0 , 0  }  ,
   {"crawlers-only"        , no_argument       , 0 , 0  }  ,
   {"chunk-size"           , required_argument , 0 , 0  }  ,
   {"daemonize"            , no_argument       , 0 , 0  }  ,
@@ -314,6 +316,8 @@ cmd_help (void)
   "  --concat-vhost-req              - Prepend the virtual host to the request\n"
   "                                    field. Requires %%v in the log format.\n"
   "  --crawlers-only                 - Parse and display only crawlers.\n"
+  "  --compare-window=<window>       - Maximum comparison: off (default), 1h, 6h,\n"
+  "                                    12h, 1d, 3d, 7d, 14d, 30d. Bounds RAM/history.\n"
   "  --date-spec=<date|hr|min>       - Date specificity. Possible values: `date`\n"
   "                                    (default), `hr` or `min`.\n"
   "  --db-path=<path>                - Persist data to disk on exit to the given\n"
@@ -1002,6 +1006,13 @@ parse_long_opt (const char *name, const char *oarg) {
       FATAL ("The hard lower limit of --chunk-size is 32.");
     if (conf.chunk_size > 1048576)
       FATAL ("The hard limit of --chunk-size is 1048576.");
+  }
+
+  if (!strcmp ("compare-window", name)) {
+    conf.compare_window = comparison_parse_window (oarg);
+    if (conf.compare_window < 0)
+      FATAL ("Invalid --compare-window. Use off, 1h, 6h, 12h, 1d, 3d, 7d, 14d, or 30d.");
+    conf.compare_max_window = conf.compare_window;
   }
 
   /* crawlers only */

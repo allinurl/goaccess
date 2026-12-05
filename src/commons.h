@@ -239,9 +239,10 @@ typedef struct GHolder_ {
   uint32_t max_choices_sub;     /* max items at sub-item levels */
 } GHolder;
 
-/* Runtime-only summary metrics produced while following live logs. */
+/* Runtime-only parsing throughput and live request-rate summary. */
 typedef struct GRealtimeStats_ {
   uint64_t request_rate;        /* requests per second multiplied by REQUEST_RATE_SCALE */
+  uint64_t parsing_rate;        /* requests per parsing second, captured after initial parsing */
   int enabled;                  /* non-zero when live request-rate sampling is active */
 } GRealtimeStats;
 

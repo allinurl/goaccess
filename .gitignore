@@ -93,6 +93,7 @@ Makefile.in
 /src/appjs.h
 /src/bootstrapcss.h
 /src/chartsjs.h
+/src/comparisonjs.h
 /src/d3js.h
 /src/facss.h
 /src/hoganjs.h

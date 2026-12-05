@@ -44,6 +44,7 @@
 
 #include "browsers.h"
 #include "commons.h"
+#include "comparison-recent.h"
 #include "error.h"
 #include "gkhash.h"
 #include "opesys.h"
@@ -1767,7 +1768,7 @@ set_datamap (GLogItem *logitem, GKeyData *kdata, const GParse *parse) {
 
 /* Set data mapping and metrics. */
 static void
-map_log (GLogItem *logitem, const GParse *parse, GModule module) {
+map_log (GLogItem *logitem, const GParse *parse, GModule module, uint64_t comparison_stamp) {
   GKeyData kdata;
 #ifdef HAVE_GEOLOCATION
   char data_buffer[MAX (GEO_CITY_KEY_LEN, INET6_ADDRSTRLEN)];
@@ -1805,8 +1806,12 @@ map_log (GLogItem *logitem, const GParse *parse, GModule module) {
     kdata.root_nkey = insert_rkeymap (module, &kdata);
 
   /* each module requires a root key/value */
-  if (parse->datamap && kdata.data)
+  if (parse->datamap && kdata.data) {
     set_datamap (logitem, &kdata, parse);
+    comparison_recent_record (module, module == VISITORS ?
+                              (logitem->uniq_key && include_uniq (logitem) ? (uint32_t) logitem->uniq_nkey : 0) : kdata.dhash,
+                              comparison_stamp);
+  }
 }
 
 static void
@@ -1862,6 +1867,7 @@ process_log (GLogItem *logitem) {
   const GParse *parse = NULL;
   size_t idx = 0;
   uint32_t numdate = logitem->numdate;
+  uint64_t comparison_stamp = 0;
 
   if (conf.keep_last > 0 && clean_old_data_by_date (numdate) == -1)
     return;
@@ -1877,6 +1883,8 @@ process_log (GLogItem *logitem) {
   if (logitem->uniq_nkey == 0)
     return;
 
+  comparison_stamp = comparison_record (logitem);
+
   /* If we need to store user agents per IP, then we store them and retrieve
    * its numeric key.
    * It maintains two maps, one for key -> value, and another
@@ -1888,7 +1896,7 @@ process_log (GLogItem *logitem) {
     module = module_list[idx];
     if (!(parse = panel_lookup (module)))
       continue;
-    map_log (logitem, parse, module);
+    map_log (logitem, parse, module, comparison_stamp);
   }
 
   count_bw (numdate, logitem->resp_size);

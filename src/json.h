@@ -47,7 +47,7 @@ typedef struct GJSON_ {
 
 char *get_json (GHolder * holder, int escape_html, const GRealtimeStats * realtime);
 
-void output_json (GHolder * holder, const char *filename);
+void output_json (GHolder * holder, const char *filename, const GRealtimeStats * realtime);
 void set_json_nlines (int nl);
 
 void fpskeyival (FILE * fp, const char *key, int val, int sp, int last);

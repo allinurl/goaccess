@@ -40,6 +40,7 @@
 #include <sys/stat.h>
 
 #include "persistence.h"
+#include "comparison-recent.h"
 
 #include "error.h"
 #include "gkhash.h"
@@ -2331,15 +2332,102 @@ retire_unmasked_databases (void) {
   free (dirpath);
 }
 
+/* Persist the bounded numeric activity ring independently of visitor identities. */
+static void
+persist_comparison (void) {
+  GKDB *db = get_db_instance (DB_INSTANCE);
+  const GComparisonStore *store = &db->comparison;
+  GComparisonBucket bucket = { 0 };
+  uint64_t first = store->first, last = store->last;
+  char *path = set_db_path (COMPARISON_STORE_FILE);
+  char fmt[] = "UUA(UUUUUU)";
+  tpl_node *tn = tpl_map (fmt, &first, &last, &bucket.stamp,
+                         &bucket.values[COMPARISON_REQUESTS], &bucket.values[COMPARISON_BANDWIDTH],
+                         &bucket.values[COMPARISON_STATIC], &bucket.values[COMPARISON_ERRORS],
+                         &bucket.values[COMPARISON_ANALYZED]);
+  size_t i = 0;
+
+  if (!tn)
+    FATAL ("Unable to allocate comparison persistence data.");
+
+  for (i = 0; i < store->capacity; i++) {
+    bucket = store->buckets[i];
+    if (!bucket.stamp || bucket.stamp > last ||
+        last / COMPARISON_DAY_BUCKETS - bucket.stamp / COMPARISON_DAY_BUCKETS >= comparison_history_days ())
+      continue;
+
+    tpl_pack (tn, 1);
+  }
+
+  tpl_pack (tn, 0);
+  close_tpl (tn, path);
+  free (path);
+}
+
+/* Restore the retained numeric comparison history. */
+static void
+restore_comparison (void) {
+  GKDB *db = get_db_instance (DB_INSTANCE);
+  GComparisonStore *store = &db->comparison;
+  GComparisonBucket bucket = { 0 };
+  uint64_t first = 0, last = 0;
+  char *path = check_restore_path (COMPARISON_STORE_FILE);
+  char fmt[] = "UUA(UUUUUU)";
+  tpl_node *tn = NULL;
+  size_t count = 0;
+
+  if (!path || !conf.compare_max_window) {
+    free (path);
+    return;
+  }
+
+  tn = tpl_map (fmt, &first, &last, &bucket.stamp,
+                &bucket.values[COMPARISON_REQUESTS], &bucket.values[COMPARISON_BANDWIDTH],
+                &bucket.values[COMPARISON_STATIC], &bucket.values[COMPARISON_ERRORS],
+                &bucket.values[COMPARISON_ANALYZED]);
+  if (!tn || tpl_load (tn, TPL_FILE, path) != 0 || tpl_unpack (tn, 0) <= 0 || first > last ||
+      (last && !comparison_bucket_date (last)))
+    FATAL ("Invalid comparison history: %s", path);
+
+  store->first = first;
+  store->last = last;
+  comparison_init_store (store);
+  while (tpl_unpack (tn, 1) > 0) {
+    if (++count > COMPARISON_MAX_HISTORY_DAYS * COMPARISON_DAY_BUCKETS || !bucket.stamp ||
+        bucket.stamp < first || bucket.stamp > last ||
+        last / COMPARISON_DAY_BUCKETS - bucket.stamp / COMPARISON_DAY_BUCKETS >= COMPARISON_MAX_HISTORY_DAYS)
+      FATAL ("Invalid comparison bucket: %s", path);
+
+    if (last / COMPARISON_DAY_BUCKETS - bucket.stamp / COMPARISON_DAY_BUCKETS >= comparison_history_days ())
+      continue;
+    if (store->buckets[bucket.stamp % store->capacity].stamp)
+      FATAL ("Duplicate comparison bucket: %s", path);
+
+    store->buckets[bucket.stamp % store->capacity] = bucket;
+  }
+
+  tpl_free (tn);
+  free (path);
+}
+
 /* Save the dataset and publish its metadata after all table writes succeed. */
 void
 persist_data (void) {
   GModule module;
   int i, n = 0;
+  char *path = NULL;
+  tpl_node *recent = NULL;
 
   persist_error = 0;
   persist_anonymization_key ();
   persist_global ();
+  persist_comparison ();
+
+  path = set_db_path (COMPARISON_RECENT_FILE);
+  if (!(recent = comparison_recent_pack ()))
+    FATAL ("Unable to pack recent distinct history: %s", path);
+  close_tpl (recent, path);
+  free (path);
 
   n = global_metrics_len;
   for (i = 0; i < n; ++i)
@@ -2375,8 +2463,15 @@ restore_data (void) {
   int privacy_migration = 0;
   GModule module;
   int i, n = 0;
+  char *path = NULL;
 
   restore_global ();
+  restore_comparison ();
+
+  path = check_restore_path (COMPARISON_RECENT_FILE);
+  if (path && conf.compare_max_window && !comparison_recent_restore (path))
+    FATAL ("Invalid recent distinct history: %s", path);
+  free (path);
 
   n = global_metrics_len;
   for (i = 0; i < n; ++i) {
@@ -2400,6 +2495,7 @@ restore_data (void) {
   restore_geo_key_format ();
 #endif
 
+  comparison_restore_counters ();
   anonymize_restored_hosts ();
 
   privacy_migration = conf.anonymize_ip && !db->anonymize.restored_level &&

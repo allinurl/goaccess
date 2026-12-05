@@ -66,6 +66,7 @@
 #endif
 
 #include "browsers.h"
+#include "comparison.h"
 #include "csv.h"
 #include "error.h"
 #include "gdashboard.h"
@@ -113,10 +114,10 @@ static int main_win_height = 0;
 #define REQUEST_RATE_SAMPLE_SECONDS 1
 #define NANOSECONDS_PER_SECOND 1000000000L
 
-/* Private state for sampling requests observed while following live logs. */
+/* Parsing throughput and private state for sampling requests while following logs. */
 typedef struct GRequestRateTracker_ {
   struct timespec sampled_at;
-  uint64_t sampled_requests;
+  uint64_t sampled_requests, parsing_rate;
   _Atomic uint64_t request_rate;
   _Atomic int enabled;
 } GRequestRateTracker;
@@ -252,14 +253,15 @@ html_refresh_due (struct timespec *last_refresh) {
   return 1;
 }
 
-/* Take a thread-safe snapshot of the live summary metrics.
+/* Read cached parsing throughput and take a thread-safe snapshot of the live rate.
  *
- * On success, the current metrics are returned.
- * On failure, a disabled zero-valued snapshot is returned. */
+ * On success, the parsing and live metrics are returned.
+ * Without live sampling, its request rate and enabled flag are zero. */
 static GRealtimeStats
 get_realtime_stats (void) {
   GRealtimeStats realtime = { 0 };
 
+  realtime.parsing_rate = request_rate_tracker.parsing_rate;
   realtime.enabled = atomic_load_explicit (&request_rate_tracker.enabled, memory_order_acquire);
   if (realtime.enabled)
     realtime.request_rate = atomic_load_explicit (&request_rate_tracker.request_rate,
@@ -583,9 +585,6 @@ render_screens (uint32_t offset) {
   display_general (header_win, holder, &realtime);
   term_size (header_win, main_win, &main_win_height);
   wrefresh (header_win);
-
-  /* display active label based on current module */
-  update_active_module (header_win, gscroll.current);
 
   display_content (main_win, dash, &gscroll, holder);
 }
@@ -1563,6 +1562,11 @@ get_keys (Logs *logs) {
       allocate_data ();
       render_screens (offset);
       break;
+    case 'w':
+    case 'W':
+      conf.compare_window = comparison_next_window (conf.compare_window, c == 'w' ? 1 : -1);
+      render_screens (offset);
+      break;
     case 'r':  /* toggle reverse bars */
     case 'R':
       {
@@ -1632,15 +1636,19 @@ get_keys (Logs *logs) {
   }
 }
 
-/* Store accumulated processing time
- * Note: As we store with time_t second resolution,
- * if elapsed time == 0, we will bump it to 1.
- */
+/* Store accumulated parsing time and capture throughput before live sampling starts. */
 static void
 set_accumulated_time (void) {
   time_t elapsed = end_proc - start_proc;
+  uint32_t seconds = 0;
+
+  /* Stored parsing time has one-second resolution, including subsecond imports. */
   elapsed = (!elapsed) ? !elapsed : elapsed;
   ht_inc_cnt_overall ("processing_time", elapsed);
+  seconds = ht_get_processing_time ();
+
+  /* Live arrivals must not inflate a rate whose parsing interval has already ended. */
+  request_rate_tracker.parsing_rate = seconds ? ht_get_processed () / seconds : 0;
 }
 
 /* Execute the following calls right before we start the main
@@ -1663,13 +1671,14 @@ init_processing (void) {
 static void
 standard_output (Logs *logs) {
   char *csv = NULL, *json = NULL, *html = NULL;
+  GRealtimeStats realtime = get_realtime_stats ();
 
   /* CSV */
   if (find_output_type (&csv, "csv", 1) == 0)
     output_csv (holder, csv);
   /* JSON */
   if (find_output_type (&json, "json", 1) == 0)
-    output_json (holder, json);
+    output_json (holder, json, &realtime);
   /* HTML */
   if (find_output_type (&html, "html", 1) == 0 || conf.output_format_idx == 0) {
     if (conf.real_time_html)

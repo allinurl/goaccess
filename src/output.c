@@ -61,6 +61,7 @@
 #include "cities10m.h"
 #include "chartsjs.h"
 #include "appjs.h"
+#include "comparisonjs.h"
 
 static void hits_bw_plot (FILE * fp, GHTMLPlot plot, int sp);
 static void hits_bw_req_plot (FILE * fp, GHTMLPlot plot, int sp);
@@ -338,12 +339,14 @@ print_html_footer (FILE * fp, FILE *fjs)
     fprintf (fjs, "%.*s", d3_js_length, d3_js);
     fprintf (fjs, "%.*s", hogan_js_length, hogan_js);
     fprintf (fjs, "%.*s", app_js_length, app_js);
+    fprintf (fjs, "%.*s", comparison_js_length, comparison_js);
     fprintf (fjs, "%.*s", charts_js_length, charts_js);
     fprintf (fjs, "%.*s", topojson_js_length, topojson_js);
   } else {
     fprintf (fp, "<script>%.*s</script>", d3_js_length, d3_js);
     fprintf (fp, "<script>%.*s</script>", hogan_js_length, hogan_js);
     fprintf (fp, "<script>%.*s</script>", app_js_length, app_js);
+    fprintf (fp, "<script>%.*s</script>", comparison_js_length, comparison_js);
     fprintf (fp, "<script>%.*s</script>", charts_js_length, charts_js);
     fprintf (fp, "<script>%.*s</script>", topojson_js_length, topojson_js);
   }
@@ -579,12 +582,12 @@ print_def_metric (FILE *fp, const GDefMetric def, int sp) {
     fpskeysval (fp, "metaLabel", def.metalbl, isp, 0);
   if (def.datatype)
     fpskeysval (fp, "dataType", def.datatype, isp, 0);
-  if (def.secondary_datakey)
-    fpskeysval (fp, "secondaryKey", def.secondary_datakey, isp, 0);
   if (def.hlregex)
     fpskeysval (fp, "hlregex", def.hlregex, isp, 0);
   if (def.datakey)
     fpskeysval (fp, "key", def.datakey, isp, 0);
+  if (def.description)
+    fpskeysval (fp, "description", def.description, isp, 0);
   if (def.lbl)
     fpskeysval (fp, "label", def.lbl, isp, 1);
 }
@@ -606,14 +609,16 @@ print_def_overall_requests (FILE *fp, int sp, const GRealtimeStats *realtime) {
     .cname = "black"
   };
 
-  if (realtime && realtime->enabled) {
-    def.lbl = T_REQUESTS_PER_SEC;
-    def.secondary_datakey = OVERALL_REQ_PER_SEC;
-  }
-
   fpopen_obj_attr (fp, OVERALL_REQ, sp);
   print_def_metric (fp, def, sp);
   fpclose_obj (fp, sp, 0);
+
+  if (realtime && realtime->enabled) {
+    def.lbl = T_REQ_PER_SEC;
+    fpopen_obj_attr (fp, OVERALL_REQ_PER_SEC, sp);
+    print_def_metric (fp, def, sp);
+    fpclose_obj (fp, sp, 0);
+  }
 }
 
 /* Output JSON overall valid requests definition block. */
@@ -640,6 +645,24 @@ print_def_overall_invalid_reqs (FILE *fp, int sp) {
   fpopen_obj_attr (fp, OVERALL_FAILED, sp);
   print_def_metric (fp, def, sp);
   fpclose_obj (fp, sp, 0);
+}
+
+/* Output the new activity card definitions, when their source panels exist. */
+static void
+print_def_overall_activity (FILE *fp, int sp) {
+  GDefMetric def = {.datatype = "numeric", .cname = "gray"};
+  GComparisonMetric metric = COMPARISON_STATIC;
+
+  for (metric = COMPARISON_STATIC; metric <= COMPARISON_ERRORS; metric++) {
+    if (!ht_module_is_initialized (metric == COMPARISON_STATIC ? REQUESTS_STATIC : STATUS_CODES))
+      continue;
+
+    def.lbl = metric == COMPARISON_STATIC ? T_STATIC_REQUESTS : T_HTTP_ERRORS;
+    def.description = metric == COMPARISON_ERRORS ? _(HTTP_ERRORS_DESC) : NULL;
+    fpopen_obj_attr (fp, comparison_metric_key (metric), sp);
+    print_def_metric (fp, def, sp);
+    fpclose_obj (fp, sp, 0);
+  }
 }
 
 /* Output JSON process time definition block. */
@@ -688,14 +711,53 @@ print_def_overall_excluded (FILE *fp, int sp) {
     .datatype = "numeric",
   };
 
-#ifdef HAVE_LIBMAXMINDDB
-  if (conf.exclude_asn_idx || conf.include_asn_idx || ht_get_excluded_asns ()) {
-    def.lbl = T_EXCLUDE_IP_ASN;
-    def.secondary_datakey = OVERALL_EXCL_ASN_HITS;
-  }
-#endif
-
   fpopen_obj_attr (fp, OVERALL_EXCL_HITS, sp);
+  print_def_metric (fp, def, sp);
+  fpclose_obj (fp, sp, 0);
+
+#ifdef HAVE_LIBMAXMINDDB
+  def.lbl = T_EXCLUDE_ASN;
+  fpopen_obj_attr (fp, OVERALL_EXCL_ASN_HITS, sp);
+  print_def_metric (fp, def, sp);
+  fpclose_obj (fp, sp, 0);
+#endif
+}
+
+/* Describe ratios computed from analyzed requests and existing activity counts. */
+static void
+print_def_overall_ratios (FILE *fp, int sp) {
+  GDefMetric def = {
+    .lbl = _("Avg. Bytes / Request"),
+    .datatype = "bytes",
+    .description = _("Transferred bytes per analyzed request, including analyzed static requests. Excludes failed or filtered log entries.")
+  };
+
+  if (!comparison_metric_enabled (COMPARISON_ANALYZED))
+    return;
+
+  if (comparison_metric_enabled (COMPARISON_BANDWIDTH)) {
+    fpopen_obj_attr (fp, OVERALL_AVG_BYTES, sp);
+    print_def_metric (fp, def, sp);
+    fpclose_obj (fp, sp, 0);
+  }
+
+  if (!comparison_metric_enabled (COMPARISON_ERRORS))
+    return;
+
+  def.lbl = _("HTTP Error Rate");
+  def.datatype = "percent";
+  def.description = _("HTTP 4xx/5xx responses as a percentage of analyzed requests. Changes are percentage points (pp); lower is better.");
+  fpopen_obj_attr (fp, OVERALL_ERROR_RATE, sp);
+  print_def_metric (fp, def, sp);
+  fpclose_obj (fp, sp, 0);
+}
+
+/* Describe the source paths alongside the other log information. */
+static void
+print_def_overall_source (FILE *fp, int sp) {
+  GDefMetric def = {.lbl = T_LOG_PATH, .datatype = "string"};
+
+  fpopen_obj_attr (fp, OVERALL_LOG, sp);
   print_def_metric (fp, def, sp);
   fpclose_obj (fp, sp, 0);
 }
@@ -745,7 +807,7 @@ print_def_overall_log_size (FILE *fp, int sp) {
   };
   fpopen_obj_attr (fp, OVERALL_LOGSIZE, sp);
   print_def_metric (fp, def, sp);
-  fpclose_obj (fp, sp, 0);
+  fpclose_obj (fp, sp, 1);
 }
 
 /* Output JSON overall bandwidth definition block. */
@@ -757,7 +819,7 @@ print_def_overall_bandwidth (FILE *fp, int sp) {
   };
   fpopen_obj_attr (fp, OVERALL_BANDWIDTH, sp);
   print_def_metric (fp, def, sp);
-  fpclose_obj (fp, sp, 1);
+  fpclose_obj (fp, sp, 0);
 }
 
 /* Output JSON hits definition block. */
@@ -1160,16 +1222,19 @@ print_def_summary (FILE *fp, int sp, const GRealtimeStats *realtime) {
 
   print_def_overall_requests (fp, iisp, realtime);
   print_def_overall_valid_reqs (fp, iisp);
-  print_def_overall_invalid_reqs (fp, iisp);
-  print_def_overall_processed_time (fp, iisp);
   print_def_overall_visitors (fp, iisp);
-  print_def_overall_files (fp, iisp);
-  print_def_overall_excluded (fp, iisp);
-  print_def_overall_refs (fp, iisp);
-  print_def_overall_notfound (fp, iisp);
-  print_def_overall_static_files (fp, iisp);
-  print_def_overall_log_size (fp, iisp);
   print_def_overall_bandwidth (fp, iisp);
+  print_def_overall_activity (fp, iisp);
+  print_def_overall_files (fp, iisp);
+  print_def_overall_static_files (fp, iisp);
+  print_def_overall_notfound (fp, iisp);
+  print_def_overall_refs (fp, iisp);
+  print_def_overall_invalid_reqs (fp, iisp);
+  print_def_overall_excluded (fp, iisp);
+  print_def_overall_processed_time (fp, iisp);
+  print_def_overall_ratios (fp, iisp);
+  print_def_overall_source (fp, iisp);
+  print_def_overall_log_size (fp, iisp);
 
   /* close metrics block */
   fpclose_obj (fp, isp, 1);
@@ -1183,6 +1248,35 @@ print_json_i18n_def (FILE *fp) {
 
   /* *INDENT-OFF* */
   static const char *json_i18n[][2] = {
+    {"overall_traffic"          , OVERVIEW_TRAFFIC}                           ,
+    {"overall_content"          , OVERVIEW_CONTENT}                           ,
+    {"overall_log"              , OVERVIEW_LOG}                               ,
+    {"overall_next_cards"       , N_("Next cards")}                           ,
+    {"overall_previous_cards"   , N_("Previous cards")}                       ,
+    {"compare"                  , COMPARE_LABEL}                              ,
+    {"compare_off"              , COMPARE_OFF}                                ,
+    {"compare_1h"               , COMPARE_HOUR}                               ,
+    {"compare_6h"               , COMPARE_SIX_HOURS}                          ,
+    {"compare_12h"              , COMPARE_TWELVE_HOURS}                       ,
+    {"compare_1d"               , COMPARE_DAY}                                ,
+    {"compare_3d"               , COMPARE_THREE_DAYS}                         ,
+    {"compare_7d"               , COMPARE_WEEK}                               ,
+    {"compare_14d"              , COMPARE_FORTNIGHT}                          ,
+    {"compare_30d"              , COMPARE_MONTH}                              ,
+    {"compare_unavailable"      , COMPARE_UNAVAILABLE}                        ,
+    {"compare_no_baseline"      , COMPARE_NO_BASELINE}                        ,
+    {"compare_no_baseline_short", COMPARE_TUI_NO_BASELINE}                    ,
+    {"compare_current"          , COMPARE_CURRENT}                            ,
+    {"compare_previous"         , COMPARE_PREVIOUS}                           ,
+    {"compare_vs"               , COMPARE_VS}                                 ,
+    {"compare_visitors_window"  , COMPARE_VISITORS_WINDOW}                    ,
+    {"compare_history_note"     , COMPARE_HISTORY_NOTE}                       ,
+    {"compare_legend"           , COMPARE_LEGEND}                             ,
+    {"compare_inspect"          , COMPARE_INSPECT}                            ,
+    {"compare_distinct_note"    , COMPARE_DISTINCT_NOTE}                      ,
+    {"compare_distinct_legend"  , COMPARE_DISTINCT_LEGEND}                    ,
+    {"compare_total_note"       , COMPARE_TOTAL_NOTE}                         ,
+    {"compare_failed_note"      , COMPARE_FAILED_NOTE}                        ,
     {"theme"                    , HTML_REPORT_NAV_THEME}                        ,
     {"dark_gray"                , HTML_REPORT_NAV_DARK_GRAY}                    ,
     {"bright"                   , HTML_REPORT_NAV_BRIGHT}                       ,

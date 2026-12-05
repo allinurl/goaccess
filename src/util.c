@@ -50,6 +50,7 @@
 #include <unistd.h>
 #include <libgen.h>
 #include <limits.h>
+#include <wchar.h>
 
 #include <netinet/in.h>
 #include <sys/socket.h>
@@ -62,6 +63,10 @@
 
 /* Maximum number of decimal digits in a uint64_t value. */
 #define UINT64_DECIMAL_DIGITS 20
+/* Group decimal counts in threes for terminal overview readability. */
+#define DECIMAL_DIGIT_GROUP 3
+/* A separator appears only between complete groups of decimal digits. */
+#define UINT64_GROUPED_DIGITS (UINT64_DECIMAL_DIGITS + (UINT64_DECIMAL_DIGITS - 1) / DECIMAL_DIGIT_GROUP)
 
 pthread_mutex_t tz_mutex = PTHREAD_MUTEX_INITIALIZER;
 
@@ -109,6 +114,68 @@ static const char *const codes[600] = {
   [561] = STATUS_CODE_561,
   [598] = STATUS_CODE_598, STATUS_CODE_599,
 };
+
+/* Decode one display character, treating invalid bytes as single cells.
+ *
+ * On success, the consumed byte count is returned and width is set.
+ * On invalid input, one byte is consumed and the conversion state is reset. */
+static size_t
+display_character (const char *str, size_t left, mbstate_t *state, int *width) {
+  wchar_t ch = 0;
+  size_t bytes = mbrtowc (&ch, str, left, state);
+
+  *width = 1;
+  if (bytes == (size_t) -1 || bytes == (size_t) -2 || !bytes) {
+    memset (state, 0, sizeof (*state));
+    return 1;
+  }
+
+  *width = MAX (wcwidth (ch), 0);
+  return bytes;
+}
+
+/* Measure the display cells occupied by a string in the current locale.
+ *
+ * On success, the display width is returned.
+ * For a null or empty string, zero is returned. */
+size_t
+str_cell_width (const char *str) {
+  mbstate_t state = { 0 };
+  size_t bytes = 0, left = str ? strlen (str) : 0, width = 0;
+  int cells = 0;
+
+  while (left) {
+    bytes = display_character (str, left, &state, &cells);
+    width += cells;
+    str += bytes;
+    left -= bytes;
+  }
+
+  return width;
+}
+
+/* Find the longest complete-character prefix fitting a display-cell limit.
+ *
+ * On success, the prefix length in bytes is returned.
+ * If no character fits or the string is null, zero is returned. */
+size_t
+str_cell_prefix (const char *str, size_t limit) {
+  mbstate_t state = { 0 };
+  size_t bytes = 0, left = str ? strlen (str) : 0, length = 0, width = 0;
+  int cells = 0;
+
+  while (left) {
+    bytes = display_character (str + length, left, &state, &cells);
+    if (width + cells > limit)
+      break;
+
+    width += cells;
+    length += bytes;
+    left -= bytes;
+  }
+
+  return length;
+}
 
 const char *
 basename_only (const char *path) {
@@ -1121,6 +1188,26 @@ u642str (uint64_t d, int width) {
   sprintf (s, "%*" PRIu64, width, d);
 
   return s;
+}
+
+/* Format a count with visible thousands separators.
+ *
+ * On success, an allocated decimal string is returned.
+ * On allocation failure, the process terminates. */
+char *
+u64_to_grouped_str (uint64_t count) {
+  char digits[UINT64_DECIMAL_DIGITS + 1] = { 0 }, grouped[UINT64_GROUPED_DIGITS + 1] = { 0 };
+  size_t i = 0, pos = 0, length = 0;
+
+  snprintf (digits, sizeof (digits), "%" PRIu64, count);
+  length = strlen (digits);
+  for (i = 0; i < length; i++) {
+    if (i && (length - i) % DECIMAL_DIGIT_GROUP == 0)
+      grouped[pos++] = ',';
+    grouped[pos++] = digits[i];
+  }
+
+  return xstrdup (grouped);
 }
 
 /* Format an unsigned fixed-point value using a power-of-ten scale.

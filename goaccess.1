@@ -34,6 +34,182 @@ Optionally, date specificity can be set to the hour level using
 which will display dates such as 05/Jun/2016:16, or to the minute level
 producing 05/Jun/2016:16:59. This is great if you want to track your daily
 traffic at the hour or minute level.
+.IP "Overall comparisons"
+Use
+.I --compare-window=1h|6h|12h|1d|3d|7d|14d|30d
+to enable comparison history and set both its maximum window and initial
+selection. The default,
+.IR off ,
+collects no extra comparison history. A 1d limit offers Off, 1h, 6h, 12h, and
+1d at runtime; a 3d limit also offers 3d. Larger limits retain more history and
+can use more RAM. Changing the report selector does not change the startup
+retention limit.
+.IP
+In HTML, use the segmented Compare selector above the overall cards. In the terminal,
+press w or W to cycle within the configured limit. Static HTML reports can also
+switch windows without rereading logs. Browser preferences outside the current
+limit fall back to the configured initial selection. Comparisons show a selected
+period's count and percentage change from the preceding period of equal length.
+Overall totals and panel date ranges remain unchanged.
+.IP
+The HTML overview groups cards into Traffic, Content & Errors, and Log, with
+two shared card rows on desktop. Groups stack on narrower screens. Each card
+shows its report total, with the selected window count and change badge below
+when a comparison is available. Sparklines sit beside the totals; hover, tap,
+or keyboard focus reveals individual samples without hiding the total.
+Badge colors follow the same preferred directions as the terminal.
+Section labels run vertically beside the cards. When cards do not fit, use the
+section's previous/next carets or swipe horizontally to reveal them. Paging and
+keyboard focus survive live updates. The Compare controls share the title row;
+the selected dates appear immediately below it.
+.IP
+Traffic includes Average Bytes per Request; Content & Errors includes HTTP Error
+Rate. Both use analyzed requests, excluding failed or filtered log entries but
+including static requests analyzed with --ignore-statics=req. Window averages
+use the period's total bytes divided by its analyzed request count. Error rates
+are HTTP 4xx/5xx responses divided by analyzed requests; their changes use
+percentage points (pp), with decreases shown in green. Samples without analyzed
+requests show a gap instead of a zero rate. These ratios reuse numeric counters
+and add no distinct-entry tracking. Log cards include separate IP and ASN
+exclusions when supported, log sources, parsing time and throughput, and live Req/s
+when enabled.
+.IP
+The compareWindow HTML preference can set a smaller initial window within the
+command-line limit, for example:
+.nf
+--compare-window=1d --html-prefs='{"compareWindow":"6h"}'
+.fi
+Saved browser selections take precedence over the HTML default.
+.IP
+The terminal overview groups metrics into Traffic and Content & Errors tables,
+with a separate Log table for processing and exclusion diagnostics when space
+permits. Groups span the available width, including with comparisons Off.
+Each metric appears once, with its Report total, selected Window value, and
+percentage Change. These headings remain the same across comparison windows;
+the selected and baseline dates appear above the tables. The Log heading shows
+LPT (log parsing time) and average processed requests per parsing second, captured
+after initial parsing. Req/s remains the live incoming request rate. Group
+headings use the panel header colors, with a blank row above and below the
+metrics when space permits.
+Report and Log values use the same muted color as the notes while metric labels retain
+their normal color. Selected Window values use the overall-value color;
+zero values remain muted.
+The highlighted selector lists only windows allowed by
+the command-line limit; w/W moves forward/backward through them.
+.IP
+Narrow terminals omit the Report column when needed and show an Off = report
+totals hint; switching comparisons Off shows the full-report totals. Tables
+stack when they cannot fit side by side. Very short terminals show an explicit
+resize hint instead of a partially drawn table. On narrower terminals, log
+diagnostics, including LPT, wrap beneath the metric tables.
+Failed Requests has no reliable time comparison and displays
+a dash in the Window and Change columns, even when its report count is zero.
+.IP
+Arrows indicate increase, no change, or decrease. The terminal colors increases
+in Valid Requests, Unique Visitors, and Referrers green and decreases red;
+HTTP 4xx/5xx and Not Found use the opposite preference. Bandwidth, Static Requests,
+Requested URLs, and Static Files remain neutral. These are display conventions,
+not a determination that traffic is useful or harmful. Zero values and unchanged
+comparisons are muted. Compact notes above the keyboard hints explain
+zero/unchanged values, a dash for unavailable comparisons, and n/a for a zero
+previous count. These notes use the existing top padding when space permits;
+there is no separate legend row below the metrics.
+UTF-8 terminals with wide-character curses use Unicode arrows; other terminals
+use ^, =, and v. COLOR_COMPARISON_POSITIVE and COLOR_COMPARISON_NEGATIVE customize
+the trend colors without changing the arrow direction. Default green/red shades
+follow the selected terminal theme.
+.IP
+Every available window provides totals and charts for Valid Requests, transferred
+bandwidth (when logged), Static Requests, HTTP 4xx/5xx (when status codes are
+available), Unique Visitors, Requested URLs, Static Files, Not Found, and
+Referrers. Disabled source panels have no comparison. All enabled metrics use
+the same sample intervals; incomplete history makes the comparison unavailable.
+.IP
+Unique Visitors counts each IP and user-agent fingerprint once within the whole
+selected period, and independently within the preceding period. It follows the
+existing visitor eligibility rules, including
+.IR --4xx-to-unique-count .
+Comparison visitor counts are independent of
+.IR --date-spec .
+The main report's visitor total and panel grouping keep their existing date
+specificity rules. Thus the selected period's visitor count can differ from the
+sum of the daily or hourly counts in the Visitors panel.
+.IP
+Requested URLs, Static Files, Not Found, and Referrers likewise count each stored
+entry once within each whole period. Request identity follows the same method,
+protocol, query-string, and normalization settings as the existing panels.
+Each chart sample separately deduplicates its entries; adding distinct samples
+can exceed the whole-period total.
+.IP
+Static Requests counts requests in the static panel, excluding not-found
+requests; Static Files counts distinct static URLs. HTTP 4xx/5xx counts requests
+returning status codes 400-599, including 404s; repeated requests count
+individually. Its HTML label tooltip and terminal help (?) explain the scope;
+the HTTP Status Codes panel provides the breakdown.
+Failed Requests counts log parsing failures, which may lack
+usable timestamps. Total Requests also includes failures and excluded records
+without retained timing information. Total Requests and Failed Requests have no
+time comparison. Their card tooltips explain this limitation.
+.IP
+Hourly windows compare completed calendar hours before the newest logged hour;
+the first logged hour is excluded because it may be partial. Daily windows compare
+whole calendar days before the newest retained date, excluding the first retained
+date. Boundaries use log timestamps after any configured timezone conversion,
+rather than report generation time. Hourly end boundaries are exclusive; daily
+end dates are inclusive. Calendar hours follow the displayed clock, so timezone
+transitions do not define elapsed-time windows.
+.IP
+Both periods need complete history on every date they touch. Missing dates make
+a comparison unavailable; empty intervals within a covered date count as zero.
+For example, 1d compares the preceding completed day with the day before it, so
+it needs two completed days plus the current partial date. A 3d limit retains six
+completed dates plus the current partial date. Earlier retained report data is
+also needed to establish that the first compared date is not the partially
+logged first date. Settings such as
+.I --keep-last
+can therefore limit comparison availability.
+.IP
+All comparable metrics use five-minute membership or activity history. The 1h
+chart has five-minute samples; 6h uses ten minutes; 12h uses twenty minutes;
+1d uses one hour; 3d uses two hours; 7d uses six hours; 14d uses twelve hours;
+and 30d uses one day. Charts contain at most 36 samples per period. A solid line
+shows the selected period, and a dashed line shows the preceding period on the
+same scale. Both have shaded areas that fade toward the bottom, with lighter
+shading for the preceding period. Arrow direction alone does not imply good or bad
+performance. A zero preceding period with nonzero current activity shows no
+previous activity instead of a percentage.
+.IP
+In HTML, hover over or tap a comparison card to inspect the chart in the
+foreground. The tooltip shows both periods' sample values and time ranges using
+the report's calendar times. Keyboard users can focus a card and use Left/Right
+to move between samples, Home/End to jump to either edge, and Escape to dismiss.
+The comparison selector supports keyboard navigation and retains its selection
+and focus during live updates.
+.IP
+Comparison storage is bounded by the configured maximum, independently of the
+report's overall retention. Numeric activity uses about 13.5 KiB per retained
+calendar date. Exact distinct tracking adds a numeric identity and membership
+code per retained entry/date in five panels. Entries appearing within one hour
+encode all twelve five-minute membership bits in the code. Entries appearing
+across hours use an additional 36-byte daily bitmap. Hash-table and bitmap-pool
+capacity add overhead. URLs, referrers, IPs, and user-agent strings are not copied.
+.IP
+Daily limits discard old comparison dates and their allocations. Hourly limits
+also discard expired membership within boundary dates as the newest logged hour
+advances. Numeric boundary-date counters remain available to verify completeness.
+Temporary query storage consists of a reusable panel-ID bitset and an exact
+visitor fingerprint set; both are freed after counting. RAM depends on distinct
+entries in the retained span, rather than the number of requests or selector
+options. Setting the runtime selector to Off hides comparisons but keeps
+collecting within the startup limit; use --compare-window=off at startup to
+avoid collecting history.
+.IP
+Comparison history is persisted with the database. Restoring with a smaller
+limit drops excess history; increasing the limit cannot reconstruct discarded
+membership. Older databases without complete comparison history need logs to be
+reparsed or enough new data to cover both periods. Main report totals remain
+available. JSON exposes the configured maximum, available presets, exact totals,
+and chart samples under general.comparison. CSV totals keep their existing format.
 .IP "Requested URLs"
 This panel displays requested non-static URLs, excluding requests classified
 as not found. URLs are taken from the access log and can identify files,
@@ -375,6 +551,8 @@ panel can be of color B.
   COLOR_OVERALL_LBLS
   COLOR_OVERALL_VALS
   COLOR_OVERALL_PATH
+  COLOR_COMPARISON_POSITIVE
+  COLOR_COMPARISON_NEGATIVE
   COLOR_ACTIVE_LABEL
   COLOR_BG
   COLOR_DEFAULT
@@ -946,6 +1124,12 @@ Prepend the virtual host to the request field, so the top requests show which
 virtual host they belong to. It requires the virtual host
 .I %v
 to be part of the log-format variable.
+.TP
+\fB\-\-compare-window=<off|1h|6h|12h|1d|3d|7d|14d|30d>
+Set the maximum overall comparison window and its initial selection. Defaults
+to off, which disables extra history collection. Select smaller windows at
+runtime with the HTML Compare selector or the terminal w/W keys. See
+Overall comparisons for supported metrics, visitor semantics, and data requirements.
 .TP
 \fB\-\-date-spec=<date|hr|min>
 Set the date specificity to either date (default), hr to display hours or min

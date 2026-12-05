@@ -44,6 +44,7 @@
 #include "json.h"
 
 #include "error.h"
+#include "comparison.h"
 #include "gkhash.h"
 #include "settings.h"
 #include "ui.h"
@@ -1122,6 +1123,135 @@ num_panels (void) {
   return npanels;
 }
 
+/* Write the numeric metrics supported by this window. */
+static void
+pcomparison_metrics (GJSON *json, const uint64_t values[COMPARISON_METRICS], unsigned mask, int sp) {
+  int metric = 0, count = 0;
+
+  popen_obj (json, sp);
+  for (metric = 0; metric < COMPARISON_METRICS; metric++) {
+    if (!(mask & COMPARISON_METRIC_BIT (metric)))
+      continue;
+    if (count++)
+      pjson (json, ",");
+
+    pskeyu64val (json, comparison_metric_key (metric), values[metric], sp, 1);
+  }
+
+  pclose_obj (json, sp, 1);
+}
+
+/* Write the bounded samples for one side of a comparison chart. */
+static void
+pcomparison_points (GJSON *json, const uint64_t *points, size_t count) {
+  size_t i = 0;
+
+  pjson (json, "[");
+  for (i = 0; i < count; i++) {
+    if (i)
+      pjson (json, ",");
+
+    pjson (json, "%" PRIu64, points[i]);
+  }
+
+  pjson (json, "]");
+}
+
+/* Write chart data only when there is enough detail to show a real trend. */
+static void
+pcomparison_series (GJSON *json, const GComparisonWindow *window, int sp) {
+  const GComparisonSeries *series = NULL;
+  int metric = 0, count = 0;
+
+  popen_obj_attr (json, "series", sp);
+  for (metric = 0; metric < COMPARISON_METRICS; metric++) {
+    series = &window->series[metric];
+    if (!(window->metrics & COMPARISON_METRIC_BIT (metric)) || series->count < 2)
+      continue;
+    if (count++)
+      pjson (json, ",");
+
+    popen_obj_attr (json, comparison_metric_key (metric), sp);
+    pjson (json, "\"current\":");
+    pcomparison_points (json, series->current, series->count);
+    pjson (json, ",\"previous\":");
+    pcomparison_points (json, series->previous, series->count);
+    pclose_obj (json, sp, 1);
+  }
+
+  pclose_obj (json, sp, 1);
+}
+
+/* Write one selectable window with explicit availability and calendar bounds. */
+static void
+pcomparison_window (GJSON *json, const GComparison *snapshot, int index, int sp) {
+  GComparisonWindow window = { 0 };
+  int available = comparison_window (snapshot, index, &window);
+
+  popen_obj (json, sp);
+  pskeysval (json, "id", comparison_window_name (index), sp, 0);
+  pskeyu64val (json, "available", available, sp, 0);
+  pskeysval (json, "current_start", window.current_start, sp, 0);
+  pskeysval (json, "current_end", window.current_end, sp, 0);
+  pskeysval (json, "previous_start", window.previous_start, sp, 0);
+  pskeysval (json, "previous_end", window.previous_end, sp, !available);
+
+  if (available) {
+    pjson (json, "\"current\":");
+    pcomparison_metrics (json, window.current, window.metrics, sp);
+    pjson (json, ",\"previous\":");
+    pcomparison_metrics (json, window.previous, window.metrics, sp);
+    pjson (json, ",");
+    pcomparison_series (json, &window, sp);
+  }
+
+  pclose_obj (json, sp, 1);
+}
+
+/* Include bounded comparisons so static and live HTML can switch locally. */
+static void
+poverall_comparison (GJSON *json, int sp) {
+  GComparison snapshot = { 0 };
+  int i = 0;
+
+  comparison_snapshot (&snapshot);
+  popen_obj_attr (json, "comparison", sp);
+  pskeysval (json, "default_window", comparison_window_name (conf.compare_window), sp, 0);
+  pskeysval (json, "max_window", comparison_window_name (conf.compare_max_window), sp, 0);
+  pskeysval (json, "visitor_basis", "window", sp, 0);
+  pskeyu64val (json, "anchor", snapshot.anchor, sp, 0);
+  popen_arr_attr (json, "distinct_metrics", sp);
+  for (i = COMPARISON_VISITORS; i < COMPARISON_METRICS; i++) {
+    if (i != COMPARISON_VISITORS)
+      pjson (json, ",");
+
+    pjson (json, "\"%s\"", comparison_metric_key (i));
+  }
+
+  pclose_arr (json, sp, 0);
+  popen_arr_attr (json, "windows", sp);
+
+  for (i = 0; i <= conf.compare_max_window; i++) {
+    if (i)
+      pjson (json, ",");
+
+    pcomparison_window (json, &snapshot, i, sp);
+  }
+
+  pclose_arr (json, sp, 1);
+  pclose_obj (json, sp, 0);
+}
+
+/* Write the supported activity counts without changing distinct-entry cards. */
+static void
+poverall_activity (GJSON *json, int sp) {
+  GComparisonMetric metric = COMPARISON_STATIC;
+
+  for (metric = COMPARISON_STATIC; metric <= COMPARISON_ANALYZED; metric++)
+    if (comparison_metric_enabled (metric))
+      pskeyu64val (json, comparison_metric_key (metric), comparison_total (metric), sp, 0);
+}
+
 /* Write to a buffer overall data. */
 static void
 print_json_summary (GJSON *json, GHolder *holder, const GRealtimeStats *realtime) {
@@ -1146,6 +1276,8 @@ print_json_summary (GJSON *json, GHolder *holder, const GRealtimeStats *realtime
   poverall_invalid_reqs (json, isp);
   /* generated time */
   poverall_processed_time (json, isp);
+  if (realtime)
+    pskeyu64val (json, OVERALL_PARSING_RATE, realtime->parsing_rate, isp, 0);
   /* visitors */
   poverall_visitors (json, isp);
   /* files */
@@ -1166,6 +1298,8 @@ print_json_summary (GJSON *json, GHolder *holder, const GRealtimeStats *realtime
   poverall_log_size (json, isp);
   /* bandwidth */
   poverall_bandwidth (json, isp);
+  poverall_activity (json, isp);
+  poverall_comparison (json, isp);
   /* log path */
   poverall_log (json, isp);
   pclose_obj (json, sp, num_panels () > 0 ? 0 : 1);
@@ -1228,7 +1362,7 @@ get_json (GHolder *holder, int escape_html, const GRealtimeStats *realtime) {
 
 /* Entry point to generate a json report writing it to the fp */
 void
-output_json (GHolder *holder, const char *filename) {
+output_json (GHolder *holder, const char *filename, const GRealtimeStats *realtime) {
   GJSON *json = NULL;
   FILE *fp;
 
@@ -1245,7 +1379,7 @@ output_json (GHolder *holder, const char *filename) {
     nlines = 1;
 
   /* spit it out */
-  if ((json = init_json_output (holder, NULL)) && json->size > 0) {
+  if ((json = init_json_output (holder, realtime)) && json->size > 0) {
     fprintf (fp, "%s", json->buf);
     free_json (json);
   }

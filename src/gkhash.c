@@ -37,6 +37,7 @@
 #include <sys/mman.h>
 
 #include "gkhash.h"
+#include "comparison-recent.h"
 
 #include "error.h"
 #include "persistence.h"
@@ -1653,6 +1654,8 @@ free_igdb (khash_t (igdb) *hash, khint_t k) {
   des_igkh (get_hdb (db, MTRC_DATES));
   free_logs (db->logs);
   free_cache (db->cache);
+  comparison_recent_free (db->comparison_recent);
+  free (db->comparison.buckets);
   free_app_metrics (db->hdb);
 
   kh_del (igdb, hash, k);

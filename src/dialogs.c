@@ -207,6 +207,13 @@ static const char *help_main[] = {
   "interactive viewer that runs in a terminal in *nix systems or",
   "through your browser.",
   "",
+  N_("OVERALL METRICS:"),
+  "",
+  N_("HTTP 4xx/5xx: requests returning status codes 400-599."),
+  N_("Includes 404s. Repeated requests count individually."),
+  N_("See HTTP Status Codes for the breakdown."),
+  N_("Failed Requests counts log parsing failures."),
+  "",
   "KEYS:",
   "",
   "1-9,0     Jump to panel by position (1st, 2nd, ... 10th)",
@@ -224,6 +231,7 @@ static const char *help_main[] = {
   "-         Collapse selected item children",
   "s         Sort options for current module",
   "p         Reorder panels",
+  "w/W       Cycle overall comparison window (forward/backward)",
   "/         Search across all modules (regex allowed)",
   "n         Find next occurrence",
   "m/M       Cycle through chart metrics (forward/backward)",
@@ -260,7 +268,7 @@ load_help_popup (WINDOW *main_win) {
 
   menu->items = (GItem *) xcalloc (n, sizeof (GItem));
   for (i = 0; i < n; ++i) {
-    menu->items[i].name = alloc_string (help_main[i]);
+    menu->items[i].name = alloc_string (_(help_main[i]));
     menu->items[i].checked = 0;
   }
 

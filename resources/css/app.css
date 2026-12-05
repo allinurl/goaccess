@@ -636,6 +636,22 @@ ol[role="list"] {
 	list-style: none;
 }
 
+#overall {
+	--comparison-color: #979797;
+	--comparison-surface: 255, 255, 255;
+	--overall-text: #242931;
+	--overall-muted: #657083;
+	--overall-border: #dce1e8;
+	--overall-controls: #e9ecf1;
+	--overall-accent-neutral: #cbd5e1;
+	--overall-accent-total: #0f1214;
+	--overall-accent-valid: #229f75;
+	--overall-accent-visitors: #3b82f6;
+	--overall-accent-failed: #ff303e;
+	--comparison-positive: #13783c;
+	--comparison-negative: #bd2828;
+}
+
 #overall h2,
 #overall p {
 	margin: 0;
@@ -643,10 +659,14 @@ ol[role="list"] {
 
 #overall hgroup {
 	display: flex;
-	justify-content: space-between;
+	align-items: center;
 	flex-wrap: wrap;
-	gap: 0.75em;
-	margin-block-end: 4px;
+	gap: 8px 16px;
+	margin-block-end: 6px;
+}
+
+#overall-heading {
+	margin-right: auto !important;
 }
 
 #overall hgroup p {
@@ -655,71 +675,447 @@ ol[role="list"] {
 	font-size: 18px;
 }
 
-#overall ul {
-	margin-block-end: 0;
+#overall .overall-groups {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+#overall .overall-group {
+	--visible-columns: 2;
+	display: flex;
+	flex: 1 1 0;
+	gap: 6px;
+	min-width: 0;
+}
+
+#overall .overall-rail {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+	flex: 0 0 28px;
+	padding-block: 2px;
+	border-radius: 6px;
+	background: var(--overall-controls);
+}
+
+#overall .overall-group h3 {
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	margin: auto 0;
+	color: var(--overall-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0;
+	white-space: nowrap;
+}
+
+#overall .overall-rail button {
+	visibility: hidden;
+	border: 0;
 	padding: 0;
+	width: 24px;
+	height: 22px;
+	line-height: 20px;
+	font-size: 22px;
+	border-radius: 4px;
+	color: var(--overall-text);
+	background: transparent;
 }
 
-#overall li span {
-	display: block;
+#overall .has-overflow .overall-rail button {
+	visibility: visible;
 }
 
-#overall li span:first-of-type {
-	font-size: 85%;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+#overall .overall-rail [aria-disabled="true"] {
+	opacity: 0.3;
+	cursor: default;
+}
+
+#overall .overall-rail button[aria-disabled="false"]:hover {
+	background: rgb(var(--comparison-surface));
+}
+
+#overall .overall-rail button:focus-visible {
+	outline: 2px solid var(--comparison-color);
+}
+
+#overall .overall-cards {
+	display: grid;
+	grid-template-rows: repeat(2, 78px);
+	grid-auto-flow: column;
+	grid-auto-columns: calc((100% - (var(--visible-columns) - 1) * 8px) / var(--visible-columns));
+	gap: 8px;
+	min-width: 0;
 	width: 100%;
+	margin: 0;
+	padding: 0;
+	position: relative;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	overscroll-behavior-x: contain;
 }
 
-#overall li span:last-of-type {
-	font-size: 2.5rem;
-	font-weight: 500;
-	line-height: 1.1;
+#overall .overall-cards::-webkit-scrollbar {
+	display: none;
+}
+
+#overall .overall-cards > li {
+	--overall-card-accent: var(--overall-accent-neutral);
+	scroll-snap-align: start;
+	min-width: 0;
+	container-type: inline-size;
+}
+
+#overall .overall-cards > li.black {
+	--overall-card-accent: var(--overall-accent-total);
+}
+
+#overall .overall-cards > li.green {
+	--overall-card-accent: var(--overall-accent-valid);
+}
+
+#overall .overall-cards > li.blue {
+	--overall-card-accent: var(--overall-accent-visitors);
+}
+
+#overall .overall-cards > li.red {
+	--overall-card-accent: var(--overall-accent-failed);
+}
+
+#overall .overall-card {
+	display: grid;
+	grid-template-columns: minmax(0, max-content) minmax(24px, 1fr);
+	grid-template-rows: 18px 28px 18px;
+	align-content: start;
+	align-items: center;
+	column-gap: 6px;
+	min-height: 78px;
+	height: 100%;
+	/* Keep the label at the same height while giving every card one accent border. */
+	padding: 4px 9px 6px;
+	border: 1px solid var(--overall-border);
+	border-top: 3px solid var(--overall-card-accent);
+	border-radius: 6px;
+	background: rgb(var(--comparison-surface));
+	color: var(--overall-text);
+	position: relative;
+}
+
+#overall .overall-card-label {
+	grid-column: 1 / -1;
+	color: var(--overall-muted);
+	font-size: 12px;
+	line-height: 18px;
+}
+
+#overall .overall-card-label > .fa {
+	margin-right: 3px;
+	font-size: 11px;
+}
+
+#overall .overall-card-total {
+	grid-column: 1 / -1;
+	grid-row: 2;
+	font-size: clamp(16px, 10cqi, 24px);
+	font-weight: 600;
+	line-height: 1.15;
+	font-variant-numeric: tabular-nums;
+}
+
+#overall .has-comparison-chart > .overall-card-total {
+	grid-column: 1;
+}
+
+#overall .overall-card-label,
+#overall .overall-card-total {
+	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-#overall li div {
-	background: #ffffff;
-	color: rgb(36, 36, 36);
-	margin-top: 0.5rem;
-	padding: 0.9rem;
-	border-radius: 10px;
-	position: relative;
+/* Use the chart and change-badge space for report totals when comparisons are off. */
+#overall.overall-totals .overall-card {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: 18px minmax(0, 1fr) auto;
+}
+
+#overall.overall-totals .overall-card-total {
+	font-size: clamp(18px, 13cqi, 28px);
+	line-height: 1.1;
+}
+
+#overall.overall-totals .overall-card-detail {
+	line-height: 14px;
+}
+
+#overall-comparison {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	color: var(--overall-muted);
+	font-size: 12px;
+}
+
+#overall-comparison[hidden] {
+	display: none;
+}
+
+#comparison-label {
+	color: var(--overall-text);
+	font-weight: 600;
+}
+
+#comparison-window {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 3px;
+	border-radius: 6px;
+	background: var(--overall-controls);
+}
+
+#comparison-window button {
+	border: 0;
+	border-radius: 4px;
+	padding: 3px 10px;
+	background: transparent;
+	color: var(--overall-muted);
+	font-size: inherit;
+	font-weight: 600;
+	line-height: 18px;
+}
+
+#comparison-window button:hover {
+	color: var(--overall-text);
+}
+
+#comparison-window [aria-checked="true"] {
+	background: rgb(var(--comparison-surface));
+	color: var(--overall-text);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+#comparison-window button:focus-visible {
+	outline: 2px solid var(--comparison-color);
+	outline-offset: 1px;
+}
+
+#overall .comparison-range {
+	display: block;
+	margin: -2px 0 6px;
+	color: var(--overall-muted);
+	font-size: 11px;
+	line-height: 16px;
+}
+
+#overall .comparison-range:empty,
+#overall .comparison-range[hidden] {
+	display: none;
+}
+
+#overall .overall-card-detail {
+	grid-row: 3;
+	grid-column: 1 / -1;
+	color: var(--overall-muted);
+	font-size: 11px;
+}
+
+#overall #log_path {
+	font-size: 13px;
+}
+
+#overall .comparison-value {
+	grid-column: 1 / -1;
+	grid-row: 3;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+	font-size: 11px;
+	line-height: 18px;
+	white-space: nowrap;
+}
+
+#overall .comparison-period {
+	color: var(--overall-muted);
+}
+
+/* Preserve the window label and badge; the title exposes any clipped count. */
+#overall .comparison-count {
+	min-width: 0;
 	overflow: hidden;
-	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+	text-overflow: ellipsis;
+	font-weight: 600;
 }
 
-#overall li div::before {
+#overall .comparison-change {
+	flex-shrink: 0;
+	padding: 0 5px;
+	border-radius: 4px;
+	font-weight: 600;
+	line-height: 16px;
+	background: var(--overall-controls);
+	color: var(--overall-muted);
+}
+
+#overall .comparison-positive {
+	color: var(--comparison-positive);
+	background: rgba(22, 163, 74, 0.12);
+}
+
+#overall .comparison-negative {
+	color: var(--comparison-negative);
+	background: rgba(220, 38, 38, 0.12);
+}
+
+#overall .comparison-chart {
+	grid-column: 2;
+	grid-row: 2;
+	width: 100%;
+	height: 28px;
+	pointer-events: none;
+	color: var(--comparison-color);
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1;
+}
+
+/* Keep full report totals readable when a group has less room. */
+@container (max-width: 165px) {
+	#overall .overall-card {
+		column-gap: 4px;
+		padding-inline: 6px;
+	}
+
+	#overall .overall-card-total {
+		font-size: clamp(14px, 10cqi, 16px);
+	}
+
+	#overall .comparison-value {
+		gap: 3px;
+		font-size: 10px;
+	}
+
+	#overall .comparison-change {
+		padding-inline: 3px;
+	}
+}
+
+#overall .comparison-area {
+	stroke: none;
+	opacity: 0.18;
+}
+
+#overall .comparison-area-previous {
+	opacity: 0.12;
+}
+
+#overall .comparison-current {
+	opacity: 0.8;
+}
+
+#overall .comparison-previous {
+	opacity: 0.6;
+	stroke-dasharray: 4 3;
+}
+
+#overall .has-comparison-chart:focus-visible {
+	outline: 2px solid var(--comparison-color);
+	outline-offset: -2px;
+}
+
+#overall .comparison-active .comparison-current {
+	opacity: 1;
+}
+
+#overall .comparison-active .comparison-previous {
+	opacity: 0.85;
+}
+
+#overall .comparison-cursor {
+	display: none;
+}
+
+#overall .comparison-active .comparison-cursor {
+	display: initial;
+}
+
+#overall .comparison-guide {
+	opacity: 0.4;
+	stroke-dasharray: 2 3;
+}
+
+#overall .comparison-marker-current {
+	fill: currentColor;
+}
+
+#overall .comparison-marker-previous {
+	fill: rgb(var(--comparison-surface));
+}
+
+.comparison-tooltip {
+	position: fixed;
+	z-index: 1100;
+	pointer-events: none;
+	width: max-content;
+	max-width: calc(100vw - 16px);
+	padding: 8px 10px;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.comparison-tooltip[hidden] {
+	display: none;
+}
+
+.comparison-tooltip-heading {
+	display: block;
+	margin-bottom: 4px;
+}
+
+.comparison-sample {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	column-gap: 12px;
+	margin-top: 4px;
+}
+
+.comparison-sample-label::before {
 	content: "";
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 4px;
+	display: inline-block;
+	width: 14px;
+	margin-right: 6px;
+	vertical-align: middle;
+	border-top: 1px solid var(--comparison-color);
 }
 
-/* Color variants */
-#overall li.black div::before {
-	background: #0F1214;
+.comparison-sample-previous .comparison-sample-label::before {
+	border-top-style: dashed;
 }
 
-#overall li.gray div::before {
-	background: #cbd5e1;
+.comparison-sample-time {
+	grid-column: 1 / -1;
+	opacity: 0.8;
 }
 
-#overall li.red div::before {
-	background: #FF303E;
+/* Groups share two card rows on desktop and stack on narrower screens. */
+@media (min-width: 992px) {
+	#overall .overall-groups {
+		flex-direction: row;
+	}
 }
 
-#overall li.blue div::before {
-	background: #3b82f6;
-}
-
-#overall li.green div::before {
-	background: #229f75;
+/* A third column becomes useful only once the cards have enough reading room. */
+@media (min-width: 1600px), (min-width: 576px) and (max-width: 991px) {
+	#overall .overall-group {
+		--visible-columns: 3;
+	}
 }
 
 @media (max-width: 767px) {
@@ -1073,12 +1469,16 @@ nav li:hover {
 	background-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-.dark #overall li span:first-of-type {
-	color: #9e9e9e;
-}
-
-.dark #overall li span:last-of-type {
-	color: #FFF;
+.dark #overall {
+	--overall-text: #edf0f5;
+	--overall-muted: #adb6c6;
+	--overall-controls: rgba(255, 255, 255, 0.07);
+	--overall-accent-total: #94a3b8;
+	--overall-accent-valid: #58b894;
+	--overall-accent-visitors: #72a9ee;
+	--overall-accent-failed: #e56872;
+	--comparison-positive: #7bdda0;
+	--comparison-negative: #ff9696;
 }
 
 .dark .dropdown-menu>li>a {
@@ -1255,13 +1655,11 @@ html.dark.blue,
 	background-color: #172033;
 }
 
-.dark.blue #overall li.gray div {
-	border-top: 4px solid #334155;
-}
-
-.dark.blue #overall li div {
-	background: #1e2b43;
-	border-radius: 10px;
+.dark.blue #overall {
+	--comparison-color: #4486df;
+	--comparison-surface: 30, 43, 67;
+	--overall-border: #334155;
+	--overall-accent-neutral: #586f91;
 }
 
 .dark.blue .btn-default {
@@ -1434,13 +1832,11 @@ html.dark.gray,
 	background-color: #1a1a1a;
 }
 
-.dark.gray #overall li.gray div {
-	border-top: 4px solid #444;
-}
-
-.dark.gray #overall li div {
-	background: #2a2a2a;
-	border-radius: 10px;
+.dark.gray #overall {
+	--comparison-color: #979797;
+	--comparison-surface: 42, 42, 42;
+	--overall-border: #444;
+	--overall-accent-neutral: #707070;
 }
 
 .dark.gray .btn-default {
@@ -1600,9 +1996,11 @@ html.dark.purple,
 	background-color: #181824;
 }
 
-.dark.purple #overall li div {
-	background: #2a2240;
-	border-radius: 10px;
+.dark.purple #overall {
+	--comparison-color: #7f669d;
+	--comparison-surface: 42, 34, 64;
+	--overall-border: #4b3f72;
+	--overall-accent-neutral: #7f669d;
 }
 
 .dark.purple .btn-default {

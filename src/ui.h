@@ -70,6 +70,12 @@
 #define OVERALL_DATETIME      "date_time"
 #define OVERALL_REQ           "total_requests"
 #define OVERALL_REQ_PER_SEC   "requests_per_second"
+#define OVERALL_PARSING_RATE  "parsing_requests_per_second"
+#define OVERALL_ANALYZED      "analyzed_requests"
+#define OVERALL_AVG_BYTES     "average_response_size"
+#define OVERALL_ERROR_RATE    "http_error_rate"
+#define OVERALL_STATIC_REQUESTS "static_requests"
+#define OVERALL_HTTP_ERRORS     "http_errors"
 #define OVERALL_VALID         "valid_requests"
 #define OVERALL_GENTIME       "generation_time"
 #define OVERALL_FAILED        "failed_requests"
@@ -229,7 +235,6 @@ typedef struct GOutput_ {
 /* Core UI functions */
 const GOutput *output_lookup (GModule module);
 GSpinner *new_gspinner (void);
-char *get_overall_header (GHolder * h);
 char *input_string (WINDOW * win, int pos_y, int pos_x, size_t max_width, const char *str,
                     int enable_case, int *toggle_case);
 char *set_default_string (WINDOW * win, int pos_y, int pos_x, size_t max_width, const char *str);
@@ -254,7 +259,6 @@ void set_wbkgd (WINDOW * main_win, WINDOW * header_win);
 void term_size (WINDOW * header_win, WINDOW * main_win, int *main_win_height);
 void ui_spinner_create (GSpinner * spinner);
 void unlock_spinner (void);
-void update_active_module (WINDOW * header_win, GModule current);
 
 /* Per-item expand/collapse state management */
 void init_item_expanded (GScrollModule * smod, int num_items);

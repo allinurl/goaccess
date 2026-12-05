@@ -33,6 +33,7 @@
 #include <stdint.h>
 
 #include "anonymize.h"
+#include "comparison.h"
 #include "gslist.h"
 #include "gstorage.h"
 #include "khash.h"
@@ -85,6 +86,8 @@ typedef struct GKHashDB_ {
 
 /* DB */
 struct GKDB_ {
+  GComparisonStore comparison; /* numeric history bounded by the command-line limit */
+  GComparisonRecent *comparison_recent; /* recent panel identities with five-minute membership */
   GAnonymize anonymize;         /* one key per database, independent of visitor count */
   GKHashDB *hdb;                /* app-level hash tables */
   Logs *logs;                   /* logs parsing per db instance */

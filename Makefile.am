@@ -8,6 +8,7 @@ dist_noinst_DATA =                 \
   resources/css/bootstrap.min.css  \
   resources/css/fa.min.css         \
   resources/js/app.js              \
+  resources/js/comparison.js       \
   resources/js/charts.js           \
   resources/countries-110m.json    \
   resources/cities-10m.json        \
@@ -29,6 +30,7 @@ BUILT_SOURCES =       \
   src/countries110m.h \
   src/cities10m.h     \
   src/chartsjs.h      \
+  src/comparisonjs.h  \
   src/appjs.h
 
 CLEANFILES =                          \
@@ -42,6 +44,7 @@ CLEANFILES =                          \
   src/countries110m.h                 \
   src/cities10m.h                     \
   src/chartsjs.h                      \
+  src/comparisonjs.h                  \
   src/appjs.h                         \
   resources/tpls.html.tmp             \
   resources/countries-110m.json.tmp   \
@@ -138,6 +141,10 @@ endif
 if DEBUG
 	./bin2c $(srcdir)/resources/js/charts.js src/chartsjs.h charts_js
 endif
+# Comparison charts
+src/comparisonjs.h: bin2c$(EXEEXT) $(srcdir)/resources/js/comparison.js
+	./bin2c $(srcdir)/resources/js/comparison.js src/comparisonjs.h comparison_js
+
 # App.js
 src/appjs.h: bin2c$(EXEEXT) $(srcdir)/resources/js/app.js
 if HAS_SEDTR
@@ -166,6 +173,10 @@ goaccess_SOURCES = \
    src/color.h         \
    src/commons.c       \
    src/commons.h       \
+   src/comparison.c    \
+   src/comparison.h    \
+   src/comparison-recent.c \
+   src/comparison-recent.h \
    src/csv.c           \
    src/csv.h           \
    src/dialogs.c       \
@@ -206,6 +217,7 @@ goaccess_SOURCES = \
    src/opesys.h        \
    src/options.c       \
    src/options.h       \
+   src/overall.c       \
    src/output.c        \
    src/output.h        \
    src/parser.c        \

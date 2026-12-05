@@ -41,6 +41,13 @@ typedef struct GKHashMetric_ GKHashMetric;
  * Defined privately in gkmhash.c. */
 typedef struct GKCacheModule_ GKCacheModule;
 
+/* Caller-owned scratch set, sized by ht_distinct_bytes(), with a running count.
+ * Valid only while the module cache IDs remain unchanged. */
+typedef struct GDistinctSet_ {
+  uint64_t *bits;
+  uint32_t count;
+} GDistinctSet;
+
 /* Data store per module */
 typedef struct GKHashModule_ {
   GModule module;
@@ -184,6 +191,9 @@ char *ht_get_protocol (GModule module, uint32_t key);
 char *ht_get_root (GModule module, uint32_t key);
 uint32_t ht_get_hits (GModule module, int key);
 uint32_t ht_get_size_datamap (GModule module);
+size_t ht_distinct_bytes (GModule module);
+uint32_t ht_get_cache_key (GModule module, uint32_t identity);
+void ht_distinct_insert (GDistinctSet *set, uint32_t key);
 uint32_t ht_get_size_dates (void);
 uint32_t ht_sum_uniq_visitors (void);
 uint32_t ht_get_visitors (GModule module, uint32_t key);
