@@ -737,12 +737,22 @@ count_bw (int numdate, uint64_t resp_size) {
   ht_inc_cnt_bw (numdate, resp_size);
 }
 
+/* Increment an overall counter while serializing storage access. */
+static void
+count_overall (const char *key) {
+  /* parsing workers reach the overall counters concurrently, and the table
+   * holding them is not synchronized on its own */
+  lock_spinner ();
+  ht_inc_cnt_overall (key, 1);
+  unlock_spinner ();
+}
+
 /* Keep track of all invalid log strings. */
 static void
 count_invalid (GLog *glog, GLogItem *logitem, const char *line) {
   uint8_t idx = 0;
   atomic_fetch_add (&glog->invalid, 1);
-  ht_inc_cnt_overall ("failed_requests", 1);
+  count_overall ("failed_requests");
 
   if (conf.invalid_requests_log) {
     LOG_INVALID (("%s", line));
@@ -811,14 +821,6 @@ count_process_and_invalid (GLog *glog, GLogItem *logitem, const char *line) {
   count_invalid (glog, logitem, line);
 }
 
-/* Increment an exclusion counter while serializing storage access. */
-static void
-count_excluded (const char *key) {
-  lock_spinner ();
-  ht_inc_cnt_overall (key, 1);
-  unlock_spinner ();
-}
-
 #ifdef HAVE_GEOLOCATION
 /* Resolve and cache the ASN metadata for a parsed log item.
  *
@@ -848,7 +850,7 @@ resolve_asn (GLogItem *logitem) {
 int
 excluded_ip (GLogItem *logitem) {
   if (conf.ignore_ip_idx && ip_in_range (logitem->host)) {
-    count_excluded ("excluded_ip");
+    count_overall ("excluded_ip");
     return 0;
   }
   return 1;
@@ -899,7 +901,7 @@ excluded_asn (GLogItem *logitem) {
   if (keep)
     return 1;
 
-  count_excluded ("excluded_asn");
+  count_overall ("excluded_asn");
   return 0;
 }
 #endif
