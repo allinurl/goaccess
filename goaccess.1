@@ -726,7 +726,7 @@ an optional secret for local generation or validation. If only "jwt" is
 provided (e.g., \fB\-\-ws-auth=jwt\fR), GoAccess generates a JWT using a secret
 sourced from the environment variable \fBGOACCESS_WSAUTH_SECRET\fR or a default
 HS256-compatible secret if unset. If a secret is included (e.g.,
-\fB\-\-ws-auth=jwt:mysecret\fR), it's used directly as the HS256 signing key or
+\fB\-\-ws-auth=jwt:<secret>\fR), it's used directly as the HS256 signing key or
 read from a file if the value is a valid path (e.g.,
 \fB\-\-ws-auth=jwt:/path/to/secret.key\fR).
 .IP
@@ -734,7 +734,7 @@ read from a file if the value is a valid path (e.g.,
 (e.g., via \fB\-\-ws-auth-url\fR). The "verify" keyword indicates that the JWT
 is provided by an external source, and the secret must be specified for
 validation. The secret can be a direct HS256 key (e.g.,
-\fB\-\-ws-auth=jwt:verify:mysecret\fR), a file path (e.g.,
+\fB\-\-ws-auth=jwt:verify:<secret>\fR), a file path (e.g.,
 \fB\-\-ws-auth=jwt:verify:/path/to/secret.key\fR), or an environment variable
 name (e.g., \fB\-\-ws-auth=jwt:verify:$JWT_SECRET\fR). This format is required
 when using \fB\-\-ws-auth-url\fR and optionally \fB\-\-ws-auth-refresh-url\fR
@@ -754,6 +754,16 @@ directly or from a file).
 For \fBjwt:verify:secret\fR: The secret is mandatory and used to verify
 externally fetched JWTs. It must match the signing key used by the external
 authentication server (e.g., at \fB\-\-ws-auth-url\fR).
+.IP
+The secret is the HS256 signing key and must be at least 32 bytes long,
+whether it is given directly, through an environment variable, or in a file.
+GoAccess exits at startup, rather than run the WebSocket server with a secret
+that could be guessed, when the secret is shorter than that (including an empty
+one, e.g., \fB\-\-ws-auth=jwt:\fR, an environment variable that is set but
+empty, or a secret file whose first line is blank) or when the secret file
+cannot be read. Only the first line of a secret file is used, and a line longer
+than 4096 bytes is rejected. A suitable random secret can be generated with
+\fBopenssl rand \-hex 32\fR.
 .IP
 Requires to build GoAccess with
 .I --with-openssl.
@@ -886,7 +896,7 @@ A path to a file containing the secret key (e.g., /path/to/secret.key)
 .IP \(bu 4
 An environment variable name that holds the secret (e.g., $JWT_SECRET)
 .IP \(bu 4
-The actual HS256 secret key as a string (e.g., mysecretkey123)
+The actual HS256 secret key as a string of at least 32 bytes
 .RE
 .IP
 Example: \fB\-\-ws-auth=jwt:verify:/path/to/secret.key\fR

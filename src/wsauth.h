@@ -32,7 +32,9 @@
 
 #include <time.h>
 
-#define MAX_SECRET_SIZE 256
+/* Shortest accepted secret in bytes. RFC 7518 section 3.2 requires an HS256
+ * key at least as large as the 256-bit SHA-256 output. */
+#define WS_AUTH_SECRET_MIN_LEN 32
 #define MAX_JWT_PAYLOAD 512
 #define DEFAULT_EXPIRE_TIME 28800 // seconds
 
@@ -40,6 +42,7 @@ char *create_jwt_token (void);
 char *generate_jwt (const char *secret, const char *payload);
 char *generate_ws_auth_secret (void);
 char *read_secret_from_file (const char *path);
+int is_valid_ws_auth_secret (const char *secret);
 int verify_jwt_token (const char *jwt, const char *secret, time_t * expires_at);
 
 #endif // for #ifndef WSAUTH_H

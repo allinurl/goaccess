@@ -258,7 +258,8 @@ cmd_help (void)
 #ifdef HAVE_LIBSSL
   "  --ws-auth=<jwt[:secret]>        - Enables WebSocket authentication using a\n"
   "                                    JSON Web Token (JWT). Optionally, a secret key\n"
-  "                                    can be provided for verification.\n"
+  "                                    of at least 32 bytes can be provided for\n"
+  "                                    verification.\n"
   "  --ws-auth-expire=<secs>         - Time after which the JWT expires.\n"
   "  --ws-auth-url=<url>             - URL to fetch the initial JWT .\n"
   "                                    e.g., https://site.com/api/get-auth-token\n"
@@ -536,92 +537,113 @@ parse_ws_auth_expire_option (const char *input) {
   return 0;
 }
 
- /**
- * Reads a JWT secret from a file path
- * @param path File path containing the secret
- * @return 0 on success, 1 on failure
- */
+/* Environment variable that supplies the signing secret for a plain --ws-auth=jwt. */
+#define WS_AUTH_SECRET_ENV "GOACCESS_WSAUTH_SECRET"
+/* Origin reported for a secret written directly in the option value. */
+#define WS_AUTH_OPTION_NAME "--ws-auth"
+/* Whether GoAccess issues the JWT itself or only verifies an externally issued one. */
+#define WS_AUTH_ISSUE_LOCALLY 0
+#define WS_AUTH_VERIFY_ONLY 1
+
+/* Store a resolved WebSocket auth secret, taking ownership of it.
+ *
+ * On success, 0 is returned and the secret replaces any earlier one.
+ * On a missing or too short secret, 1 is returned and the secret is freed. */
 static int
-parse_jwt_from_file (const char *path) {
-  conf.ws_auth_secret = read_secret_from_file (path);
-  if (conf.ws_auth_secret == NULL) {
-    fprintf (stderr, "Failed to read secret from file: %s\n", path);
+set_ws_auth_secret (char *secret, const char *origin, int verify_only) {
+  /* A source that could not produce a secret has already reported why. */
+  if (secret == NULL)
+    return 1;
+
+  /* Every --ws-auth form funnels through this check, so none of them can
+   * enable authentication with a key that is empty or weak enough to guess. */
+  if (!is_valid_ws_auth_secret (secret)) {
+    fprintf (stderr, "WebSocket auth secret in %s must be at least %d bytes long, got %zu\n",
+             origin, WS_AUTH_SECRET_MIN_LEN, strlen (secret));
+    free (secret);
     return 1;
   }
-  conf.ws_auth_verify_only = 1;
+
+  free (conf.ws_auth_secret);
+  conf.ws_auth_secret = secret;
+  conf.ws_auth_verify_only = verify_only;
+
   return 0;
 }
 
-/**
- * Retrieves a JWT secret from an environment variable
- * @param env_var Environment variable name (without '$' prefix)
- * @return 0 on success, 1 on failure
- */
+/* Use the first line of a file as the WebSocket auth secret.
+ *
+ * On success, 0 is returned.
+ * On an unreadable file or a too short secret, 1 is returned. */
 static int
-parse_jwt_from_env (const char *env_var) {
-  const char *env_secret = getenv (env_var);
-  if (env_secret != NULL) {
-    conf.ws_auth_secret = strdup (env_secret);
-    conf.ws_auth_verify_only = 1;
-    return 0;
-  }
-  fprintf (stderr, "Environment variable %s not found\n", env_var);
-  return 1;
+parse_jwt_from_file (const char *path, int verify_only) {
+  char *secret = NULL;
+
+  secret = read_secret_from_file (path);
+  if (secret == NULL)
+    fprintf (stderr, "Failed to read secret from file: %s\n", path);
+
+  return set_ws_auth_secret (secret, path, verify_only);
 }
 
-/**
- * Handles the 'verify:' prefix for JWT authentication
- * @param secret_spec Secret specification string
- * @return 0 on success, 1 on failure
- */
+/* Use the value of an environment variable as the WebSocket auth secret.
+ *
+ * On success, 0 is returned.
+ * On an unset variable or a too short secret, 1 is returned. */
+static int
+parse_jwt_from_env (const char *env_var, int verify_only) {
+  const char *env_secret = NULL;
+
+  env_secret = getenv (env_var);
+  if (env_secret == NULL) {
+    fprintf (stderr, "Environment variable %s not found\n", env_var);
+    return 1;
+  }
+
+  return set_ws_auth_secret (xstrdup (env_secret), env_var, verify_only);
+}
+
+/* Resolve the secret of the 'jwt:verify:' form from a file, an environment
+ * variable, or the specification itself, in that order.
+ *
+ * On success, 0 is returned.
+ * On an unresolvable or too short secret, 1 is returned. */
 static int
 parse_jwt_verify_option (const char *secret_spec) {
-  /* First try to read from file */
-  if (access (secret_spec, F_OK) == 0) {
-    return parse_jwt_from_file (secret_spec);
-  }
+  if (access (secret_spec, F_OK) == 0)
+    return parse_jwt_from_file (secret_spec, WS_AUTH_VERIFY_ONLY);
 
-  /* Then try environment variable if path contains '$' */
-  if (*secret_spec == '$') {
-    return parse_jwt_from_env (secret_spec + 1);
-  }
+  if (*secret_spec == '$')
+    return parse_jwt_from_env (secret_spec + 1, WS_AUTH_VERIFY_ONLY);
 
-  /* Finally use as direct secret string */
-  conf.ws_auth_verify_only = 1;
-  conf.ws_auth_secret = strdup (secret_spec);
-  return 0;
+  return set_ws_auth_secret (xstrdup (secret_spec), WS_AUTH_OPTION_NAME, WS_AUTH_VERIFY_ONLY);
 }
 
-/**
- * Handles the legacy JWT format without 'verify:' prefix
- * @param remainder String after 'jwt:' prefix
- * @return 0 on success
- */
+/* Resolve the secret of the legacy 'jwt:' form from a file or the remainder itself.
+ *
+ * On success, 0 is returned.
+ * On an unreadable file or a too short secret, 1 is returned. */
 static int
 parse_legacy_jwt_option (const char *remainder) {
-  if (access (remainder, F_OK) == 0) {
-    conf.ws_auth_secret = read_secret_from_file (remainder);
-  } else {
-    conf.ws_auth_secret = strdup (remainder);
-  }
-  return 0;
+  if (access (remainder, F_OK) == 0)
+    return parse_jwt_from_file (remainder, WS_AUTH_ISSUE_LOCALLY);
+
+  return set_ws_auth_secret (xstrdup (remainder), WS_AUTH_OPTION_NAME, WS_AUTH_ISSUE_LOCALLY);
 }
 
-/**
- * Handles the plain 'jwt' option with no additional parameters
- * @return 0 on success
- */
+/* Resolve the secret of the plain 'jwt' form from the environment or generate one.
+ *
+ * On success, 0 is returned.
+ * On a too short environment secret or a failed generation, 1 is returned. */
 static int
 parse_plain_jwt_option (void) {
-  /* Try to get secret from environment variable */
-  const char *env_secret = getenv ("GOACCESS_WSAUTH_SECRET");
-  if (env_secret != NULL) {
-    conf.ws_auth_secret = strdup (env_secret);
-  } else {
-    /* Fallback to generating a secret */
-    conf.ws_auth_secret = generate_ws_auth_secret ();
-  }
-  return 0;
+  /* A variable that is set but empty is reported as a misconfiguration
+   * instead of being silently replaced with a generated secret. */
+  if (getenv (WS_AUTH_SECRET_ENV) != NULL)
+    return parse_jwt_from_env (WS_AUTH_SECRET_ENV, WS_AUTH_ISSUE_LOCALLY);
+
+  return set_ws_auth_secret (generate_ws_auth_secret (), WS_AUTH_OPTION_NAME,
+                             WS_AUTH_ISSUE_LOCALLY);
 }
 
 /**
@@ -633,11 +655,11 @@ parse_plain_jwt_option (void) {
  * --ws-auth="jwt:verify:$GOACCESS_WSAUTH_SECRET"
  *
  * # Use direct secret string
- * --ws-auth="jwt:verify:my_super_secret_key"
+ * --ws-auth="jwt:verify:<secret>"
  *
  * # Legacy formats still work
  * --ws-auth="jwt:/path/to/secret"
- * --ws-auth="jwt:super_secret_key"
+ * --ws-auth="jwt:<secret>"
  * --ws-auth="jwt" // generate one
  *
  * Parses websocket authentication options
@@ -664,13 +686,8 @@ parse_ws_auth_option (const char *optarg) {
     return 1;
 
   /* Check for "verify:" prefix */
-  if (strncmp (remainder, "verify:", 7) == 0) {
-    // Ensure that there is a secret specification after "verify:"
-    if (remainder[7] == '\0') {
-      return 1; /* "verify:" with nothing following is invalid */
-    }
+  if (strncmp (remainder, "verify:", 7) == 0)
     return parse_jwt_verify_option (remainder + 7);
-  }
 
   /* Legacy jwt:secret format */
   return parse_legacy_jwt_option (remainder);

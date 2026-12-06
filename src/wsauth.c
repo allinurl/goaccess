@@ -63,6 +63,11 @@
 #define JWT_EXPECTED_SCOPE "report_access"
 #define JWT_FALLBACK_ISSUER "goaccess"
 
+/* Longest accepted first line of a secret file in bytes. A file can supply
+ * endless data, so the read is bounded well above any real secret; HMAC-SHA256
+ * already hashes keys longer than 64 bytes down to 32. */
+#define SECRET_LINE_MAX 4096
+
 typedef enum JWTClaim_ {
   JWT_CLAIM_UNKNOWN = 0,
   JWT_CLAIM_KIND_ISSUER,
@@ -84,32 +89,87 @@ typedef struct JWTClaims_ {
   int has_scope;
 } JWTClaims;
 
+/* Check whether a WebSocket auth secret is long enough to serve as an HS256 key.
+ *
+ * On success, non-zero is returned.
+ * On a missing or too short secret, 0 is returned. */
+int
+is_valid_ws_auth_secret (const char *secret) {
+  if (secret == NULL)
+    return 0;
+
+  /* HMAC itself accepts any key length, even zero (RFC 2104), so nothing else
+   * stops a key that can be guessed one handshake at a time or brute-forced
+   * offline from a single issued token. */
+  return strlen (secret) >= WS_AUTH_SECRET_MIN_LEN;
+}
+
+/* Read the whole first line of an open secret file.
+ *
+ * On success, a newly allocated line without its terminator is returned; it
+ * is empty when the file is empty or starts with a blank line.
+ * On a read error, a NUL byte within the line, or a line longer than
+ * SECRET_LINE_MAX, NULL is returned. */
+static char *
+read_secret_line (FILE *file) {
+  char *line = NULL;
+  size_t len = 0;
+  int c = 0;
+
+  line = xmalloc (SECRET_LINE_MAX + 1);
+  while ((c = getc (file)) != EOF && c != '\n') {
+    /* The secret is used as a C string, so a NUL byte would cut it short
+     * without notice. */
+    if (c == '\0') {
+      fprintf (stderr, "Secret file contains a NUL byte\n");
+      free (line);
+      return NULL;
+    }
+
+    /* A longer line is refused rather than cut, since a shortened secret
+     * would no longer be the one its issuer signs with. */
+    if (len == SECRET_LINE_MAX) {
+      fprintf (stderr, "Secret file line exceeds %d bytes\n", SECRET_LINE_MAX);
+      free (line);
+      return NULL;
+    }
+    line[len++] = (char) c;
+  }
+
+  if (ferror (file)) {
+    perror ("Error reading secret file");
+    free (line);
+    return NULL;
+  }
+
+  /* The line terminator is not part of the secret, whether LF or CRLF; a
+   * stray carriage return would alter the key and count toward its length. */
+  if (len > 0 && line[len - 1] == '\r')
+    len--;
+  line[len] = '\0';
+
+  return line;
+}
+
+/* Read a WebSocket auth secret from the first line of a file.
+ *
+ * On success, a newly allocated secret is returned; it is empty when the
+ * file is empty or starts with a blank line.
+ * On failure to open or read the file, or a NUL byte in that line, NULL is
+ * returned. */
 char *
 read_secret_from_file (const char *path) {
-  FILE *file = fopen (path, "r");
-  char *secret = xcalloc (1, MAX_SECRET_SIZE);
+  FILE *file = NULL;
+  char *secret = NULL;
 
+  file = fopen (path, "r");
   if (!file) {
     perror ("Error opening secret file");
     return NULL;
   }
 
-  if (!secret) {
-    perror ("Error allocating memory");
-    fclose (file);
-    return NULL;
-  }
-
-  if (!fgets (secret, MAX_SECRET_SIZE, file)) {
-    perror ("Error reading secret file");
-    free (secret);
-    fclose (file);
-    return NULL;
-  }
+  secret = read_secret_line (file);
   fclose (file);
-
-  // Remove trailing newline, if present.
-  secret[strcspn (secret, "\n")] = '\0';
 
   return secret;
 }
@@ -204,6 +264,10 @@ jwt_signature_equals (const char *expected, const char *actual) {
   return CRYPTO_memcmp (expected, actual, expected_len) == 0;
 }
 
+/* Verify the HMAC-SHA256 signature of a JWT against a secret.
+ *
+ * On success, non-zero is returned.
+ * On a missing token, an unusable secret, or a signature mismatch, 0 is returned. */
 static int
 verify_jwt_signature (const char *jwt, const char *secret) {
   char *token_dup = NULL, *header_part = NULL, *payload_part = NULL, *signature_part = NULL,
@@ -213,7 +277,7 @@ verify_jwt_signature (const char *jwt, const char *secret) {
   int valid = 0;
   size_t signing_input_len = 0;
 
-  if (!jwt || !secret) {
+  if (!jwt || !is_valid_ws_auth_secret (secret)) {
     return 0;
   }
 
@@ -561,8 +625,8 @@ verify_jwt_token (const char *jwt, const char *secret, time_t *expires_at) {
  *
  * The JWT header is fixed to {"alg":"HS256","typ":"JWT"}.
  *
- * The returned JWT is dynamically allocated and must be freed by the caller.
- */
+ * On success, a dynamically allocated JWT is returned and must be freed by the caller.
+ * On an unusable secret or an encoding failure, NULL is returned. */
 char *
 generate_jwt (const char *secret, const char *payload) {
   char *encoded_payload = NULL, *encoded_header = NULL, *encoded_signature = NULL;
@@ -572,6 +636,9 @@ generate_jwt (const char *secret, const char *payload) {
   unsigned int hmac_len = 0;
   size_t jwt_len = 0, signing_input_len = 0;
   char *jwt = NULL, *tmp = NULL;
+
+  if (!is_valid_ws_auth_secret (secret))
+    return NULL;
 
   /* Encode header and convert to base64url */
   tmp = base64_encode ((const unsigned char *) header, strlen (header));
