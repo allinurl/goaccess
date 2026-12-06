@@ -813,7 +813,10 @@ parse_long_opt (const char *name, const char *oarg) {
   /* max items */
   if (!strcmp ("max-items", name)) {
     char *sEnd;
-    int max = strtol (oarg, &sEnd, 10);
+    int max = 0;
+
+    errno = 0;
+    max = strtol (oarg, &sEnd, 10);
     if (oarg == sEnd || *sEnd != '\0' || errno == ERANGE)
       conf.max_items = 1;
     else
@@ -1083,7 +1086,10 @@ parse_long_opt (const char *name, const char *oarg) {
   /* number of line tests */
   if (!strcmp ("num-tests", name)) {
     char *sEnd;
-    int tests = strtol (oarg, &sEnd, 10);
+    int tests = 0;
+
+    errno = 0;
+    tests = strtol (oarg, &sEnd, 10);
     if (oarg == sEnd || *sEnd != '\0' || errno == ERANGE)
       return;
     conf.num_tests = tests >= 0 ? tests : 0;
@@ -1092,7 +1098,10 @@ parse_long_opt (const char *name, const char *oarg) {
   /* number of days to keep in storage */
   if (!strcmp ("keep-last", name)) {
     char *sEnd;
-    int keeplast = strtol (oarg, &sEnd, 10);
+    int keeplast = 0;
+
+    errno = 0;
+    keeplast = strtol (oarg, &sEnd, 10);
     if (oarg == sEnd || *sEnd != '\0' || errno == ERANGE)
       return;
     conf.keep_last = keeplast >= 0 ? keeplast : 0;
@@ -1101,7 +1110,10 @@ parse_long_opt (const char *name, const char *oarg) {
   /* refresh html every X seconds */
   if (!strcmp ("html-refresh", name)) {
     char *sEnd;
-    uint64_t ref = strtoull (oarg, &sEnd, 10);
+    uint64_t ref = 0;
+
+    errno = 0;
+    ref = strtoull (oarg, &sEnd, 10);
     if (oarg == sEnd || *sEnd != '\0' || errno == ERANGE)
       return;
     conf.html_refresh = ref >= 1 && ref <= 60 ? ref : 0;
