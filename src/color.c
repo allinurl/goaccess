@@ -483,6 +483,7 @@ extract_color (char *color) {
     return -2;
 
   color += 5;
+  errno = 0;
   col = strtol (color, &sEnd, 10);
   if (color == sEnd || *sEnd != '\0' || errno == ERANGE)
     return -2;
