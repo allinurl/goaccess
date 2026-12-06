@@ -33,108 +33,85 @@ BUILT_SOURCES =       \
   src/comparisonjs.h  \
   src/appjs.h
 
-CLEANFILES =                          \
-  src/tpls.h                          \
-  src/bootstrapcss.h                  \
-  src/facss.h                         \
-  src/appcss.h                        \
-  src/d3js.h                          \
-  src/topojsonjs.h                    \
-  src/hoganjs.h                       \
-  src/countries110m.h                 \
-  src/cities10m.h                     \
-  src/chartsjs.h                      \
-  src/comparisonjs.h                  \
-  src/appjs.h                         \
-  resources/tpls.html.tmp             \
-  resources/countries-110m.json.tmp   \
-  resources/cities-10m.json.tmp       \
-  resources/css/bootstrap.min.css.tmp \
-  resources/css/fa.min.css.tmp        \
-  resources/css/app.css.tmp           \
-  resources/js/d3.v7.min.js.tmp       \
-  resources/js/topojson.v3.min.js.tmp \
-  resources/js/hogan.min.js.tmp       \
-  resources/js/charts.js.tmp          \
-  resources/js/app.js.tmp
+CLEANFILES = $(BUILT_SOURCES) $(BUILT_SOURCES:.h=.h.tmp)
 
 # Tpls
 src/tpls.h: bin2c$(EXEEXT) $(srcdir)/resources/tpls.html
 if HAS_SEDTR
-	cat $(srcdir)/resources/tpls.html | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $(srcdir)/resources/tpls.html.tmp
-	./bin2c $(srcdir)/resources/tpls.html.tmp src/tpls.h tpls
+	cat $(srcdir)/resources/tpls.html | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $@.tmp
+	./bin2c $@.tmp src/tpls.h tpls
 else
 	./bin2c $(srcdir)/resources/tpls.html src/tpls.h tpls
 endif
 # countries.json
 src/countries110m.h: bin2c$(EXEEXT) $(srcdir)/resources/countries-110m.json
 if HAS_SEDTR
-	cat $(srcdir)/resources/countries-110m.json | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $(srcdir)/resources/countries-110m.json.tmp
-	./bin2c $(srcdir)/resources/countries-110m.json.tmp src/countries110m.h countries_json
+	cat $(srcdir)/resources/countries-110m.json | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $@.tmp
+	./bin2c $@.tmp src/countries110m.h countries_json
 else
 	./bin2c $(srcdir)/resources/countries-110m.json src/countries110m.h countries_json
 endif
 # cities.json
 src/cities10m.h: bin2c$(EXEEXT) $(srcdir)/resources/cities-10m.json
 if HAS_SEDTR
-	cat $(srcdir)/resources/cities-10m.json | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $(srcdir)/resources/cities-10m.json.tmp
-	./bin2c $(srcdir)/resources/cities-10m.json.tmp src/cities10m.h cities_json
+	cat $(srcdir)/resources/cities-10m.json | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $@.tmp
+	./bin2c $@.tmp src/cities10m.h cities_json
 else
 	./bin2c $(srcdir)/resources/cities-10m.json src/cities10m.h cities_json
 endif
 # Bootstrap
 src/bootstrapcss.h: bin2c$(EXEEXT) $(srcdir)/resources/css/bootstrap.min.css
 if HAS_SEDTR
-	cat $(srcdir)/resources/css/bootstrap.min.css | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $(srcdir)/resources/css/bootstrap.min.css.tmp
-	./bin2c $(srcdir)/resources/css/bootstrap.min.css.tmp src/bootstrapcss.h bootstrap_css
+	cat $(srcdir)/resources/css/bootstrap.min.css | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $@.tmp
+	./bin2c $@.tmp src/bootstrapcss.h bootstrap_css
 else
 	./bin2c $(srcdir)/resources/css/bootstrap.min.css src/bootstrapcss.h bootstrap_css
 endif
 # Font Awesome
 src/facss.h: bin2c$(EXEEXT) $(srcdir)/resources/css/fa.min.css
 if HAS_SEDTR
-	cat $(srcdir)/resources/css/fa.min.css | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $(srcdir)/resources/css/fa.min.css.tmp
-	./bin2c $(srcdir)/resources/css/fa.min.css.tmp src/facss.h fa_css
+	cat $(srcdir)/resources/css/fa.min.css | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $@.tmp
+	./bin2c $@.tmp src/facss.h fa_css
 else
 	./bin2c $(srcdir)/resources/css/fa.min.css src/facss.h fa_css
 endif
 # App.css
 src/appcss.h: bin2c$(EXEEXT) $(srcdir)/resources/css/app.css
 if HAS_SEDTR
-	cat $(srcdir)/resources/css/app.css | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $(srcdir)/resources/css/app.css.tmp
-	./bin2c $(srcdir)/resources/css/app.css.tmp src/appcss.h app_css
+	cat $(srcdir)/resources/css/app.css | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $@.tmp
+	./bin2c $@.tmp src/appcss.h app_css
 else
 	./bin2c $(srcdir)/resources/css/app.css src/appcss.h app_css
 endif
 # D3.js
 src/d3js.h: bin2c$(EXEEXT) $(srcdir)/resources/js/d3.v7.min.js
 if HAS_SEDTR
-	cat $(srcdir)/resources/js/d3.v7.min.js | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $(srcdir)/resources/js/d3.v7.min.js.tmp
-	./bin2c $(srcdir)/resources/js/d3.v7.min.js.tmp src/d3js.h d3_js
+	cat $(srcdir)/resources/js/d3.v7.min.js | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $@.tmp
+	./bin2c $@.tmp src/d3js.h d3_js
 else
 	./bin2c $(srcdir)/resources/js/d3.v7.min.js src/d3js.h d3_js
 endif
 # topojson.js
 src/topojsonjs.h: bin2c$(EXEEXT) $(srcdir)/resources/js/topojson.v3.min.js
 if HAS_SEDTR
-	cat $(srcdir)/resources/js/topojson.v3.min.js | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $(srcdir)/resources/js/topojson.v3.min.js.tmp
-	./bin2c $(srcdir)/resources/js/topojson.v3.min.js.tmp src/topojsonjs.h topojson_js
+	cat $(srcdir)/resources/js/topojson.v3.min.js | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $@.tmp
+	./bin2c $@.tmp src/topojsonjs.h topojson_js
 else
 	./bin2c $(srcdir)/resources/js/topojson.v3.min.js src/topojsonjs.h topojson_js
 endif
 # Hogan.js
 src/hoganjs.h: bin2c$(EXEEXT) $(srcdir)/resources/js/hogan.min.js
 if HAS_SEDTR
-	cat $(srcdir)/resources/js/hogan.min.js | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $(srcdir)/resources/js/hogan.min.js.tmp
-	./bin2c $(srcdir)/resources/js/hogan.min.js.tmp src/hoganjs.h hogan_js
+	cat $(srcdir)/resources/js/hogan.min.js | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $@.tmp
+	./bin2c $@.tmp src/hoganjs.h hogan_js
 else
 	./bin2c $(srcdir)/resources/js/hogan.min.js src/hoganjs.h hogan_js
 endif
 # Charts.js
 src/chartsjs.h: bin2c$(EXEEXT) $(srcdir)/resources/js/charts.js
 if HAS_SEDTR
-	cat $(srcdir)/resources/js/charts.js | sed -E "s@(,|;)[[:space:]]*//..*@\1@g" | sed -E "s@^[[:space:]]*//..*@@g" | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $(srcdir)/resources/js/charts.js.tmp
-	./bin2c $(srcdir)/resources/js/charts.js.tmp src/chartsjs.h charts_js
+	cat $(srcdir)/resources/js/charts.js | sed -E "s@(,|;)[[:space:]]*//..*@\1@g" | sed -E "s@^[[:space:]]*//..*@@g" | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $@.tmp
+	./bin2c $@.tmp src/chartsjs.h charts_js
 else
 	./bin2c $(srcdir)/resources/js/charts.js src/chartsjs.h charts_js
 endif
@@ -148,8 +125,8 @@ src/comparisonjs.h: bin2c$(EXEEXT) $(srcdir)/resources/js/comparison.js
 # App.js
 src/appjs.h: bin2c$(EXEEXT) $(srcdir)/resources/js/app.js
 if HAS_SEDTR
-	cat $(srcdir)/resources/js/app.js | sed -E "s@(,|;)[[:space:]]*//..*@\1@g" | sed -E "s@^[[:space:]]*//..*@@g" | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $(srcdir)/resources/js/app.js.tmp
-	./bin2c $(srcdir)/resources/js/app.js.tmp src/appjs.h app_js
+	cat $(srcdir)/resources/js/app.js | sed -E "s@(,|;)[[:space:]]*//..*@\1@g" | sed -E "s@^[[:space:]]*//..*@@g" | sed "s/^[[:space:]]*//" | sed "/^$$/d" | tr -d "\r\n" > $@.tmp
+	./bin2c $@.tmp src/appjs.h app_js
 else
 	./bin2c $(srcdir)/resources/js/app.js src/appjs.h app_js
 endif

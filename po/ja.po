@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: goaccess 1.3\n"
 "Report-Msgid-Bugs-To: hello@goaccess.io\n"
-"POT-Creation-Date: 2026-09-02 21:37-0500\n"
+"POT-Creation-Date: 2026-12-05 10:13-0600\n"
 "PO-Revision-Date: 2025-04-28 21:05+0900\n"
 "Last-Translator: gemmaro <gemmaro.dev@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -52,7 +52,8 @@ msgid "[q]uit GoAccess"
 msgstr "[q] GoAccessを閉じる"
 
 #: src/labels.h:60
-msgid "[?] Help [Enter] Exp. Panel"
+#, fuzzy
+msgid "[?] Help [w] Compare [Enter] Exp. Panel"
 msgstr "[?] ヘルプ [Enter] 詳細表示"
 
 #: src/labels.h:61
@@ -67,7 +68,7 @@ msgstr "ダッシュボード - 解析済みリクエスト全体"
 msgid "Overall Analyzed Requests"
 msgstr "解析済みリクエスト全体"
 
-#: src/labels.h:65 src/labels.h:89
+#: src/labels.h:65 src/labels.h:139
 msgid "Tx. Amount"
 msgstr "データ転送量"
 
@@ -84,888 +85,1088 @@ msgid "Excl. IP Hits"
 msgstr "除外対象数"
 
 #: src/labels.h:69
-msgid "Excl. IP / ASN Hits"
-msgstr "除外IP/ASNアクセス数"
-
-#: src/labels.h:70
 msgid "Failed Requests"
 msgstr "無効リクエスト数"
 
-#: src/labels.h:71
+#: src/labels.h:70
 msgid "Log Parsing Time"
 msgstr "ログの解析時間"
 
-#: src/labels.h:72
+#: src/labels.h:71
 msgid "Log Size"
 msgstr "ログファイルサイズ"
 
-#: src/labels.h:73
+#: src/labels.h:72
 msgid "Log Source"
 msgstr "ログ取得元"
 
-#: src/labels.h:74 src/labels.h:191
+#: src/labels.h:73 src/labels.h:241
 msgid "Referrers"
 msgstr "リファラ数"
 
-#: src/labels.h:75
+#: src/labels.h:74
 msgid "Total Requests"
 msgstr "合計リクエスト数"
 
-#: src/labels.h:76
-msgid "Total Requests / Req/s"
-msgstr "合計リクエスト数 / リクエスト/秒"
+#: src/labels.h:75
+msgid "Req/s"
+msgstr ""
 
-#: src/labels.h:77
+#: src/labels.h:76
 msgid "Static Files"
 msgstr "静的ファイル数"
 
-#: src/labels.h:78 src/labels.h:163
+#: src/labels.h:77 src/labels.h:213
 msgid "Not Found"
 msgstr "404エラー数"
 
-#: src/labels.h:79
-msgid "Requested Files"
-msgstr "要求されたファイル数"
+#: src/labels.h:78 src/labels.h:167
+#, fuzzy
+msgid "Requested URLs"
+msgstr "リクエストされたファイル（URL）"
 
-#: src/labels.h:80
+#: src/labels.h:79
 msgid "Unique Visitors"
 msgstr "ユニークユーザー数"
 
-#: src/labels.h:81
+#: src/labels.h:80
 msgid "Valid Requests"
 msgstr "有効リクエスト数"
 
+#: src/labels.h:82 src/labels.h:174 src/labels.h:178
+msgid "Static Requests"
+msgstr "静的ファイルリクエスト数"
+
+#: src/labels.h:83
+msgid "HTTP 4xx/5xx"
+msgstr ""
+
 #: src/labels.h:84
-msgid "Hits"
-msgstr "ヒット数"
-
-#: src/labels.h:85
-msgid "h%"
-msgstr "ヒット率(%)"
-
-#: src/labels.h:86 src/labels.h:114
-msgid "Visitors"
-msgstr "ユーザー数"
+msgid ""
+"Requests returning HTTP 4xx or 5xx status codes, including 404s. Repeated "
+"requests count individually. See HTTP Status Codes for the breakdown."
+msgstr ""
 
 #: src/labels.h:87
-msgid "Vis."
-msgstr "ユーザー数"
+msgid "Traffic"
+msgstr ""
 
 #: src/labels.h:88
-msgid "v%"
-msgstr "訪問率(%)"
+#, fuzzy
+msgid "Content & Errors"
+msgstr "4xx クライアントエラー"
+
+#: src/labels.h:89
+msgid "Log"
+msgstr ""
 
 #: src/labels.h:90
-msgid "tx%"
+msgid "LPT"
 msgstr ""
 
 #: src/labels.h:91
+msgid "Bandwidth"
+msgstr ""
+
+#: src/labels.h:92
+msgid "Report"
+msgstr ""
+
+#: src/labels.h:93
+msgid "Window"
+msgstr ""
+
+#: src/labels.h:94
+msgid "Change"
+msgstr ""
+
+#: src/labels.h:95
+msgid "w next  W prev"
+msgstr ""
+
+#: src/labels.h:96
+msgid "Report totals; use w/W to select a comparison."
+msgstr ""
+
+#: src/labels.h:97
+msgid "Report totals; comparisons disabled (--compare-window=off)."
+msgstr ""
+
+#: src/labels.h:98
+msgid "Insufficient comparison history; showing report totals."
+msgstr ""
+
+#: src/labels.h:99
+msgid "Off = report totals"
+msgstr ""
+
+#: src/labels.h:100
+msgid "Completed days; latest log day excluded"
+msgstr ""
+
+#: src/labels.h:101
+msgid "Completed hours; latest log hour excluded"
+msgstr ""
+
+#: src/labels.h:102
+msgid "zero/unchanged"
+msgstr ""
+
+#: src/labels.h:103
+msgid "- unavailable"
+msgstr ""
+
+#: src/labels.h:104
+msgid "n/a no baseline"
+msgstr ""
+
+#: src/labels.h:105
+msgid "Enlarge terminal to see the overview tables."
+msgstr ""
+
+#: src/labels.h:108
+msgid "Compare"
+msgstr ""
+
+#: src/labels.h:109
+msgid "n/a"
+msgstr ""
+
+#: src/labels.h:110
+msgid "Off"
+msgstr ""
+
+#: src/labels.h:111
+msgid "1 hour"
+msgstr ""
+
+#: src/labels.h:112
+msgid "6 hours"
+msgstr ""
+
+#: src/labels.h:113
+msgid "12 hours"
+msgstr ""
+
+#: src/labels.h:114
+msgid "3 days"
+msgstr ""
+
+#: src/labels.h:115
+msgid "1 day"
+msgstr ""
+
+#: src/labels.h:116
+msgid "7 days"
+msgstr ""
+
+#: src/labels.h:117
+msgid "14 days"
+msgstr ""
+
+#: src/labels.h:118
+msgid "30 days"
+msgstr ""
+
+#: src/labels.h:119
+msgid "Insufficient history"
+msgstr ""
+
+#: src/labels.h:120
+msgid "No previous activity"
+msgstr ""
+
+#: src/labels.h:121
+msgid "Selected period"
+msgstr ""
+
+#: src/labels.h:122
+#, fuzzy
+msgid "Previous period"
+msgstr "前へ"
+
+#: src/labels.h:123
+msgid "vs"
+msgstr ""
+
+#: src/labels.h:124
+msgid ""
+"Compares completed log hours or days. The command-line limit controls the "
+"available windows and retained history. Both periods need complete history."
+msgstr ""
+
+#: src/labels.h:125
+msgid ""
+"Counts each IP and user-agent once within the whole period, independently of "
+"date specificity."
+msgstr ""
+
+#: src/labels.h:126
+msgid "Activity over each period: solid = selected; dashed = previous"
+msgstr ""
+
+#: src/labels.h:127
+msgid ""
+"Hover or tap to inspect samples. When focused, use Left and Right arrows; "
+"Escape closes the tooltip."
+msgstr ""
+
+#: src/labels.h:128
+msgid "Counts each distinct entry once within the whole period."
+msgstr ""
+
+#: src/labels.h:129
+msgid ""
+"Distinct entries per sample: solid = selected; dashed = previous. Sample "
+"counts can sum to more than the period total."
+msgstr ""
+
+#: src/labels.h:130
+msgid ""
+"Total Requests includes parsing failures and excluded records without "
+"retained timing information, so it has no time comparison."
+msgstr ""
+
+#: src/labels.h:131
+msgid ""
+"Parsing failures may not have usable timestamps, so Failed Requests has no "
+"time comparison."
+msgstr ""
+
+#: src/labels.h:134
+msgid "Hits"
+msgstr "ヒット数"
+
+#: src/labels.h:135
+msgid "h%"
+msgstr "ヒット率(%)"
+
+#: src/labels.h:136 src/labels.h:164
+msgid "Visitors"
+msgstr "ユーザー数"
+
+#: src/labels.h:137
+msgid "Vis."
+msgstr "ユーザー数"
+
+#: src/labels.h:138
+msgid "v%"
+msgstr "訪問率(%)"
+
+#: src/labels.h:140
+msgid "tx%"
+msgstr ""
+
+#: src/labels.h:141
 msgid "Avg. T.S."
 msgstr "平均処理時間"
 
-#: src/labels.h:92
+#: src/labels.h:142
 msgid "Cum. T.S."
 msgstr "合計処理時間"
 
-#: src/labels.h:93
+#: src/labels.h:143
 msgid "Max. T.S."
 msgstr "最大処理時間"
 
-#: src/labels.h:94
+#: src/labels.h:144
 msgid "Method"
 msgstr "要求"
 
-#: src/labels.h:95
+#: src/labels.h:145
 msgid "Mtd"
 msgstr "要求"
 
-#: src/labels.h:96
+#: src/labels.h:146
 msgid "Protocol"
 msgstr "プロトコル"
 
-#: src/labels.h:97
+#: src/labels.h:147
 msgid "Proto"
 msgstr "プロトコル"
 
-#: src/labels.h:98
+#: src/labels.h:148
 msgid "City"
 msgstr "地域"
 
-#: src/labels.h:99 src/labels.h:208 src/labels.h:212
+#: src/labels.h:149 src/labels.h:258 src/labels.h:262
 msgid "ASN"
 msgstr "ASN"
 
-#: src/labels.h:100
+#: src/labels.h:150
 msgid "Country"
 msgstr "国名"
 
-#: src/labels.h:101
+#: src/labels.h:151
 msgid "Hostname"
 msgstr "ホスト名"
 
-#: src/labels.h:102
+#: src/labels.h:152
 msgid "Data"
 msgstr "データ"
 
-#: src/labels.h:104
+#: src/labels.h:154
 msgid "Hits/Visitors"
 msgstr "ヒット数/ユーザー数"
 
-#: src/labels.h:108
+#: src/labels.h:158
 msgid "Unique visitors per day"
 msgstr "一日あたりのユニークユーザー数"
 
-#: src/labels.h:110
+#: src/labels.h:160
 msgid "Unique visitors per day - Including spiders"
 msgstr "一日あたりのユニークユーザー数（クローラも含める）"
 
-#: src/labels.h:112
+#: src/labels.h:162
 msgid "Hits having the same IP, date and agent are a unique visit."
 msgstr ""
 "IPアドレス、日付、ユーザーエージェントが全て同一だった場合、ユニークユーザー"
 "として扱われます。"
 
-#: src/labels.h:117
-msgid "Requested Files (URLs)"
-msgstr "リクエストされたファイル（URL）"
+#: src/labels.h:169
+#, fuzzy
+msgid "Requests by URL"
+msgstr "リクエスト数"
 
-#: src/labels.h:119
-msgid "Top requests sorted by hits [, avgts, cumts, maxts, mthd, proto]"
-msgstr ""
-"上位のリクエスト [ヒット数、平均処理時間、合計処理時間、最大処理時間、メソッ"
-"ド、プロトコル]"
-
-#: src/labels.h:121
+#: src/labels.h:171
 msgid "Requests"
 msgstr "リクエスト数"
 
-#: src/labels.h:124 src/labels.h:128
-msgid "Static Requests"
+#: src/labels.h:176
+#, fuzzy
+msgid "Static requests by URL"
 msgstr "静的ファイルリクエスト数"
 
-#: src/labels.h:126
-msgid "Top static requests sorted by hits [, avgts, cumts, maxts, mthd, proto]"
-msgstr ""
-"上位の静的ファイルリクエスト [ヒット数、平均処理時間、合計処理時間、最大処理"
-"時間、メソッド、プロトコル]"
-
-#: src/labels.h:131
+#: src/labels.h:181
 msgid "Time Distribution"
 msgstr "時間分布"
 
-#: src/labels.h:133
-msgid "Data sorted by hour [, avgts, cumts, maxts]"
-msgstr "上位のデータ [時刻、平均処理時間、合計処理時間、最大処理時間]"
+#: src/labels.h:183
+msgid "Requests by time of day"
+msgstr ""
 
-#: src/labels.h:135
+#: src/labels.h:185
 msgid "Time"
 msgstr "時刻"
 
-#: src/labels.h:138 src/labels.h:142
+#: src/labels.h:188 src/labels.h:192
 msgid "Virtual Hosts"
 msgstr "バーチャルホスト"
 
-#: src/labels.h:140 src/labels.h:147 src/labels.h:154
-msgid "Data sorted by hits [, avgts, cumts, maxts]"
-msgstr "上位のデータ [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+#: src/labels.h:190
+msgid "Requests by virtual host"
+msgstr ""
 
-#: src/labels.h:145
+#: src/labels.h:195
 msgid "Remote User (HTTP authentication)"
 msgstr "認証されたユーザー（HTTP認証）"
 
-#: src/labels.h:149
+#: src/labels.h:197
+msgid "Requests by authenticated user"
+msgstr ""
+
+#: src/labels.h:199
 msgid "Remote User"
 msgstr "認証されたユーザー"
 
-#: src/labels.h:152
+#: src/labels.h:202
 msgid "The cache status of the object served"
 msgstr "サーブされるオブジェクトのキャッシュ状態"
 
-#: src/labels.h:156
+#: src/labels.h:204
+msgid "Requests by cache status"
+msgstr ""
+
+#: src/labels.h:206
 msgid "Cache Status"
 msgstr "キャッシュの状態"
 
-#: src/labels.h:159
+#: src/labels.h:209
 msgid "Not Found URLs (404s)"
 msgstr "404エラーが返されたURL"
 
-#: src/labels.h:161
-msgid "Top not found URLs sorted by hits [, avgts, cumts, maxts, mthd, proto]"
+#: src/labels.h:211
+msgid "Requests for URLs not found (404s)"
 msgstr ""
-"上位のnot foundなURL [ヒット数、平均処理時間、合計処理時間、最大処理時間、メ"
-"ソッド、プロトコル]"
 
-#: src/labels.h:166
+#: src/labels.h:216
 msgid "Visitor Hostnames and IPs"
 msgstr "ユーザーのホスト名とIPアドレス"
 
-#: src/labels.h:168
-msgid "Top visitor hosts sorted by hits [, avgts, cumts, maxts]"
+#: src/labels.h:218
+msgid "Requests by visitor hostname or IP address"
 msgstr ""
-"上位のユーザーホスト [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
 
-#: src/labels.h:170
+#: src/labels.h:220
 msgid "Hosts"
 msgstr "ホスト名"
 
-#: src/labels.h:173
+#: src/labels.h:223
 msgid "Operating Systems"
 msgstr "オペレーティングシステム"
 
-#: src/labels.h:175
-msgid "Top Operating Systems sorted by hits [, avgts, cumts, maxts]"
-msgstr "上位のOS [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+#: src/labels.h:225
+#, fuzzy
+msgid "Requests by operating system"
+msgstr "オペレーティングシステム"
 
-#: src/labels.h:177
+#: src/labels.h:227
 msgid "OS"
 msgstr "OS"
 
-#: src/labels.h:180 src/labels.h:184
+#: src/labels.h:230 src/labels.h:234
 msgid "Browsers"
 msgstr "ブラウザ"
 
-#: src/labels.h:182
-msgid "Top Browsers sorted by hits [, avgts, cumts, maxts]"
-msgstr "上位のブラウザ [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+#: src/labels.h:232
+msgid "Requests by browser"
+msgstr ""
 
-#: src/labels.h:187
+#: src/labels.h:237
 msgid "Referrer URLs"
 msgstr "リファラのURL"
 
-#: src/labels.h:189
-msgid "Top Requested Referrers sorted by hits [, avgts, cumts, maxts]"
-msgstr ""
-"上位の要求元のリファラ [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+#: src/labels.h:239
+#, fuzzy
+msgid "Requests by referrer URL"
+msgstr "リファラのURL"
 
-#: src/labels.h:194 src/labels.h:198
+#: src/labels.h:244 src/labels.h:248
 msgid "Referring Sites"
 msgstr "参照元サイト"
 
-#: src/labels.h:196
-msgid "Top Referring Sites sorted by hits [, avgts, cumts, maxts]"
-msgstr ""
-"上位の参照元サイト [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+#: src/labels.h:246
+#, fuzzy
+msgid "Requests by referring site"
+msgstr "参照元サイト"
 
-#: src/labels.h:201 src/labels.h:205
+#: src/labels.h:251 src/labels.h:255
 msgid "Geo Location"
 msgstr "位置情報"
 
-#: src/labels.h:203
-msgid "Continent > Country sorted by unique hits [, avgts, cumts, maxts]"
-msgstr "地理区分 > 国別 [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+#: src/labels.h:253
+msgid "Requests by geographic location"
+msgstr ""
 
-#: src/labels.h:210
+#: src/labels.h:260
 msgid "Autonomous System Numbers/Organizations (ASNs)"
 msgstr "Autonomous System Numbers/Organizations (ASNs)"
 
-#: src/labels.h:215
+#: src/labels.h:265
 msgid "HTTP Status Codes"
 msgstr "HTTPステータスコード"
 
-#: src/labels.h:217
-msgid "Top HTTP Status Codes sorted by hits [, avgts, cumts, maxts]"
-msgstr ""
-"上位のHTTPステータスコード [ヒット数、平均処理時間、合計処理時間、最大処理時"
-"間]"
+#: src/labels.h:267
+#, fuzzy
+msgid "Requests by HTTP status code"
+msgstr "HTTPステータスコード"
 
-#: src/labels.h:219
+#: src/labels.h:269
 msgid "Status Codes"
 msgstr "ステータスコード"
 
-#: src/labels.h:222 src/labels.h:226
+#: src/labels.h:272 src/labels.h:276
 msgid "MIME Types"
 msgstr "MIMEタイプ"
 
-#: src/labels.h:224
-msgid "File types shipped out"
-msgstr "送出されたファイル種別"
+#: src/labels.h:274
+msgid "Requests by media type"
+msgstr ""
 
-#: src/labels.h:229
+#: src/labels.h:279
 msgid "Encryption settings"
 msgstr "暗号化設定"
 
-#: src/labels.h:231
+#: src/labels.h:281
 msgid "TLS version, cipher suite, and key exchange group"
 msgstr ""
 
-#: src/labels.h:233
+#: src/labels.h:283
 msgid "TLS Settings"
 msgstr "TLSの設定"
 
-#: src/labels.h:236 src/labels.h:240
+#: src/labels.h:286 src/labels.h:290
 msgid "UTM Campaigns"
 msgstr "UTMキャンペーン"
 
-#: src/labels.h:238
+#: src/labels.h:288
 msgid ""
 "Medium > Source > Campaign > Content > Term with optional campaign attributes"
 msgstr ""
 "メディア > 参照元 > キャンペーン > コンテンツ > キーワード（オプションのキャ"
 "ンペーン属性を含む）"
 
-#: src/labels.h:242
+#: src/labels.h:293
 msgid "(utm_medium not set)"
 msgstr "(utm_medium 未設定)"
 
-#: src/labels.h:244
+#: src/labels.h:295
 msgid "(utm_source not set)"
 msgstr "(utm_source 未設定)"
 
-#: src/labels.h:246
+#: src/labels.h:297
 msgid "(utm_campaign not set)"
 msgstr "(utm_campaign 未設定)"
 
-#: src/labels.h:248
+#: src/labels.h:299
 msgid "(utm_content not set)"
 msgstr "(utm_content 未設定)"
 
-#: src/labels.h:250
+#: src/labels.h:301
 msgid "(utm_term not set)"
 msgstr "(utm_term 未設定)"
 
-#: src/labels.h:254
+#: src/labels.h:304 src/labels.h:308
+msgid "IP Version"
+msgstr ""
+
+#: src/labels.h:306
+msgid "Client address family from the access log"
+msgstr ""
+
+#: src/labels.h:312
 msgid "[ ] case sensitive"
 msgstr "[ ] 大文字と小文字を区別する"
 
-#: src/labels.h:256
+#: src/labels.h:314
 msgid "[x] case sensitive"
 msgstr "[x] 大文字と小文字を区別する"
 
-#: src/labels.h:258
+#: src/labels.h:316
 msgid "Regex allowed - ^g to cancel - TAB switch case"
 msgstr "正規表現が有効 - [^g] キャンセル - [TAB] 切り替え"
 
-#: src/labels.h:260
+#: src/labels.h:318
 msgid "Find pattern in all views"
 msgstr "すべてのビューでパターン検索を行う"
 
-#: src/labels.h:264
+#: src/labels.h:322
 msgid "Log Format Configuration"
 msgstr "ログ形式設定"
 
-#: src/labels.h:266
+#: src/labels.h:324
 msgid "[SPACE] to toggle - [ENTER] to proceed - [q] to quit"
 msgstr "[SPACE] 切り替え - [ENTER] 決定 - [q] 終了"
 
-#: src/labels.h:268
+#: src/labels.h:326
 msgid "Log Format - [c] to add/edit format"
 msgstr "ログ形式 - [c] 追加/編集"
 
-#: src/labels.h:270
+#: src/labels.h:328
 msgid "Date Format - [d] to add/edit format"
 msgstr "日付形式 - [d] 追加/編集"
 
-#: src/labels.h:272
+#: src/labels.h:330
 msgid "Time Format - [t] to add/edit format"
 msgstr "時刻形式 - [t] 追加/編集"
 
-#: src/labels.h:274 src/labels.h:278
+#: src/labels.h:332 src/labels.h:336
 msgid "[UP/DOWN] to scroll - [q] to close window"
 msgstr "[↑/↓] スクロール - [q] ウィンドウを閉じる"
 
-#: src/labels.h:280
+#: src/labels.h:338
 #, c-format
 msgid "User Agents for %1$s"
 msgstr "%1$s のユーザーエージェント"
 
-#: src/labels.h:284
+#: src/labels.h:342
 msgid "Scheme Configuration"
 msgstr "スキーム設定"
 
-#: src/labels.h:286
+#: src/labels.h:344
 msgid "[ENTER] to use scheme - [q]uit"
 msgstr "[ENTER] スキーム選択 - [q] 終了"
 
-#: src/labels.h:290
+#: src/labels.h:348
 msgid "Sort active module by"
 msgstr "選択したカラムで並び替え"
 
-#: src/labels.h:292
+#: src/labels.h:350
 msgid "[ENTER] select - [TAB] sort - [q]uit"
 msgstr "[ENTER] 選択 - [TAB] ソート - [q] 終了"
 
-#: src/labels.h:296
+#: src/labels.h:354
 msgid "GoAccess Quick Help"
 msgstr "GoAccessクイックヘルプ"
 
-#: src/labels.h:298
+#: src/labels.h:356
 msgid "[UP/DOWN] to scroll - [q] to quit"
 msgstr "[↑/↓] スクロール - [q] 終了"
 
-#: src/labels.h:302
+#: src/labels.h:360
 msgid "Persistence Warning"
 msgstr ""
 
-#: src/labels.h:304
+#: src/labels.h:362
 msgid ""
 "This database predates request-grouping metadata.\n"
 "--http-method and --http-protocol cannot be validated.\n"
 "Rebuild it if request rows are grouped unexpectedly."
 msgstr ""
 
-#: src/labels.h:310
+#: src/labels.h:368
 msgid "In-Memory with On-Disk Persistent Storage."
 msgstr "ディスク上の永続化ストレージ付きのインメモリ。"
 
-#: src/labels.h:314
+#: src/labels.h:372
 msgid "Format Errors - Verify your log/date/time format"
 msgstr ""
 "解析に失敗しました - ログ/日付/時刻のフォーマット設定を確認してください"
 
-#: src/labels.h:316
+#: src/labels.h:374
 msgid "Use --invalid-requests option to store such lines in a file."
 msgstr ""
 
-#: src/labels.h:318
+#: src/labels.h:376
 msgid "No date format was found on your conf file."
 msgstr "設定ファイル内で日付形式がセットされていません。"
 
-#: src/labels.h:320
+#: src/labels.h:378
 msgid "No log format was found on your conf file."
 msgstr "設定ファイル内でログ形式がセットされていません。"
 
-#: src/labels.h:322
+#: src/labels.h:380
 msgid "No time format was found on your conf file."
 msgstr "設定ファイル内で時刻形式がセットされていません。"
 
-#: src/labels.h:324
+#: src/labels.h:382
 msgid "No default config file found."
 msgstr "デフォルトの設定ファイルが見つかりません。"
 
-#: src/labels.h:326
+#: src/labels.h:384
 msgid "You may specify one with"
 msgstr "いずれか指定してください"
 
-#: src/labels.h:328
+#: src/labels.h:386
 msgid "producing the following errors"
 msgstr "エラーが発生しました"
 
-#: src/labels.h:330
+#: src/labels.h:388
 #, c-format
 msgid "Parsed %1$d lines"
 msgstr "解析済み: %1$d 行"
 
-#: src/labels.h:332
+#: src/labels.h:390
 msgid "Please report it by opening an issue on GitHub"
 msgstr "GitHub上のIssueから問題を報告してください"
 
-#: src/labels.h:334
+#: src/labels.h:392
 msgid "Select a time format."
 msgstr "時刻形式を選択します。"
 
-#: src/labels.h:336
+#: src/labels.h:394
 msgid "Select a date format."
 msgstr "日付形式を選択します。"
 
-#: src/labels.h:338
+#: src/labels.h:396
 msgid "Select a log format."
 msgstr "ログ形式を選択します。"
 
-#: src/labels.h:340
+#: src/labels.h:398
 #, c-format
 msgid "'%1$s' panel is disabled"
 msgstr "'%1$s' パネルは無効化されています"
 
-#: src/labels.h:342
+#: src/labels.h:400
 #, fuzzy
 msgid "No input data was provided nor was there data to restore."
 msgstr "入力データが与えられておらず、復元データもありません。"
 
-#: src/labels.h:344
+#: src/labels.h:402
 msgid "Unable to allocate memory for a log instance."
 msgstr "ログインスタンスのためのメモリを割り当てられません。"
 
-#: src/labels.h:346
+#: src/labels.h:404
 msgid "Unable to find the given log."
 msgstr "与えられたログを見付けられません。"
 
-#: src/labels.h:350
+#: src/labels.h:408
 msgid "For more details visit"
 msgstr "詳細はこちら"
 
-#: src/labels.h:352
+#: src/labels.h:410
 msgid "Last Updated"
 msgstr "最終更新日時"
 
-#: src/labels.h:354
+#: src/labels.h:412
 msgid "WebSocket server ready to accept new client connections"
 msgstr "クライアントからのWebSocket接続を待っています"
 
-#: src/labels.h:357
+#: src/labels.h:415
 msgid "The following options can also be supplied to the command"
 msgstr "次のオプションはコマンドで指定することもできます"
 
-#: src/labels.h:359
+#: src/labels.h:417
 msgid "Examples can be found by running"
 msgstr "実行例"
 
-#: src/labels.h:362
+#: src/labels.h:420
 msgid "Server Statistics"
 msgstr "サーバー統計"
 
-#: src/labels.h:364
+#: src/labels.h:422
 msgid "Theme"
 msgstr "テーマ"
 
-#: src/labels.h:366
+#: src/labels.h:424
 msgid "Dark Gray"
 msgstr "ダークグレー"
 
-#: src/labels.h:368
+#: src/labels.h:426
 msgid "Bright"
 msgstr "ライト"
 
-#: src/labels.h:370
+#: src/labels.h:428
 msgid "Dark Blue"
 msgstr "ダークブルー"
 
-#: src/labels.h:372
+#: src/labels.h:430
 msgid "Dark Purple"
 msgstr "ダークパープル"
 
-#: src/labels.h:374
+#: src/labels.h:432
 msgid "Panels"
 msgstr "パネル"
 
-#: src/labels.h:376
+#: src/labels.h:434
 msgid "Items per Page"
 msgstr "ページあたりの表示数"
 
-#: src/labels.h:378
+#: src/labels.h:436
 msgid "Tables"
 msgstr "テーブル"
 
-#: src/labels.h:380
+#: src/labels.h:438
 msgid "Display Tables"
 msgstr "テーブル表示"
 
-#: src/labels.h:382
+#: src/labels.h:440
 msgid "Auto-Hide on Small Devices"
 msgstr "自動非表示設定（小型端末用）"
 
-#: src/labels.h:384
+#: src/labels.h:442
 msgid "Automatically hide tables on small screen devices"
 msgstr "画面が小さい場合に自動でテーブルを非表示にする"
 
-#: src/labels.h:386
+#: src/labels.h:444
 msgid "Toggle Panel"
 msgstr "パネルを切り替える"
 
-#: src/labels.h:388
+#: src/labels.h:446
 msgid "Layout"
 msgstr "レイアウト"
 
-#: src/labels.h:390
+#: src/labels.h:448
 msgid "Horizontal"
 msgstr "水平"
 
-#: src/labels.h:392
+#: src/labels.h:450
 msgid "Vertical"
 msgstr "垂直"
 
-#: src/labels.h:394
+#: src/labels.h:452
 msgid "WideScreen"
 msgstr "ワイドスクリーン"
 
-#: src/labels.h:396
+#: src/labels.h:454
 msgid "File Options"
 msgstr "ファイルオプション"
 
-#: src/labels.h:398
+#: src/labels.h:456
 msgid "Export as JSON"
 msgstr "JSON形式でエクスポート"
 
-#: src/labels.h:400
+#: src/labels.h:458
 msgid "Panel Options"
 msgstr "パネルオプション"
 
-#: src/labels.h:402
+#: src/labels.h:460
 msgid "Previous"
 msgstr "前へ"
 
-#: src/labels.h:404
+#: src/labels.h:462
 msgid "Next"
 msgstr "次へ"
 
-#: src/labels.h:406
+#: src/labels.h:464
 msgid "First"
 msgstr "最初へ"
 
-#: src/labels.h:408
+#: src/labels.h:466
 msgid "Last"
 msgstr "最後へ"
 
-#: src/labels.h:410
+#: src/labels.h:468
 msgid "Chart Options"
 msgstr "グラフ設定"
 
-#: src/labels.h:412
+#: src/labels.h:470
 msgid "Chart"
 msgstr "グラフ"
 
-#: src/labels.h:414
+#: src/labels.h:472
 msgid "Type"
 msgstr "タイプ"
 
-#: src/labels.h:416
+#: src/labels.h:474
 msgid "Area Spline"
 msgstr "平滑面グラフ"
 
-#: src/labels.h:418
+#: src/labels.h:476
 msgid "Bar"
 msgstr "棒グラフ"
 
-#: src/labels.h:420
+#: src/labels.h:478
 msgid "World Map"
 msgstr "世界地図"
 
-#: src/labels.h:422
+#: src/labels.h:480
 msgid "Azimuthal/Globe"
 msgstr "方位投影／地球儀"
 
-#: src/labels.h:424
+#: src/labels.h:482
 msgid "Plot Metric"
 msgstr "表示するデータ"
 
-#: src/labels.h:426
+#: src/labels.h:484
 msgid "Table Columns"
 msgstr "テーブルカラム"
 
-#: src/labels.h:430
+#: src/labels.h:488
 msgid "0xx Unofficial Codes"
 msgstr "0xx 非公式のコード"
 
-#: src/labels.h:432
+#: src/labels.h:490
 msgid "1xx Informational"
 msgstr "1xx 情報"
 
-#: src/labels.h:434
+#: src/labels.h:492
 msgid "2xx Success"
 msgstr "2xx 成功"
 
-#: src/labels.h:436
+#: src/labels.h:494
 msgid "3xx Redirection"
 msgstr "3xx リダイレクション"
 
-#: src/labels.h:438
+#: src/labels.h:496
 msgid "4xx Client Errors"
 msgstr "4xx クライアントエラー"
 
-#: src/labels.h:440
+#: src/labels.h:498
 msgid "5xx Server Errors"
 msgstr "5xx サーバーエラー"
 
-#: src/labels.h:443
+#: src/labels.h:501
 msgid "0 - Caddy: Unhandled - No configured routes"
 msgstr "0 - Caddy: Unhandled - 構成されていない経路"
 
-#: src/labels.h:445
+#: src/labels.h:503
 msgid "100 - Continue: Server received the initial part of the request"
 msgstr "100 - 継続: リクエストヘッダーを受理しました"
 
-#: src/labels.h:447
+#: src/labels.h:505
 msgid "101 - Switching Protocols: Client asked to switch protocols"
 msgstr ""
 "101 - プロトコル変更: HTTPヘッダーでリクエストされたプロトコルに切り替えます"
 
-#: src/labels.h:449
+#: src/labels.h:507
 msgid "200 - OK: The request sent by the client was successful"
 msgstr "200 - 成功: リクエストに成功しました"
 
-#: src/labels.h:451
+#: src/labels.h:509
 msgid "201 - Created: The request has been fulfilled and created"
 msgstr "201 - 作成: リクエストが成功して新たなリソースの作成が完了しました"
 
-#: src/labels.h:453
+#: src/labels.h:511
 msgid "202 - Accepted: The request has been accepted for processing"
 msgstr "202 - 受理: リクエストを受け取ったが処理されていません"
 
-#: src/labels.h:455
+#: src/labels.h:513
 msgid "203 - Non-authoritative Information: Response from a third party"
 msgstr ""
 "203 - 認証されていない情報: リクエストを正常に処理しましたが、返される情報は"
 "別の送信元から来る可能性があります"
 
-#: src/labels.h:457
+#: src/labels.h:515
 msgid "204 - No Content: Request did not return any content"
 msgstr ""
 "204 - コンテンツ無し: リクエストを正常に処理しましたが、返すべき情報がありま"
 "せん"
 
-#: src/labels.h:459
+#: src/labels.h:517
 msgid "205 - Reset Content: Server asked the client to reset the document"
 msgstr ""
 "205 - リセット要求: クライアントに対してドキュメントビューのリセットを行うよ"
 "う要求しました"
 
-#: src/labels.h:461
+#: src/labels.h:519
 msgid "206 - Partial Content: The partial GET has been successful"
 msgstr "206 - 部分応答: コンテンツの一部のみレスポンスを返しました"
 
-#: src/labels.h:463
+#: src/labels.h:521
 msgid "207 - Multi-Status: WebDAV; RFC 4918"
 msgstr "207 - 複数ステータス: (WebDAV拡張) RFC 4918"
 
-#: src/labels.h:465
+#: src/labels.h:523
 msgid "208 - Already Reported: WebDAV; RFC 5842"
 msgstr "208 - 報告済み: (WebDAV拡張) RFC 5842"
 
-#: src/labels.h:467
+#: src/labels.h:525
 msgid "218 - This is fine: Apache servers. A catch-all error condition"
 msgstr "218 - This is fine: Apacheサーバーにおけるその他全てのエラー条件下"
 
-#: src/labels.h:469
+#: src/labels.h:527
 msgid "300 - Multiple Choices: Multiple options for the resource"
 msgstr "300 - 選択が必要: リダイレクト先が複数指定されています"
 
-#: src/labels.h:471
+#: src/labels.h:529
 msgid "301 - Moved Permanently: Resource has permanently moved"
 msgstr "301 - 恒久的な移動: リクエストされたリソースは完全に移動されました"
 
-#: src/labels.h:473
+#: src/labels.h:531
 msgid "302 - Moved Temporarily (redirect)"
 msgstr "302 - 一時的な移動: リクエストされたリソースは一時的に移動されました"
 
-#: src/labels.h:475
+#: src/labels.h:533
 msgid "303 - See Other Document: The response is at a different URI"
 msgstr ""
 "303 - 別コンテンツ: リクエストされたリソースは別のURLで提供されています"
 
-#: src/labels.h:477
+#: src/labels.h:535
 msgid "304 - Not Modified: Resource has not been modified"
 msgstr "304 - 更新無し: リクエストされたリソースは更新されていません"
 
-#: src/labels.h:479
+#: src/labels.h:537
 msgid "305 - Use Proxy: Can only be accessed through the proxy"
 msgstr ""
 "305 - プロキシ使用: リクエストされたリソースはプロキシを使用して取得できます"
 
-#: src/labels.h:481
+#: src/labels.h:539
 msgid "307 - Temporary Redirect: Resource temporarily moved"
 msgstr "307 - 一時的な移動: リクエストされたリソースは一時的に移動されました"
 
-#: src/labels.h:483
+#: src/labels.h:541
 msgid "308 - Permanent Redirect"
 msgstr "308 - 恒久的なリダイレクト"
 
-#: src/labels.h:485
+#: src/labels.h:543
 msgid "400 - Bad Request: The syntax of the request is invalid"
 msgstr "400 - 不正なリクエスト: リクエストを処理できません"
 
-#: src/labels.h:487
+#: src/labels.h:545
 msgid "401 - Unauthorized: Request needs user authentication"
 msgstr "401 - 認証が必要: このリクエストを処理するには認証が必要です"
 
-#: src/labels.h:489
+#: src/labels.h:547
 msgid "402 - Payment Required"
 msgstr "402 - 課金が必要なコンテンツ"
 
-#: src/labels.h:491
+#: src/labels.h:549
 msgid "403 - Forbidden: Server is refusing to respond to it"
 msgstr "403 - アクセス禁止: このリクエストへのアクセスは禁止されています"
 
-#: src/labels.h:493
+#: src/labels.h:551
 msgid "404 - Not Found: Requested resource could not be found"
 msgstr "404 - リソース不明: リクエストされたリソースは存在しません"
 
-#: src/labels.h:495
+#: src/labels.h:553
 msgid "405 - Method Not Allowed: Request method not supported"
 msgstr ""
 "405 - 許可されていない: リクエストされたメソッドでのアクセスは禁止されていま"
 "す"
 
-#: src/labels.h:497
+#: src/labels.h:555
 msgid "406 - Not Acceptable"
 msgstr "406 - リクエストを受理できません"
 
-#: src/labels.h:499
+#: src/labels.h:557
 msgid "407 - Proxy Authentication Required"
 msgstr "407 - プロキシ認証が必要です"
 
-#: src/labels.h:501
+#: src/labels.h:559
 msgid "408 - Request Timeout: Server timed out waiting for the request"
 msgstr "408 - タイムアウト: リクエストがタイムアウトしました"
 
-#: src/labels.h:503
+#: src/labels.h:561
 msgid "409 - Conflict: Conflict in the request"
 msgstr "409 - 衝突: リクエストが衝突しました"
 
-#: src/labels.h:505
+#: src/labels.h:563
 msgid "410 - Gone: Resource requested is no longer available"
 msgstr "410 - 消滅: リクエストされたリソースは完全に削除されました"
 
-#: src/labels.h:507
+#: src/labels.h:565
 msgid "411 - Length Required: Invalid Content-Length"
 msgstr "411 - Content-Lengthヘッダーが必要です"
 
-#: src/labels.h:509
+#: src/labels.h:567
 msgid "412 - Precondition Failed: Server does not meet preconditions"
 msgstr "412 - サーバーに与えられた前提条件を満たしていません"
 
-#: src/labels.h:511
+#: src/labels.h:569
 msgid "413 - Payload Too Large"
 msgstr "413 - ペイロードが長すぎます"
 
-#: src/labels.h:513
+#: src/labels.h:571
 msgid "414 - Request-URI Too Long"
 msgstr "414 - リクエストされたURIが長すぎます"
 
-#: src/labels.h:515
+#: src/labels.h:573
 msgid "415 - Unsupported Media Type: Media type is not supported"
 msgstr "415 - サポートされていないメディアタイプ"
 
-#: src/labels.h:517
+#: src/labels.h:575
 msgid "416 - Requested Range Not Satisfiable: Cannot supply that portion"
 msgstr ""
 "416 - リクエストされたContent-Lengthヘッダーの範囲がリソースより超過していま"
 "す"
 
-#: src/labels.h:519
+#: src/labels.h:577
 msgid "417 - Expectation Failed"
 msgstr "417 - 拡張ステータスコードが使えません"
 
-#: src/labels.h:521
+#: src/labels.h:579
 msgid "418 - I'm a teapot"
 msgstr "418 - 私はティーポットです"
 
-#: src/labels.h:523
+#: src/labels.h:581
 msgid "419 - Page Expired: Laravel Framework when a CSRF Token is missing"
 msgstr "419 - Page Expired: Laravelフレームワークで、CSRFトークンがないとき"
 
-#: src/labels.h:525
+#: src/labels.h:583
 msgid "420 - Method Failure: Spring Framework when a method has failed"
 msgstr "420 - Method Failure: Springフレームワークでメソッドが失敗したとき"
 
-#: src/labels.h:527
+#: src/labels.h:585
 msgid "421 - Misdirected Request"
 msgstr "421 - 不明なリクエスト"
 
-#: src/labels.h:529
+#: src/labels.h:587
 msgid "422 - Unprocessable Entity due to semantic errors: WebDAV"
 msgstr "422 - (WebDAV拡張) 処理できないエンティティ"
 
-#: src/labels.h:531
+#: src/labels.h:589
 msgid "423 - The resource that is being accessed is locked"
 msgstr "423 - このリソースはロックされています"
 
-#: src/labels.h:533
+#: src/labels.h:591
 msgid "424 - Failed Dependency: WebDAV"
 msgstr "424 - (WebDAV拡張) 依存関係でエラーが発生しました"
 
-#: src/labels.h:535
+#: src/labels.h:593
 msgid "426 - Upgrade Required: Client should switch to a different protocol"
 msgstr ""
 "426 - アップグレードが必要: プロトコルが古すぎてリクエストを処理できません"
 
-#: src/labels.h:537
+#: src/labels.h:595
 msgid "428 - Precondition Required"
 msgstr "428 - リクエストを条件付きにする必要があります"
 
-#: src/labels.h:539
+#: src/labels.h:597
 msgid "429 - Too Many Requests: The user has sent too many requests"
 msgstr "429 - 過重リクエスト: 制限されたリクエスト数を超えたので処理できません"
 
-#: src/labels.h:541
+#: src/labels.h:599
 msgid ""
 "430 - Request Header Fields Too Large: Too many URLs are requested within a "
 "certain time frame"
@@ -973,19 +1174,19 @@ msgstr ""
 "430 - Request Header Fields Too Large: 特定の時間枠内で、URLがリクエストされ"
 "過ぎました"
 
-#: src/labels.h:543
+#: src/labels.h:601
 msgid "431 - Request Header Fields Too Large"
 msgstr "431 - HTTPヘッダーが長すぎます"
 
-#: src/labels.h:545
+#: src/labels.h:603
 msgid "440 - Login Time-out: The client's session has expired"
 msgstr "440 - Login Time-out: クライアントセッションの期限が切れました"
 
-#: src/labels.h:547
+#: src/labels.h:605
 msgid "449 - Retry With: The server cannot honour the request"
 msgstr "449 - Retry With: サーバーはリクエストを承認できません"
 
-#: src/labels.h:549
+#: src/labels.h:607
 msgid ""
 "450 - Blocked by Windows Parental Controls: The Microsoft extension code "
 "indicated"
@@ -993,19 +1194,19 @@ msgstr ""
 "450 - Blocked by Windows Parental Controls: Microsoftの拡張コードが示唆されま"
 "す"
 
-#: src/labels.h:551
+#: src/labels.h:609
 msgid "451 - Unavailable For Legal Reasons"
 msgstr "451 - 法的理由により利用不可"
 
-#: src/labels.h:553
+#: src/labels.h:611
 msgid "444 - (Nginx) Connection closed without sending any headers"
 msgstr "444 - (nginx) 接続を遮断しました"
 
-#: src/labels.h:555
+#: src/labels.h:613
 msgid "460 - AWS Elastic Load Balancing: Client closed the connection "
 msgstr "460 - AWS Elastic Load Balancing: クライアントが接続を閉じました"
 
-#: src/labels.h:557
+#: src/labels.h:615
 msgid ""
 "463 - AWS Elastic Load Balancing: The load balancer received more than 30 IP "
 "addresses"
@@ -1013,85 +1214,85 @@ msgstr ""
 "463 - AWS Elastic Load Balancing: ロードバランサが30以上のIPアドレスを受け取"
 "りました"
 
-#: src/labels.h:559
+#: src/labels.h:617
 msgid "464 - AWS Elastic Load Balancing: Incompatible protocol versions"
 msgstr "464 - AWS Elastic Load Balancing: 非互換なプロトコルのバージョン"
 
-#: src/labels.h:561
+#: src/labels.h:619
 msgid "494 - (Nginx) Request Header Too Large"
 msgstr "494 - (nginx) HTTPヘッダーが長すぎます"
 
-#: src/labels.h:563
+#: src/labels.h:621
 msgid "495 - (Nginx) SSL client certificate error"
 msgstr "495 - (nginx) SSLクライアント証明書エラー"
 
-#: src/labels.h:565
+#: src/labels.h:623
 msgid "496 - (Nginx) Client didn't provide certificate"
 msgstr "496 - (nginx) クライアントが証明書を提供しませんでした"
 
-#: src/labels.h:567
+#: src/labels.h:625
 msgid "497 - (Nginx) HTTP request sent to HTTPS port"
 msgstr "497 - (nginx) HTTPリクエストをHTTPSポートに送信しました"
 
-#: src/labels.h:569
+#: src/labels.h:627
 msgid "498 - Invalid Token: an expired or otherwise invalid token"
 msgstr "498 - Invalid Token: 期限切れか別の理由で不当なトークン"
 
-#: src/labels.h:571
+#: src/labels.h:629
 msgid "499 - (Nginx) Connection closed by client while processing request"
 msgstr ""
 "499 - (nginx) リクエストを処理中にクライアントによって接続を閉じられました"
 
-#: src/labels.h:573
+#: src/labels.h:631
 msgid "500 - Internal Server Error"
 msgstr "500 - 内部サーバーエラー"
 
-#: src/labels.h:575
+#: src/labels.h:633
 msgid "501 - Not Implemented"
 msgstr "501 - 実装されていません"
 
-#: src/labels.h:577
+#: src/labels.h:635
 msgid "502 - Bad Gateway: Received an invalid response from the upstream"
 msgstr ""
 "502 - 不正なゲートウェイ: 上位サーバーから不正なレスポンスを受信しました"
 
-#: src/labels.h:579
+#: src/labels.h:637
 msgid "503 - Service Unavailable: The server is currently unavailable"
 msgstr "503 - サービス利用不可: サーバーがダウンしました"
 
-#: src/labels.h:581
+#: src/labels.h:639
 msgid "504 - Gateway Timeout: The upstream server failed to send request"
 msgstr "504 - ゲートウェイタイムアウト: 上位サーバーがリクエストを返しません"
 
-#: src/labels.h:583
+#: src/labels.h:641
 msgid "505 - HTTP Version Not Supported"
 msgstr "505 - HTTPバージョンがサポートされていません"
 
-#: src/labels.h:585
+#: src/labels.h:643
 msgid "509 - Bandwidth Limit Exceeded: The server has exceeded the bandwidth"
 msgstr "509 - Bandwidth Limit Exceeded: サーバーが大域を超過しました"
 
-#: src/labels.h:587
+#: src/labels.h:645
 msgid "520 - CloudFlare - Web server is returning an unknown error"
 msgstr "520 - CloudFlare - Webサーバーが未知のエラーを返しています"
 
-#: src/labels.h:589
+#: src/labels.h:647
 msgid "521 - CloudFlare - Web server is down"
 msgstr "521 - CloudFlare - Webサーバーがダウンしています"
 
-#: src/labels.h:591
+#: src/labels.h:649
 msgid "522 - CloudFlare - Connection timed out"
 msgstr "522 - CloudFlare - 接続がタイムアウトしました"
 
-#: src/labels.h:593
+#: src/labels.h:651
 msgid "523 - CloudFlare - Origin is unreachable"
 msgstr "523 - CloudFlare - Originに到達できません"
 
-#: src/labels.h:595
+#: src/labels.h:653
 msgid "524 - CloudFlare - A timeout occurred"
 msgstr "524 - CloudFlare - タイムアウトが発生しました"
 
-#: src/labels.h:597
+#: src/labels.h:655
 msgid ""
 "525 - SSL Handshake Failed: Cloudflare could not negotiate a SSL/TLS "
 "handshake"
@@ -1099,26 +1300,26 @@ msgstr ""
 "525 - SSL Handshake Failed: CloudflareがSSL/TLSハンドシェイクをネゴシエートで"
 "きませんでした"
 
-#: src/labels.h:599
+#: src/labels.h:657
 msgid ""
 "526 - Invalid SSL Certificate: Cloudflare could not validate the SSL "
 "certificate"
 msgstr ""
 "526 - Invalid SSL Certificate: CloudflareがSSL証明書を検証できませんでした"
 
-#: src/labels.h:601
+#: src/labels.h:659
 msgid "527 - Railgun Error: An interrupted connection"
 msgstr "527 - Railgun Error: 接続が中断されました"
 
-#: src/labels.h:603
+#: src/labels.h:661
 msgid "529 - Site is overloaded: A site can not process the request"
 msgstr "529 - Site is overloaded: サイトがリクエストを処理できません"
 
-#: src/labels.h:605
+#: src/labels.h:663
 msgid "530 - Site is frozen: A site has been frozen due to inactivity"
 msgstr "530 - Site is frozen: サイトは非活性のため凍結されました"
 
-#: src/labels.h:607
+#: src/labels.h:665
 msgid ""
 "540 - Temporarily Disabled: The requested endpoint has been temporarily "
 "disabled"
@@ -1126,11 +1327,11 @@ msgstr ""
 "540 - Temporarily Disabled: リクエストされたエンドポイントは一時的に無効に"
 "なっています"
 
-#: src/labels.h:609
+#: src/labels.h:667
 msgid "561 - Unauthorized: An error around authentication"
 msgstr "561 - Unauthorized: 認証に関するエラー"
 
-#: src/labels.h:611
+#: src/labels.h:669
 msgid ""
 "598 - Network read timeout error: some HTTP proxies to signal a network read "
 "timeout"
@@ -1138,30 +1339,93 @@ msgstr ""
 "598 - Network read timeout error: 何らかのHTTPプロキシがネットワークの読み取"
 "り時の時間切れを発信しています"
 
-#: src/labels.h:613
+#: src/labels.h:671
 msgid "599 - Network Connect Timeout Error: An error used by some HTTP proxies"
 msgstr ""
 "599 - Network Connect Timeout Error: 何らかのHTTPプロキシで使われているエラー"
 
-#: src/labels.h:615
+#: src/labels.h:673
 msgid "783 - Unexpected Token: The request includes a JSON syntax error"
 msgstr "783 - Unexpected Token: リクエストにJSONの構文エラーが含まれます"
 
-#: src/labels.h:619
+#: src/labels.h:677
 msgid "Menu"
 msgstr "メニュー"
 
-#: src/labels.h:621
+#: src/labels.h:679
 msgid "Settings"
 msgstr "設定"
 
-#: src/labels.h:623
+#: src/labels.h:681
 msgid "WebSocket Status: Connected"
 msgstr "WebSocketの状態：接続済み"
 
-#: src/labels.h:625
+#: src/labels.h:683
 msgid "WebSocket Status: Disconnected"
 msgstr "WebSocketの状態：切断済み"
+
+#~ msgid "Excl. IP / ASN Hits"
+#~ msgstr "除外IP/ASNアクセス数"
+
+#~ msgid "Total Requests / Req/s"
+#~ msgstr "合計リクエスト数 / リクエスト/秒"
+
+#~ msgid "Requested Files"
+#~ msgstr "要求されたファイル数"
+
+#~ msgid "Top requests sorted by hits [, avgts, cumts, maxts, mthd, proto]"
+#~ msgstr ""
+#~ "上位のリクエスト [ヒット数、平均処理時間、合計処理時間、最大処理時間、メ"
+#~ "ソッド、プロトコル]"
+
+#~ msgid ""
+#~ "Top static requests sorted by hits [, avgts, cumts, maxts, mthd, proto]"
+#~ msgstr ""
+#~ "上位の静的ファイルリクエスト [ヒット数、平均処理時間、合計処理時間、最大処"
+#~ "理時間、メソッド、プロトコル]"
+
+#~ msgid "Data sorted by hour [, avgts, cumts, maxts]"
+#~ msgstr "上位のデータ [時刻、平均処理時間、合計処理時間、最大処理時間]"
+
+#~ msgid "Data sorted by hits [, avgts, cumts, maxts]"
+#~ msgstr "上位のデータ [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+
+#~ msgid ""
+#~ "Top not found URLs sorted by hits [, avgts, cumts, maxts, mthd, proto]"
+#~ msgstr ""
+#~ "上位のnot foundなURL [ヒット数、平均処理時間、合計処理時間、最大処理時間、"
+#~ "メソッド、プロトコル]"
+
+#~ msgid "Top visitor hosts sorted by hits [, avgts, cumts, maxts]"
+#~ msgstr ""
+#~ "上位のユーザーホスト [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+
+#~ msgid "Top Operating Systems sorted by hits [, avgts, cumts, maxts]"
+#~ msgstr "上位のOS [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+
+#~ msgid "Top Browsers sorted by hits [, avgts, cumts, maxts]"
+#~ msgstr "上位のブラウザ [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+
+#~ msgid "Top Requested Referrers sorted by hits [, avgts, cumts, maxts]"
+#~ msgstr ""
+#~ "上位の要求元のリファラ [ヒット数、平均処理時間、合計処理時間、最大処理時"
+#~ "間]"
+
+#~ msgid "Top Referring Sites sorted by hits [, avgts, cumts, maxts]"
+#~ msgstr ""
+#~ "上位の参照元サイト [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+
+#~ msgid "Continent > Country sorted by unique hits [, avgts, cumts, maxts]"
+#~ msgstr ""
+#~ "地理区分 > 国別 [ヒット数、平均処理時間、合計処理時間、最大処理時間]"
+
+#~ msgid "Top HTTP Status Codes sorted by hits [, avgts, cumts, maxts]"
+#~ msgstr ""
+#~ "上位のHTTPステータスコード [ヒット数、平均処理時間、合計処理時間、最大処理"
+#~ "時間]"
+
+#~ msgid "File types shipped out"
+#~ msgstr "送出されたファイル種別"
 
 #~ msgid "TLS version and picked algorithm"
 #~ msgstr "TLSのバージョンと選択されたアルゴリズム"

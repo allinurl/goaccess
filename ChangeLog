@@ -1,3 +1,94 @@
+Changes to GoAccess 1.13 - Sunday, December 6, 2026
+
+  - Added an IP Version panel with IPv4/IPv6 request, visitor, and bandwidth
+    statistics, without requiring a geolocation database.
+  - Added `--include-asn` to limit requests to specified Autonomous System
+    Numbers. It can be repeated, accepts numeric or AS-prefixed values, and
+    requires a GeoIP2 ASN database.
+  - Added Norwegian Bokmål and Norwegian Nynorsk translations.
+  - Added overall comparisons with `--compare-window`, showing changes from
+    the preceding period in the terminal and HTML reports. Windows range from
+    one hour to 30 days, with persisted history bounded by the configured
+    limit and comparison totals and chart samples available in JSON output.
+  - Added support for Apache `%{cache-status}e` messages through `%C`, including
+    a separate INVALIDATED cache status.
+  - Applied `--anonymize-ip` before storing host data while preserving distinct
+    visitor counts. Anonymized databases now keep an automatically generated
+    IP_PRIVACY.key, which must be retained with database backups. Reported by
+    Aleksandr Blinkin, Blink DSH-Net.
+  - Escaped control characters in CSV fields, including Unicode C1 controls,
+    so they remain visible without being interpreted by terminals.
+  - Fixed a data race on the overall counters when invalid lines are parsed
+    with multiple jobs.
+  - Fixed building outside the source directory when the source tree is
+    read-only by keeping temporary report assets in the build directory.
+  - Fixed GeoIP names being cut in the middle of a UTF-8 character, and invalid
+    UTF-8 from log entries making JSON, HTML, and CSV reports unreadable by
+    strict parsers.
+  - Fixed geolocation city entries being merged across countries, including
+    missing cities labeled "N/A City" and cities sharing the same name.
+  - Fixed JSON field paths when parsing nested objects, arrays, and member
+    names containing dots.
+  - Fixed log lines being dropped, or parsing hanging, when a parsing thread
+    cannot be created; those lines are now parsed by the main thread.
+    Reported by Liheng Ji.
+  - Fixed log positions and resume markers not being reset consistently after
+    rotation or truncation while following a log.
+  - Fixed memory leaks when combining `%v` with `--fname-as-vhost` and when a
+    log-format test fails, and initialized error collection for every log.
+    Reported by Liheng Ji.
+  - Fixed newly connected real-time HTML clients receiving incomplete reports,
+    which could leave panels missing and prevent later updates.
+  - Fixed opening and seeking within log and persistence files larger than
+    2 GB on 32-bit systems.
+  - Fixed panel averages in JSON output losing integer precision for large
+    totals and producing incorrect results near the 64-bit limit.
+  - Fixed piped lines being dropped or cut in two when they reach a terminal
+    or real-time HTML session in pieces.
+  - Fixed `--process-and-exit` polling a closed pipe forever after waiting on a
+    slow writer. Reported by Liheng Ji.
+  - Fixed requests being counted twice with `--restore` when piped records
+    arrive out of order or are parsed with multiple jobs, and a data race on
+    the last parsed timestamp. Reported by Liheng Ji.
+  - Fixed the configuration dialog selecting the wrong predefined log format.
+  - Hardened WebSocket authentication by comparing JWT signatures in constant
+    time.
+  - Preserved stored geolocation hierarchies when restoring without an MMDB or
+    with a different database type, without duplicating country totals. Empty
+    restored GEO/ASN panels are omitted when no suitable database is loaded.
+  - Redesigned the terminal and HTML summaries into Traffic, Content & Errors,
+    and Log groups, with responsive layouts and interactive comparison charts.
+    Added Average Bytes per Request and HTTP Error Rate metrics.
+  - Reduced memory use and sorting work when refreshing panels that display
+    only the highest-ranked entries from large datasets.
+  - Rejected negative `%b`, `%D`, `%L`, `%T` and `%n` values, durations beyond
+    the representable range, and status codes that do not fit an integer,
+    instead of storing wrapped values. Reported by Liheng Ji.
+  - Renamed the Requested Files panel to Requested URLs and clarified panel
+    descriptions to reflect what each metric counts.
+  - Replaced raw log snippets with SHA-256 fingerprints in persisted resume
+    markers. Older markers are converted when saved and require an updated
+    GoAccess to resume processing. Reported by Aleksandr Blinkin, Blink DSH-Net.
+  - Reported the actual iOS release for Safari on iOS 26 and later when using
+    `--real-os`, and preserved the operating system of in-app clients such as
+    Instagram and TikTok instead of replacing it with the client name.
+  - Restricted WebSocket FIFOs to the owning user and preserved the inherited
+    umask when running as a daemon. Existing FIFOs with unsafe ownership or
+    permissions must be recreated before restarting.
+  - Skipped ambiguous legacy city aggregates during restore with a warning,
+    preserving country rows and other report history. Reprocess the original
+    logs in an empty `--db-path` for complete geolocation history.
+  - Stopped with an error when a log cannot be read to its end, such as a
+    truncated or corrupt gzip file, instead of reporting a partial parse as
+    complete and persisting its position. Reported by Liheng Ji.
+  - Updated browser and operating system detection, adding Naver Whale and
+    HarmonyOS NEXT, and Amzn-SearchBot and MistralAI-Index to AI Crawlers.
+  - Updated the bundled country map to show Crimea as part of Ukraine.
+  - Used the logged `%K` protocol in the Encryption Settings panel regardless
+    of field order. A numeric `%k` cipher now implies a protocol only when it
+    is specific to TLS 1.2 or TLS 1.3, and identifiers above 65535 are rejected.
+    Reported by Liheng Ji.
+
 Changes to GoAccess 1.12 - Wednesday, September 16, 2026
 
   - Added a dedicated "AI Crawlers" browser category, separating AI assistants

@@ -53,9 +53,18 @@ terminal. Features include:
   Determine the amount of hits, visitors, bandwidth, and metrics for slowest
   running requests by the hour, or date.
 
+* **Overall Comparisons**<br>
+  Compare traffic, visitors, bandwidth and errors with the preceding period
+  in the terminal or HTML report. Choose windows from one hour to 30 days
+  with `--compare-window`; comparison history is bounded by the chosen limit.
+
 * **Metrics per Virtual Host**<br>
   Have multiple Virtual Hosts (Server Blocks)? It features a panel that
   displays which virtual host is consuming most of the web server resources.
+
+* **IP Version**<br>
+  Break down requests, visitors and bandwidth by IPv4 and IPv6, without
+  requiring a geolocation database.
 
 * **UTM Campaign Tracking**<br>
   Breaks down campaign traffic by medium, source, campaign, content and term,
@@ -144,9 +153,9 @@ GoAccess can be compiled and used on *nix systems.
 
 Download, extract and compile GoAccess with:
 
-    $ wget https://tar.goaccess.io/goaccess-1.12.tar.gz
-    $ tar -xzvf goaccess-1.12.tar.gz
-    $ cd goaccess-1.12/
+    $ wget https://tar.goaccess.io/goaccess-1.13.tar.gz
+    $ tar -xzvf goaccess-1.13.tar.gz
+    $ cd goaccess-1.13/
     $ ./configure --enable-utf8 --enable-geoip=mmdb --with-zlib
     $ make
     # make install
@@ -359,6 +368,24 @@ And use `--chunk-size=<256-32768>` to adjust chunk size, the default chunk size 
     # goaccess access.log -o report.html -j 4 --chunk-size=8192
 
 
+### Overall comparisons ###
+
+Use `--compare-window` to compare a selected period with the preceding period
+of equal length. It sets the maximum available window and the initial
+selection; supported values are `off` (the default), `1h`, `6h`, `12h`, `1d`,
+`3d`, `7d`, `14d` and `30d`:
+
+    # goaccess access.log -o report.html --compare-window=1d
+
+Use the HTML Compare selector, or `w`/`W` in the terminal, to switch between
+windows within that limit. Static HTML reports can also switch windows.
+Overall totals and panel date ranges stay the same.
+
+Larger limits retain more history and can use more memory. Both periods need
+complete history; increasing the limit on a restored database requires
+reprocessing logs or collecting enough new data to cover them. The default
+`off` collects no extra comparison history.
+
 ### Real-time HTML outputs ###
 
 GoAccess has the ability the output real-time data in the HTML report. You can
@@ -537,21 +564,25 @@ GoAccess recorded this metadata report a warning instead.
 
 ##### NOTES #####
 
-GoAccess keeps track of inodes of all the files processed (assuming files will
-stay on the same partition), in addition, it extracts a snippet of data from
-the log along with the last line parsed of each file and the timestamp of the
-last line parsed. e.g., `inode:29627417|line:20012|ts:20171231235059`
+GoAccess stores each file's inode, size, parsed line count, latest timestamp
+and a SHA-256 fingerprint of its prefix. The fingerprint replaces raw log
+snippets in persisted resume markers. Older markers are converted when the
+database is next saved; use an updated GoAccess to resume from that database.
 
-First, it compares if the snippet matches the log being parsed, if it does, it
-assumes the log hasn't changed drastically, e.g., hasn't been truncated. If
-the inode does not match the current file, it parses all lines. If the current
-file matches the inode, it then reads the remaining lines and updates the count
-of lines parsed and the timestamp. As an extra precaution, it won't parse log
-lines with a timestamp ≤ than the one stored.
+For a recognized file that has grown, GoAccess skips previously parsed lines
+and processes the appended records. If the stored prefix no longer matches,
+it falls back to timestamp checks to avoid counting records twice.
 
-Piped  data works based off the timestamp of the last line read. For instance,
-it will parse and discard all incoming entries until it finds a timestamp >=
-than the one stored.
+Piped input uses the latest persisted timestamp. Each incoming record is
+checked independently, including records arriving out of order; records at
+or before that timestamp are skipped.
+
+With `--anonymize-ip`, host addresses are masked before aggregation and
+persistence while distinct visitors remain separately counted. Keep the
+generated `IP_PRIVACY.key` with the database when backing up or moving it;
+restoration requires that key. Visitor fingerprints are pseudonymous, so
+protect the database and key as sensitive data. This option does not remove
+personal data from other fields, such as URLs or referrers.
 
 ##### Examples #####
 

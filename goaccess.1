@@ -1,4 +1,4 @@
-.TH goaccess 1 "JUL 2026" GNU+Linux "User Manuals"
+.TH goaccess 1 "DEC 2026" GNU+Linux "User Manuals"
 .SH NAME
 goaccess \- fast web log analyzer and interactive viewer.
 .SH SYNOPSIS
@@ -1506,9 +1506,14 @@ The user-agent HTTP request header.
 .IP %g
 The negotiated TLS key exchange group. (In Nginx log_format: $ssl_curve)
 .IP %K
-The TLS encryption settings chosen for the connection. (In Apache LogFormat: %{SSL_PROTOCOL}x)
+The TLS protocol negotiated for the connection. (In Apache LogFormat: %{SSL_PROTOCOL}x)
+When both %K and %k are logged, this protocol takes precedence regardless of
+field order.
 .IP %k
-The TLS encryption settings chosen for the connection. (In Apache LogFormat: %{SSL_CIPHER}x)
+The TLS cipher suite negotiated for the connection. (In Apache LogFormat: %{SSL_CIPHER}x)
+With OpenSSL support, numeric cipher identifiers are resolved to suite names.
+Only suites specific to TLS 1.2 or TLS 1.3 imply a protocol when none is logged;
+older suites can be used by more than one protocol version.
 .IP %M
 The MIME-type of the requested resource. (In Apache LogFormat: %{Content-Type}o)
 .IP %D
@@ -1796,19 +1801,19 @@ authentication.
 INCREMENTAL LOG PROCESSING
 .P
 GoAccess can process logs incrementally by persisting data to disk, then
-restoring it and appending new data. GoAccess tracks inodes, the last line
-parsed, and the last timestamp per file.
+restoring it and appending new data. GoAccess tracks each file's inode, size,
+parsed line count, latest timestamp, and a fingerprint of its prefix.
 .P
 .I Note:
-If the inode doesn't match, all lines are parsed. If it matches, remaining
-lines are read and the count/timestamp updated. Log lines with a timestamp ≤
-the stored timestamp are skipped. Piped data works off the timestamp of the
-last line read.
+For a recognized file that has grown, GoAccess skips previously parsed lines
+and processes the appended records. If the stored prefix no longer matches,
+it falls back to timestamp checks to avoid counting records twice.
 .P
-.I Warning:
-Piped data may produce duplicate entries since multiple consecutive lines can
-share the same timestamp. Best practice is to parse directly with GoAccess
-rather than piping for incremental processing.
+Piped input uses the latest persisted timestamp. Each incoming record is
+checked independently, including records arriving out of order; records at
+or before that timestamp are skipped. Newly appended records with the same
+timestamp as previously saved records can therefore be skipped when piped.
+Pass the log file directly to use its saved line position.
 .P
 Persist last month's log:
 .IP
@@ -1827,19 +1832,13 @@ NOTES
 
 GoAccess keeps track of inodes of all the files processed (assuming files will
 stay on the same partition). It stores a fingerprint and length of a prefix
-of each log, along with the last line parsed and its timestamp. e.g.,
+of each log, along with its parsed line count and latest timestamp. e.g.,
 inode:29627417|line:20012|ts:20171231235059
 
-First it compares if the prefix fingerprint matches the log being parsed. If
-it does, it assumes the log hasn't changed dramatically, e.g., hasn't been
-truncated. If the inode does not match the current file, it parses all lines. If the current
-file matches the inode, it then reads the remaining lines and updates the count
-of lines parsed and the timestamp. As an extra precaution, it won't parse log
-lines with a timestamp ≤ than the one stored.
-
-Piped data works based off the timestamp of the last line read. For instance,
-it will parse and discard all incoming entries until it finds a timestamp >=
-than the one stored.
+The prefix fingerprint identifies files whose saved line positions can be
+reused. Files with no saved marker are parsed in full; changed files use
+timestamp checks. Piped records at or before the latest saved timestamp are
+skipped, regardless of their order in the input.
 
 .P
 For instance:
