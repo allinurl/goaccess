@@ -155,7 +155,7 @@ typedef struct GConf_
   const char *ping_interval;        /* WebSocket ping interval in seconds */
   const char *unix_socket;          /* unix socket to bind to */
   const char *ws_auth_url;          /* URL to fetch the initial JWT */
-  const char *ws_auth_refresh_url;  /* URL to fetch the refreh JWT */
+  const char *ws_auth_refresh_url;  /* URL to fetch the refresh JWT */
   char *ws_auth_secret;             /* WebSocket AUTH */
   long ws_auth_expire;              /* WebSocket AUTH JWT expire in seconds */
   int ws_auth_verify_only;          /* WebSocket AUTH verify only */
