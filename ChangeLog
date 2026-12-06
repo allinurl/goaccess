@@ -7,9 +7,11 @@ Changes to GoAccess 1.13 - Sunday, December 6, 2026
     requires a GeoIP2 ASN database.
   - Added Norwegian Bokmål and Norwegian Nynorsk translations.
   - Added overall comparisons with `--compare-window`, showing changes from
-    the preceding period in the terminal and HTML reports. Windows range from
-    one hour to 30 days, with persisted history bounded by the configured
-    limit and comparison totals and chart samples available in JSON output.
+    the preceding period in the terminal and HTML reports. Comparisons use
+    completed log hours or days, excluding the hour or day in progress.
+    Windows range from one hour to 30 days, with persisted history bounded by
+    the configured limit and comparison totals and chart samples available
+    in JSON output.
   - Added support for Apache `%{cache-status}e` messages through `%C`, including
     a separate INVALIDATED cache status.
   - Applied `--anonymize-ip` before storing host data while preserving distinct
@@ -39,8 +41,13 @@ Changes to GoAccess 1.13 - Sunday, December 6, 2026
     Reported by Liheng Ji.
   - Fixed newly connected real-time HTML clients receiving incomplete reports,
     which could leave panels missing and prevent later updates.
+  - Fixed numeric options and color values being rejected after an earlier
+    numeric conversion overflowed, by clearing stale conversion errors.
   - Fixed opening and seeking within log and persistence files larger than
     2 GB on 32-bit systems.
+  - Fixed overall comparison chart tooltips disappearing on real-time HTML
+    updates. Hovered samples now stay visible and refresh when their data
+    changes, while preserving keyboard focus and card scroll positions.
   - Fixed panel averages in JSON output losing integer precision for large
     totals and producing incorrect results near the 64-bit limit.
   - Fixed piped lines being dropped or cut in two when they reach a terminal
@@ -51,8 +58,16 @@ Changes to GoAccess 1.13 - Sunday, December 6, 2026
     arrive out of order or are parsed with multiple jobs, and a data race on
     the last parsed timestamp. Reported by Liheng Ji.
   - Fixed the configuration dialog selecting the wrong predefined log format.
+  - Fixed `--ws-auth` secret files being cut after 255 characters or keeping
+    the carriage return of a CRLF line ending as part of the secret. The first
+    line is now read in full, with lines longer than 4096 bytes rejected.
   - Hardened WebSocket authentication by comparing JWT signatures in constant
     time.
+  - Hardened WebSocket authentication by requiring `--ws-auth` secrets of at
+    least 32 bytes. GoAccess now exits at startup when a configured secret is
+    missing, too short, or cannot be read. Existing shorter secrets must be
+    replaced, e.g., with the output of `openssl rand -hex 32`. Reported by
+    Wei Wang, CAICT.
   - Preserved stored geolocation hierarchies when restoring without an MMDB or
     with a different database type, without duplicating country totals. Empty
     restored GEO/ASN panels are omitted when no suitable database is loaded.
