@@ -1314,6 +1314,7 @@ ptr2int (char *ptr) {
   char *sEnd = NULL;
   int value = -1;
 
+  errno = 0;
   value = strtol (ptr, &sEnd, 10);
   if (ptr == sEnd || *sEnd != '\0' || errno == ERANGE) {
     LOG_DEBUG (("Invalid parse of integer value from pointer. \n"));
@@ -1326,7 +1327,10 @@ ptr2int (char *ptr) {
 int
 str2int (const char *date) {
   char *sEnd = NULL;
-  int d = strtol (date, &sEnd, 10);
+  int d = 0;
+
+  errno = 0;
+  d = strtol (date, &sEnd, 10);
   if (date == sEnd || *sEnd != '\0' || errno == ERANGE)
     return -1;
   return d;
