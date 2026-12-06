@@ -415,10 +415,8 @@ GoAccess.Comparison = {
 		var current = this.point(series.current, index, maximum);
 		var guide = svg.querySelector('.comparison-guide');
 
-		if (card.classList.contains('comparison-active') && Number(card.dataset.comparisonIndex) === index)
-			return;
-
-		this.hideTooltip();
+		if (!card.classList.contains('comparison-active'))
+			this.hideTooltip();
 		card.dataset.comparisonIndex = index;
 		card.classList.add('comparison-active');
 		card.setAttribute('aria-describedby', tooltip.id);
@@ -449,7 +447,11 @@ GoAccess.Comparison = {
 		var x = (event.clientX - bounds.left) / bounds.width * this.width;
 		var index = Math.round((x - this.padding) / (this.width - 2 * this.padding) * (count - 1));
 
-		this.showSample(card, selected, key, Math.max(0, Math.min(count - 1, index)));
+		index = Math.max(0, Math.min(count - 1, index));
+		if (card.classList.contains('comparison-active') && Number(card.dataset.comparisonIndex) === index)
+			return;
+
+		this.showSample(card, selected, key, index);
 	},
 
 	/* Move the inspected sample with the keyboard while leaving page scrolling intact. */
@@ -495,75 +497,61 @@ GoAccess.Comparison = {
 		svg.appendChild(cursor);
 	},
 
-	/* Bind pointer, touch and keyboard inspection to a single card. */
+	/* Replace inspection handlers so retained cards always read the latest samples. */
 	bindChart: function (card, selected, key) {
+		var last = selected.series[key].current.length - 1;
+
 		card.tabIndex = 0;
+		card.dataset.comparisonIndex = card.dataset.comparisonKey ? Math.min(Number(card.dataset.comparisonIndex), last) : last;
 		card.dataset.comparisonKey = key;
-		card.dataset.comparisonIndex = selected.series[key].current.length - 1;
 		card.setAttribute('role', 'group');
-		card.addEventListener('pointermove', function (event) {
+		card.onpointermove = function (event) {
 			if (event.pointerType !== 'touch')
 				this.inspectPointer(card, selected, key, event);
-		}.bind(this));
-		card.addEventListener('pointerup', function (event) {
+		}.bind(this);
+		card.onpointerup = function (event) {
 			if (event.pointerType === 'touch')
 				this.inspectPointer(card, selected, key, event);
-		}.bind(this));
-		card.addEventListener('pointerleave', function (event) {
+		}.bind(this);
+		card.onpointerleave = function (event) {
 			if (event.pointerType !== 'touch')
 				this.hideTooltip();
-		}.bind(this));
-		card.addEventListener('pointercancel', this.hideTooltip.bind(this));
-		card.addEventListener('focus', function () {
+		}.bind(this);
+		card.onpointercancel = this.hideTooltip.bind(this);
+		card.onfocus = function () {
 			this.showSample(card, selected, key, Number(card.dataset.comparisonIndex));
-		}.bind(this));
-		card.addEventListener('blur', this.hideTooltip.bind(this));
-		card.addEventListener('keydown', this.inspectKey.bind(this, card, selected, key));
+		}.bind(this);
+		card.onblur = this.hideTooltip.bind(this);
+		card.onkeydown = this.inspectKey.bind(this, card, selected, key);
 	},
 
-	/* Capture keyboard inspection before replacing cards during a live update.
-	 * Returns the focused sample, or null when focus is elsewhere. */
-	focusedSample: function () {
-		var card = document.activeElement;
+	/* Remove inspection state when a metric no longer has a comparison series. */
+	clearChart: function (card) {
+		var svg = card.querySelector('.comparison-chart');
 
-		return card && card.dataset.comparisonKey ? {
-			key: card.dataset.comparisonKey,
-			index: Number(card.dataset.comparisonIndex),
-			inspecting: card.classList.contains('comparison-active')
-		} : null;
-	},
-
-	/* Restore keyboard inspection against freshly rendered chart data. */
-	restoreFocus: function (sample) {
-		var value = sample && document.getElementById(sample.key);
-		var card = value && value.parentNode;
-		var line = card && card.querySelector('.comparison-current');
-		if (!line)
-			return;
-
-		card.dataset.comparisonIndex = Math.min(sample.index, Number(card.dataset.comparisonCount) - 1);
-		card.focus({preventScroll: true});
-
-		if (!sample.inspecting)
+		if (card.classList.contains('comparison-active'))
 			this.hideTooltip();
+		if (document.activeElement === card)
+			card.blur();
+		if (svg)
+			svg.remove();
+		card.classList.remove('has-comparison-chart');
+		['tabindex', 'role', 'aria-label', 'aria-describedby'].forEach(function (name) {
+			card.removeAttribute(name);
+		});
+		['comparisonKey', 'comparisonIndex', 'comparisonMaximum'].forEach(function (name) {
+			delete card.dataset[name];
+		});
+		['pointermove', 'pointerup', 'pointerleave', 'pointercancel', 'focus', 'blur', 'keydown'].forEach(function (name) {
+			card['on' + name] = null;
+		});
 	},
 
-	renderChart: function (card, selected, key, distinct) {
-		var series = selected.series[key];
-		if (!series)
-			return;
-
-		var current = series.current, previous = series.previous;
-		var maximum = Math.max.apply(null, current.concat(previous)) || 1;
+	/* Create the chart structure once and return its SVG for subsequent updates. */
+	createChart: function (card, key) {
 		var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-		var values = [previous, current];
 		var gradient = 'comparison-gradient-' + key;
 
-		card.setAttribute('aria-label', GoAccess.getPanelUI('general').items[key].label + '. ' +
-			GoAccess.i18n[distinct ? 'compare_distinct_legend' : 'compare_legend'] + '. ' + GoAccess.i18n.compare_inspect);
-		card.classList.add('has-comparison-chart');
-		card.dataset.comparisonMaximum = maximum;
-		card.dataset.comparisonCount = current.length;
 		svg.setAttribute('viewBox', '0 0 ' + this.width + ' ' + this.height);
 		svg.setAttribute('preserveAspectRatio', 'none');
 		svg.setAttribute('class', 'comparison-chart');
@@ -572,22 +560,50 @@ GoAccess.Comparison = {
 		this.renderGradient(svg, gradient);
 
 		// Draw both fills before either line so the previous outline stays visible.
-		values.forEach(function (samples, index) {
-			this.renderArea(svg, this.seriesPath(samples, maximum, true), gradient, index === 0);
+		[true, false].forEach(function (previous) {
+			this.renderArea(svg, '', gradient, previous);
 		}.bind(this));
 
-		values.forEach(function (samples, index) {
+		['previous', 'current'].forEach(function (period) {
 			var line = document.createElementNS(svg.namespaceURI, 'path');
 
-			line.setAttribute('d', this.seriesPath(samples, maximum, false));
-			line.setAttribute('class', index ? 'comparison-current' : 'comparison-previous');
+			line.setAttribute('class', 'comparison-' + period);
 			line.setAttribute('vector-effect', 'non-scaling-stroke');
 			svg.appendChild(line);
 		}.bind(this));
 
 		this.renderCursor(svg);
 		card.appendChild(svg);
+		return svg;
+	},
+
+	/* Refresh chart paths and any inspected sample without replacing the hover target. */
+	renderChart: function (card, selected, key, distinct) {
+		var series = selected.series[key];
+		var svg = null, maximum = 0;
+
+		if (!series) {
+			this.clearChart(card);
+			return;
+		}
+
+		svg = card.querySelector('.comparison-chart') || this.createChart(card, key);
+		maximum = Math.max.apply(null, series.current.concat(series.previous)) || 1;
+		card.setAttribute('aria-label', GoAccess.getPanelUI('general').items[key].label + '. ' +
+			GoAccess.i18n[distinct ? 'compare_distinct_legend' : 'compare_legend'] + '. ' + GoAccess.i18n.compare_inspect);
+		card.classList.add('has-comparison-chart');
+		card.dataset.comparisonMaximum = maximum;
+
+		['previous', 'current'].forEach(function (period) {
+			var area = svg.querySelector(period === 'previous' ? '.comparison-area-previous' : '.comparison-area:not(.comparison-area-previous)');
+
+			area.setAttribute('d', this.seriesPath(series[period], maximum, true));
+			svg.querySelector('.comparison-' + period).setAttribute('d', this.seriesPath(series[period], maximum, false));
+		}.bind(this));
+
 		this.bindChart(card, selected, key);
+		if (card.classList.contains('comparison-active'))
+			this.showSample(card, selected, key, Number(card.dataset.comparisonIndex));
 	},
 
 	missingChartNote: function (selected, key) {
@@ -619,32 +635,43 @@ GoAccess.Comparison = {
 		}.bind(this));
 	},
 
+	/* Create the comparison totals once and return their container. */
+	createMetricNote: function (card) {
+		var note = document.createElement('small');
+
+		note.className = 'comparison-value';
+		['period', 'count', 'change'].forEach(function (name) {
+			var value = document.createElement('span');
+
+			value.className = 'comparison-' + name;
+			note.appendChild(value);
+		});
+		card.appendChild(note);
+		return note;
+	},
+
 	renderMetric: function (data, selected, key) {
 		var value = document.getElementById(key);
 		if (!value)
 			return;
 
 		var card = value.parentNode;
-		var note = document.createElement('small');
-		var period = document.createElement('span');
-		var count = document.createElement('span');
-		var change = document.createElement('span');
+		var note = card.querySelector('.comparison-value') || this.createMetricNote(card);
+		var period = note.querySelector('.comparison-period');
+		var count = note.querySelector('.comparison-count');
+		var change = note.querySelector('.comparison-change');
 		var type = GoAccess.getPanelUI('general').items[key].dataType;
 		var current = selected.current[key], previous = selected.previous[key];
 		var currentText = this.formatValue(current, type);
 		var previousText = this.formatValue(previous, type);
 		var distinct = data.distinct_metrics.indexOf(key) !== -1;
 
-		note.className = 'comparison-value';
-		period.className = 'comparison-period';
+		card.removeAttribute('title');
+		change.removeAttribute('title');
 		period.textContent = selected.id;
-		count.className = 'comparison-count';
 		count.textContent = currentText;
 		change.className = 'comparison-change ' + this.changeClass(key, current, previous);
 		change.textContent = this.change(current, previous, key);
-		note.appendChild(period);
-		note.appendChild(count);
-		note.appendChild(change);
 
 		note.title = GoAccess.i18n.compare_current + ' (' + GoAccess.i18n['compare_' + selected.id] + '): ' + currentText + '; ' +
 			GoAccess.i18n.compare_previous + ': ' + previousText;
@@ -656,8 +683,24 @@ GoAccess.Comparison = {
 		if (!previous && current && key !== 'http_error_rate')
 			change.title = GoAccess.i18n.compare_no_baseline;
 
-		card.appendChild(note);
 		this.renderChart(card, selected, key, distinct);
+	},
+
+	/* Clear comparison details that are unavailable in the selected window. */
+	clearMetrics: function (selected) {
+		var values = document.querySelectorAll('#overall .overall-card-total');
+
+		Array.prototype.forEach.call(values, function (value) {
+			var card = value.parentNode, note = card.querySelector('.comparison-value');
+
+			if (selected && selected.id !== 'off' && selected.available && selected.current.hasOwnProperty(value.id))
+				return;
+
+			this.clearChart(card);
+			card.removeAttribute('title');
+			if (note)
+				note.remove();
+		}.bind(this));
 	},
 
 	render: function (data) {
@@ -666,6 +709,8 @@ GoAccess.Comparison = {
 		if (!container)
 			return;
 
+		selected = selected && selected.available ? this.deriveWindow(selected) : selected;
+		this.clearMetrics(selected);
 		document.getElementById('overall').classList.toggle('overall-totals', !selected || selected.id === 'off');
 		container.hidden = !selected;
 		document.querySelector('#overall .comparison-range').hidden = container.hidden;
@@ -677,8 +722,6 @@ GoAccess.Comparison = {
 
 		if (selected.id === 'off' || !selected.available)
 			return;
-
-		selected = this.deriveWindow(selected);
 
 		Object.keys(selected.current).forEach(function (key) {
 			this.renderMetric(data, selected, key);

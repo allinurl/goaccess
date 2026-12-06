@@ -661,15 +661,34 @@ GoAccess.OverallStats = {
 		{key: 'log', metrics: ['total_requests', 'excluded_hits', 'log_size', 'excluded_asn_hits', 'generation_time', 'log_path', 'requests_per_second']},
 	],
 
-	// Render each overall stats box
+	/* Update existing totals without replacing the card being inspected. */
 	renderBox: function (wrap, data, ui, x) {
-		var box = document.createElement('li');
+		var total = wrap.querySelector('#' + x);
+		var box = total ? total.closest('li') : document.createElement('li');
 		var value = GoAccess.Comparison.formatValue(data[x], ui.items[x].dataType);
 		var detail = x === 'generation_time' && data.parsing_requests_per_second !== undefined ?
 			GoAccess.Util.fmtValue(data.parsing_requests_per_second, 'numeric') + '/s' : '';
+		var note = box.querySelector('.overall-card-detail');
 
 		if (Array.isArray(data[x]))
 			value = data[x].join('; ');
+
+		if (total) {
+			total.textContent = value;
+			total.title = value;
+			if (detail && !note) {
+				note = document.createElement('small');
+				note.className = 'overall-card-detail';
+				total.parentNode.appendChild(note);
+			}
+			if (note) {
+				if (detail)
+					note.textContent = detail;
+				else
+					note.remove();
+			}
+			return;
+		}
 
 		// we need to append the element first, otherwise outerHTML won't work
 		wrap.appendChild(box);
@@ -753,44 +772,57 @@ GoAccess.OverallStats = {
 		var keys = group.metrics.filter(function (key) {
 			return ui.items.hasOwnProperty(key) && data.hasOwnProperty(key);
 		});
-		if (!keys.length)
+		var section = $('#overall .overall-group[data-group="' + group.key + '"]');
+		var cards = section && section.querySelector('.overall-cards');
+
+		if (cards) {
+			Array.prototype.forEach.call(cards.children, function (box) {
+				if (keys.indexOf(box.querySelector('.overall-card-total').id) !== -1)
+					return;
+
+				if (box.querySelector('.comparison-active'))
+					GoAccess.Comparison.hideTooltip();
+				box.remove();
+			});
+		}
+		if (!keys.length) {
+			if (section)
+				section.remove();
 			return;
+		}
 
-		var section = document.createElement('section');
-		var cards = document.createElement('ul');
+		if (!section) {
+			section = document.createElement('section');
+			cards = document.createElement('ul');
+			section.className = 'overall-group';
+			section.dataset.group = group.key;
+			this.renderRail(section, group.key);
+			cards.id = 'overall-cards-' + group.key;
+			cards.className = 'overall-cards';
+			cards.setAttribute('role', 'list');
+			section.appendChild(cards);
+			$('#overall .overall-groups').appendChild(section);
+			cards.addEventListener('scroll', this.updatePage.bind(this, section), {passive: true});
+		}
 
-		section.className = 'overall-group';
-		section.dataset.group = group.key;
-		this.renderRail(section, group.key);
-		cards.id = 'overall-cards-' + group.key;
-		cards.className = 'overall-cards';
-		cards.setAttribute('role', 'list');
-		section.appendChild(cards);
-		$('#overall .overall-groups').appendChild(section);
+		keys.forEach(function (key, index) {
+			var box = null;
 
-		keys.forEach(function (key) {
 			this.renderBox(cards, data, ui, key);
+			box = cards.querySelector('#' + key).closest('li');
+			if (cards.children[index] !== box)
+				cards.insertBefore(box, cards.children[index] || null);
 		}.bind(this));
-
-		cards.addEventListener('scroll', this.updatePage.bind(this, section), {passive: true});
 	},
 
 	// Render overall stats
 	renderData: function (data, ui) {
-		var focusedSample = GoAccess.Comparison.focusedSample();
-		var positions = {};
-		var active = document.activeElement;
-		var pager = active && active.dataset.direction ? {group: active.closest('.overall-group').dataset.group, direction: active.dataset.direction} : null;
-
-		$$('#overall .overall-group', function (section) {
-			positions[section.dataset.group] = section.querySelector('.overall-cards').scrollLeft;
-		});
-
-		GoAccess.Comparison.hideTooltip();
+		var previous = null;
 
 		$('.last-updated').innerHTML = data.date_time;
 
 		if (GoAccess.Util.isPanelHidden('general')) {
+			GoAccess.Comparison.hideTooltip();
 			if (this.resizeObserver)
 				this.resizeObserver.disconnect();
 
@@ -798,7 +830,7 @@ GoAccess.OverallStats = {
 			return false;
 		}
 
-		// Preserve the comparison control and keyboard focus across live refreshes.
+		// Retain cards and controls so live updates preserve hover, focus and paging.
 		if (!$('#overall .overall-groups')) {
 			$('#overall').innerHTML = GoAccess.AppTpls.General.wrap.render(GoAccess.Util.merge(ui, {
 				'from': data.start_date,
@@ -813,29 +845,24 @@ GoAccess.OverallStats = {
 
 		$('#overall .overall-period').textContent = (data.start_date || '') +
 			(data.end_date ? ' – ' + data.end_date : '');
-		$('#overall .overall-groups').innerHTML = '';
 		$('#overall').setAttribute('aria-labelledby', 'overall-heading');
 
 		data = GoAccess.Comparison.deriveValues(data);
 
 		this.groups.forEach(function (group) {
+			var section = null;
+
 			this.renderGroup(data, ui, group);
+			section = $('#overall .overall-group[data-group="' + group.key + '"]');
+			if (!section)
+				return;
+			if (section.previousElementSibling !== previous)
+				section.parentNode.insertBefore(section, previous ? previous.nextElementSibling : section.parentNode.firstElementChild);
+			previous = section;
 		}.bind(this));
 
 		GoAccess.Comparison.render(data.comparison);
-
-		// Restore scroll positions only after all groups have their final widths.
-		$$('#overall .overall-group', function (section) {
-			section.querySelector('.overall-cards').scrollLeft = positions[section.dataset.group] || 0;
-		});
 		this.updatePages();
-		GoAccess.Comparison.restoreFocus(focusedSample);
-
-		if (pager) {
-			var button = $('#overall [data-group="' + pager.group + '"] [data-direction="' + pager.direction + '"]');
-			if (button)
-				button.focus({preventScroll: true});
-		}
 	},
 
 	// Render general/overall analyzed requests.
