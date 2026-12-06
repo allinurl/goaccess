@@ -542,7 +542,7 @@ ws_remove_client_from_list (WSClient *client, WSServer *server) {
 }
 
 #if HAVE_LIBSSL
-/* Attempt to send the TLS/SSL "close notify" shutdown and and removes
+/* Attempt to send the TLS/SSL "close notify" shutdown and removes
  * the SSL structure pointed to by ssl and frees up the allocated
  * memory. */
 static void

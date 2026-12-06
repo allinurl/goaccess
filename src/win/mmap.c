@@ -54,7 +54,7 @@ mmap (void *addr, unsigned int len, int prot, int flags, int fd, unsigned int of
     break;
   }
 
-  /* Obtaing handle to map region */
+  /* Obtaining handle to map region */
   h = CreateFileMapping ((HANDLE) _get_osfhandle (fd), 0, wprot, 0, len, 0);
   if (h == NULL) {
     DWORD error = GetLastError ();
