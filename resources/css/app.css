@@ -906,6 +906,12 @@ ol[role="list"] {
 	outline-offset: 1px;
 }
 
+#overall .comparison-summary {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 16px;
+}
+
 #overall .comparison-range,
 #overall .comparison-detail {
 	display: block;
@@ -913,6 +919,10 @@ ol[role="list"] {
 	color: var(--overall-muted);
 	font-size: 11px;
 	line-height: 16px;
+}
+
+#overall .comparison-detail {
+	margin-left: auto;
 }
 
 #overall .comparison-range:empty,
