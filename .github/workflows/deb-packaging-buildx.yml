@@ -43,7 +43,18 @@ jobs:
             platform: linux/amd64
             distro: ubuntu26.04
 
-          # Debian 12 - Bookworm
+          # Ubuntu 26.10 - Stonking (supported through July 2027)
+          - arch: arm32v7
+            platform: linux/arm/v7
+            distro: ubuntu26.10
+          - arch: aarch64
+            platform: linux/arm64
+            distro: ubuntu26.10
+          - arch: amd64
+            platform: linux/amd64
+            distro: ubuntu26.10
+
+          # Debian 12 LTS - Bookworm (supported through June 2028)
           - arch: arm32v7
             platform: linux/arm/v7
             distro: bookworm
@@ -67,6 +78,7 @@ jobs:
           - arch: amd64
             platform: linux/amd64
             distro: trixie
+          # Trixie retains i386 userspace for amd64 hosts and containers.
           - arch: i386
             platform: linux/386
             distro: trixie
@@ -107,11 +119,11 @@ jobs:
           docker run --rm --platform "${{ matrix.platform }}" \
             -v "${GITHUB_WORKSPACE}/artifacts:/artifacts" \
             "${BASE_IMAGE}" bash -c "\
-              set -e && \
+              set -euo pipefail && \
               apt-get update && \
               apt-get install -y ca-certificates wget curl lsb-release && \
               cd /artifacts && \
-              curl -O https://deb.goaccess.io/provision/provision.dpkg.sh && \
+              curl --fail --show-error --silent --retry 3 -O https://deb.goaccess.io/provision/provision.dpkg.sh && \
               chmod +x provision.dpkg.sh && \
               ./provision.dpkg.sh && \
               ls -lath && \
@@ -121,12 +133,13 @@ jobs:
         run: |
           set -euo pipefail
 
-          DEB_FILE=$(find "${GITHUB_WORKSPACE}/artifacts" -maxdepth 1 -name "goaccess_*.deb" | head -n 1)
-
-          if [[ -z "$DEB_FILE" ]]; then
-            echo "No goaccess .deb package found"
+          shopt -s nullglob
+          DEB_FILES=("${GITHUB_WORKSPACE}"/artifacts/goaccess_*.deb)
+          if [[ ${#DEB_FILES[@]} -ne 1 ]]; then
+            echo "Expected exactly one goaccess .deb package"
             exit 1
           fi
+          DEB_FILE="${DEB_FILES[0]}"
 
           echo "Found deb package: $DEB_FILE"
 
@@ -136,24 +149,37 @@ jobs:
             ubuntu22.04) TEST_IMAGE="ubuntu:22.04" ;;
             ubuntu24.04) TEST_IMAGE="ubuntu:24.04" ;;
             ubuntu26.04) TEST_IMAGE="ubuntu:26.04" ;;
+            ubuntu26.10) TEST_IMAGE="ubuntu:26.10" ;;
             *) echo "Unknown distro: ${{ matrix.distro }}" && exit 1 ;;
           esac
 
           echo "Using Docker image for testing: $TEST_IMAGE"
           echo "Using platform for testing: ${{ matrix.platform }}"
 
-          docker run --rm --platform "${{ matrix.platform }}" \
+          EXPECTED_VERSION=$(sed -n 's/^AC_INIT(\[goaccess\],\[\([^]]*\)\].*/\1/p' configure.ac)
+          test -n "$EXPECTED_VERSION"
+          docker run --rm -i --platform "${{ matrix.platform }}" \
             -v "${GITHUB_WORKSPACE}/artifacts:/artifacts" \
-            "$TEST_IMAGE" bash -c "\
-              set -e && \
-              apt-get update && \
-              apt-get install -y /artifacts/$(basename "$DEB_FILE") && \
-              goaccess --version && \
-              apt-get remove -y goaccess"
+            "$TEST_IMAGE" bash -s -- "$(basename "$DEB_FILE")" "$EXPECTED_VERSION" <<'SH'
+          set -euo pipefail
+          package="/artifacts/$1"
+          test "$(dpkg-deb -f "$package" Architecture)" = "$(dpkg --print-architecture)"
+          apt-get update
+          apt-get install -y "$package"
+          version=$(goaccess --version)
+          printf '%s\n' "$version"
+          grep -Fq "GoAccess - $2." <<< "$version"
+          grep -Fq -- '--with-zlib' <<< "$version"
+          printf '%s\n' '192.0.2.1 - - [06/Dec/2026:12:00:00 +0000] "GET /package-check HTTP/1.1" 200 123 "-" "package-check"' | gzip > /tmp/access.log.gz
+          goaccess /tmp/access.log.gz --no-global-config --log-format=COMBINED --no-progress -o /tmp/report.json
+          grep -Eq '"valid_requests"[[:space:]]*:[[:space:]]*1[[:space:]]*,' /tmp/report.json
+          apt-get remove -y goaccess
+          SH
 
       - name: Upload deb package
         uses: actions/upload-artifact@v4
         with:
           name: deb-package-${{ matrix.distro }}-${{ matrix.arch }}
           path: artifacts/*.deb
+          if-no-files-found: error
           retention-days: 1
