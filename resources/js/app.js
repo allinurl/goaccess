@@ -682,10 +682,11 @@ GoAccess.OverallStats = {
 				total.parentNode.appendChild(note);
 			}
 			if (note) {
-				if (detail)
+				if (detail) {
 					note.textContent = detail;
-				else
+				} else {
 					note.remove();
+				}
 			}
 			return;
 		}
