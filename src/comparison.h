@@ -39,8 +39,9 @@
 #define COMPARISON_BUCKET_MINUTES 5
 #define COMPARISON_HOUR_BUCKETS (60 / COMPARISON_BUCKET_MINUTES)
 #define COMPARISON_DAY_BUCKETS (24 * COMPARISON_HOUR_BUCKETS)
-/* At most 36 points per series keeps HTML and live updates compact. */
-#define COMPARISON_MAX_POINTS 36
+/* Completed periods plus the current hour/day need at most 48 chart points:
+ * 36 + 12 for 3d, or 24 + 24 for 1d. Retained history is unchanged. */
+#define COMPARISON_MAX_POINTS 48
 #define COMPARISON_WINDOW_COUNT 9
 #define COMPARISON_DATE_LEN 24
 #define COMPARISON_STORE_FILE "COMPARISON_V1.db"
@@ -95,6 +96,8 @@ typedef struct GComparisonWindow_ {
   char current_start[COMPARISON_DATE_LEN], current_end[COMPARISON_DATE_LEN];
   char previous_start[COMPARISON_DATE_LEN], previous_end[COMPARISON_DATE_LEN];
   unsigned metrics;
+  unsigned interval_minutes;
+  size_t completed_points, live_points;
   uint64_t current[COMPARISON_METRICS], previous[COMPARISON_METRICS];
   GComparisonSeries series[COMPARISON_METRICS];
 } GComparisonWindow;
@@ -114,5 +117,6 @@ void comparison_init_store (GComparisonStore *store);
 uint64_t comparison_record (const struct GLogItem_ *logitem);
 void comparison_snapshot (GComparison *snapshot);
 int comparison_window (const GComparison *snapshot, int index, GComparisonWindow *window);
+int comparison_live_window (const GComparison *snapshot, int index, GComparisonWindow *window);
 
 #endif

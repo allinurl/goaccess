@@ -37,7 +37,7 @@
 
 typedef struct GComparisonInterval_ {
   uint64_t start, length;
-  size_t points;
+  size_t points, live_points;
 } GComparisonInterval;
 
 void comparison_recent_advance (uint64_t stamp);

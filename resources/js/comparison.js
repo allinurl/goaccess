@@ -225,12 +225,24 @@ GoAccess.Comparison = {
 		return from + (start === end ? '' : '–' + to);
 	},
 
+	/* Describe the sample width using the browser's localized time units. */
+	intervalLabel: function (selected) {
+		var minutes = selected.interval_minutes;
+		var hours = minutes % 60 === 0;
+		var duration = new Intl.NumberFormat(undefined, {
+			style: 'unit', unit: hours ? 'hour' : 'minute', unitDisplay: 'long'
+		}).format(hours ? minutes / 60 : minutes);
+
+		return GoAccess.i18n.compare_interval.replace('%s', duration);
+	},
+
 	/* Update the selected segment and dates without rebuilding the controls. */
 	renderControls: function (container, data, selected) {
 		if (!container.querySelector('#comparison-window'))
 			this.createControls(container, data);
 
 		var range = document.querySelector('#overall .comparison-range');
+		var detail = document.querySelector('#overall .comparison-detail');
 
 		Array.prototype.forEach.call(container.querySelectorAll('[data-window]'), function (option) {
 			var checked = option.getAttribute('data-window') === selected.id;
@@ -240,6 +252,7 @@ GoAccess.Comparison = {
 		});
 
 		range.textContent = '';
+		detail.textContent = '';
 		range.removeAttribute('title');
 
 		if (selected.id === 'off')
@@ -254,6 +267,11 @@ GoAccess.Comparison = {
 
 		if (!selected.available)
 			range.textContent = GoAccess.i18n.compare_unavailable + (range.textContent ? '. ' + range.textContent : '');
+		if (selected.available) {
+			detail.textContent = this.intervalLabel(selected) + '. ' + GoAccess.i18n.compare_completed_note;
+			if (selected.live_points)
+				detail.textContent += ' ' + GoAccess.i18n[selected.id.endsWith('h') ? 'compare_live_hour' : 'compare_live_day'];
+		}
 	},
 
 	/* Return a sample coordinate on the common scale; missing samples retain only their x position. */
@@ -363,7 +381,6 @@ GoAccess.Comparison = {
 			row.className = 'comparison-sample comparison-sample-' + period;
 			row.innerHTML = '<span class="comparison-sample-label"></span><b class="comparison-sample-value"></b>' +
 				'<small class="comparison-sample-time"></small>';
-			row.querySelector('.comparison-sample-label').textContent = GoAccess.i18n['compare_' + period];
 			tooltip.appendChild(row);
 		});
 
@@ -379,10 +396,10 @@ GoAccess.Comparison = {
 
 	/* Format a sample's start and exclusive end using the report's calendar times.
 	 * Returns the labeled interval for a valid window and sample index. */
-	samplePeriod: function (selected, period, index, count) {
+	samplePeriod: function (selected, period, index) {
 		var current = this.boundaryTime(selected.current_start);
 		var previous = this.boundaryTime(selected.previous_start);
-		var step = (current - previous) / count;
+		var step = selected.interval_minutes * 60 * 1000;
 		var start = (period === 'current' ? current : previous) + index * step;
 		var from = new Date(start).toISOString().slice(0, 16).replace('T', ' ');
 		var to = new Date(start + step).toISOString().slice(0, 16).replace('T', ' ');
@@ -428,12 +445,16 @@ GoAccess.Comparison = {
 			var point = this.point(series[period], index, maximum);
 			var marker = svg.querySelector('.comparison-marker-' + period);
 			var row = tooltip.querySelector('.comparison-sample-' + period);
+			var label = GoAccess.i18n['compare_' + period + '_interval'];
+			var partial = period === 'current' && selected.live_points && index === series.current.length - 1;
 
 			marker.style.display = series[period][index] === null ? 'none' : '';
 			marker.setAttribute('cx', point.x);
 			marker.setAttribute('cy', point.y);
+			row.querySelector('.comparison-sample-label').textContent = label +
+				(partial ? ' (' + GoAccess.i18n.compare_in_progress + ')' : '');
 			row.querySelector('.comparison-sample-value').textContent = this.formatValue(series[period][index], ui.dataType);
-			row.querySelector('.comparison-sample-time').textContent = this.samplePeriod(selected, period, index, series[period].length);
+			row.querySelector('.comparison-sample-time').textContent = this.samplePeriod(selected, period, index);
 		}.bind(this));
 
 		tooltip.hidden = false;
@@ -500,9 +521,13 @@ GoAccess.Comparison = {
 	/* Replace inspection handlers so retained cards always read the latest samples. */
 	bindChart: function (card, selected, key) {
 		var last = selected.series[key].current.length - 1;
+		var index = Number(card.dataset.comparisonIndex);
+		var count = Number(card.dataset.comparisonCount);
 
 		card.tabIndex = 0;
-		card.dataset.comparisonIndex = card.dataset.comparisonKey ? Math.min(Number(card.dataset.comparisonIndex), last) : last;
+		// An inspected live endpoint follows the newest sample as intervals advance.
+		card.dataset.comparisonIndex = !count || index === count - 1 ? last : Math.min(index, last);
+		card.dataset.comparisonCount = last + 1;
 		card.dataset.comparisonKey = key;
 		card.setAttribute('role', 'group');
 		card.onpointermove = function (event) {
@@ -539,7 +564,7 @@ GoAccess.Comparison = {
 		['tabindex', 'role', 'aria-label', 'aria-describedby'].forEach(function (name) {
 			card.removeAttribute(name);
 		});
-		['comparisonKey', 'comparisonIndex', 'comparisonMaximum'].forEach(function (name) {
+		['comparisonKey', 'comparisonIndex', 'comparisonCount', 'comparisonMaximum'].forEach(function (name) {
 			delete card.dataset[name];
 		});
 		['pointermove', 'pointerup', 'pointerleave', 'pointercancel', 'focus', 'blur', 'keydown'].forEach(function (name) {
@@ -551,6 +576,7 @@ GoAccess.Comparison = {
 	createChart: function (card, key) {
 		var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 		var gradient = 'comparison-gradient-' + key;
+		var live = document.createElementNS(svg.namespaceURI, 'circle');
 
 		svg.setAttribute('viewBox', '0 0 ' + this.width + ' ' + this.height);
 		svg.setAttribute('preserveAspectRatio', 'none');
@@ -572,6 +598,10 @@ GoAccess.Comparison = {
 			svg.appendChild(line);
 		}.bind(this));
 
+		live.setAttribute('class', 'comparison-live');
+		live.setAttribute('r', this.markerRadius);
+		live.setAttribute('vector-effect', 'non-scaling-stroke');
+		svg.appendChild(live);
 		this.renderCursor(svg);
 		card.appendChild(svg);
 		return svg;
@@ -581,6 +611,7 @@ GoAccess.Comparison = {
 	renderChart: function (card, selected, key, distinct) {
 		var series = selected.series[key];
 		var svg = null, maximum = 0;
+		var live = null, point = null;
 
 		if (!series) {
 			this.clearChart(card);
@@ -593,6 +624,11 @@ GoAccess.Comparison = {
 			GoAccess.i18n[distinct ? 'compare_distinct_legend' : 'compare_legend'] + '. ' + GoAccess.i18n.compare_inspect);
 		card.classList.add('has-comparison-chart');
 		card.dataset.comparisonMaximum = maximum;
+		live = svg.querySelector('.comparison-live');
+		point = this.point(series.current, series.current.length - 1, maximum);
+		live.style.display = selected.live_points && series.current[series.current.length - 1] !== null ? '' : 'none';
+		live.setAttribute('cx', point.x);
+		live.setAttribute('cy', point.y);
 
 		['previous', 'current'].forEach(function (period) {
 			var area = svg.querySelector(period === 'previous' ? '.comparison-area-previous' : '.comparison-area:not(.comparison-area-previous)');
@@ -714,6 +750,7 @@ GoAccess.Comparison = {
 		document.getElementById('overall').classList.toggle('overall-totals', !selected || selected.id === 'off');
 		container.hidden = !selected;
 		document.querySelector('#overall .comparison-range').hidden = container.hidden;
+		document.querySelector('#overall .comparison-detail').hidden = container.hidden;
 
 		if (container.hidden)
 			return;

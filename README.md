@@ -433,15 +433,20 @@ Use the HTML Compare selector, or `w`/`W` in the terminal, to switch between
 windows within that limit. Static HTML reports can also switch windows.
 Overall totals and panel date ranges stay the same.
 
-Comparisons use completed log hours or days, excluding the hour or day in
-progress. For example, with the newest log entry at 11:30, `1h` compares
+Comparison totals and percentage changes use completed log hours or days,
+excluding the hour or day in progress. With the newest log entry at 11:30, `1h` compares
 10:00 to 11:00 against 09:00 to 10:00. A `1d` comparison uses the previous
 calendar day against the day before it. The periods advance when a log entry
 reaches the next hour or day, not simply as wall-clock time passes.
 
-During live updates, chart tooltips stay open and refresh when the selected
-sample changes. New traffic in the ongoing hour or day updates report totals
-but does not belong to either completed comparison period.
+HTML charts extend into the current hour or day using the same retained
+history. The interval size appears below the selector, and the newest selected
+interval is labeled **In progress**. For example, at 10:02 a `6h` chart includes
+the 10:00 to 10:10 interval, updating as requests arrive. The previous sample
+covers its full interval, so no partial-interval percentage is shown.
+Comparison totals and change badges continue to use the completed periods.
+Tooltips stay open and refresh during live updates. This adds a few chart
+points without increasing retention or changing the five-minute history.
 
 Larger limits retain more history and can use more memory. Both periods need
 complete history. The first partial hour or day is excluded, and `--keep-last`

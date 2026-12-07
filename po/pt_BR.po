@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Goaccess\n"
 "Report-Msgid-Bugs-To: hello@goaccess.io\n"
-"POT-Creation-Date: 2026-12-05 10:13-0600\n"
+"POT-Creation-Date: 2026-12-07 10:15-0600\n"
 "PO-Revision-Date: 2019-04-25 20:34-0300\n"
 "Last-Translator: Alan Placidina Maria <alanplacidina@gmail.com>\n"
 "Language-Team: \n"
@@ -1347,6 +1347,38 @@ msgstr ""
 
 #: src/labels.h:683
 msgid "WebSocket Status: Disconnected"
+msgstr ""
+
+#: src/labels.h:686
+msgid "Selected interval"
+msgstr ""
+
+#: src/labels.h:687
+#, fuzzy
+msgid "Previous interval"
+msgstr "Anterior"
+
+#: src/labels.h:688
+msgid "In progress"
+msgstr ""
+
+#: src/labels.h:689
+#, c-format
+msgid "Interval: %s"
+msgstr ""
+
+#: src/labels.h:690
+msgid "Comparison totals and changes use completed periods."
+msgstr ""
+
+#: src/labels.h:691
+msgid ""
+"Charts also include the current hour, with the latest interval in progress."
+msgstr ""
+
+#: src/labels.h:692
+msgid ""
+"Charts also include the current day, with the latest interval in progress."
 msgstr ""
 
 #~ msgid "Excl. IP / ASN Hits"

@@ -682,4 +682,13 @@ N_("WebSocket Status: Connected")
 #define HTML_REPORT_WEBSOCKET_STATUS_DISCONNECTED   \
 N_("WebSocket Status: Disconnected")
 
+/* Live comparison chart intervals */
+#define COMPARE_CURRENT_INTERVAL  N_("Selected interval")
+#define COMPARE_PREVIOUS_INTERVAL N_("Previous interval")
+#define COMPARE_IN_PROGRESS       N_("In progress")
+#define COMPARE_INTERVAL          N_("Interval: %s")
+#define COMPARE_COMPLETED_NOTE    N_("Comparison totals and changes use completed periods.")
+#define COMPARE_LIVE_HOUR         N_("Charts also include the current hour, with the latest interval in progress.")
+#define COMPARE_LIVE_DAY          N_("Charts also include the current day, with the latest interval in progress.")
+
 #endif // for #ifndef LABELS_H

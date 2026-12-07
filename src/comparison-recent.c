@@ -87,7 +87,7 @@ static const GComparisonMetric recent_metrics[COMPARISON_MEMBERSHIP_METRICS] = {
 /* Reuse daily boundaries while scanning identities for one interval. */
 typedef struct GRecentRange_ {
   uint64_t base, start;
-  unsigned first, last, width;
+  unsigned first, last, total_last, width;
   size_t lo, hi;
 } GRecentRange;
 
@@ -413,7 +413,8 @@ recent_complete (const GComparisonRecent *recent, const GComparisonInterval *int
   const GRecentDay *day = NULL;
 
   khash_t (su64) *metadata = NULL;
-  uint64_t ordinal = 0, end = interval->start + 2 * interval->length;
+  uint64_t ordinal = 0, end = interval->start + 2 * interval->length +
+    interval->live_points * (interval->length / interval->points);
   uint32_t date = 0;
 
   for (ordinal = interval->start / COMPARISON_DAY_BUCKETS; ordinal <= (end - 1) / COMPARISON_DAY_BUCKETS; ordinal++) {
@@ -453,21 +454,24 @@ recent_intersects (const GRecentBits *bits, unsigned first, unsigned end) {
 /* Prepare daily limits for chart samples that never cross a calendar boundary. */
 static void
 recent_range (const GComparisonInterval *interval, uint64_t ordinal, GRecentRange *range) {
-  uint64_t end = interval->start + interval->length;
+  uint64_t total_end = interval->start + interval->length,
+    end = total_end + interval->live_points * (interval->length / interval->points);
 
   range->base = ordinal * COMPARISON_DAY_BUCKETS;
   range->start = interval->start;
   range->width = interval->length / interval->points;
   range->first = interval->start > range->base ? interval->start - range->base : 0;
   range->last = end < range->base + COMPARISON_DAY_BUCKETS ? end - range->base : COMPARISON_DAY_BUCKETS;
+  range->total_last = total_end <= range->base ? 0 :
+    total_end < range->base + COMPARISON_DAY_BUCKETS ? total_end - range->base : COMPARISON_DAY_BUCKETS;
   range->lo = (range->base + range->first - range->start) / range->width;
   range->hi = (range->base + range->last - range->start) / range->width;
 }
 
-/* Add one identity to every sample in which it occurred.
+/* Add one identity to every chart sample, including the unfinished period.
  *
- * On a period intersection, non-zero is returned.
- * With no membership in the interval, zero is returned. */
+ * With membership in the completed period, non-zero is returned.
+ * With membership only in live samples or no membership, zero is returned. */
 static int
 recent_sample_entry (const GRecentPanel *panel, uint32_t code, const GRecentRange *range, uint64_t *points) {
   GRecentBits scratch = { 0 };
@@ -497,7 +501,7 @@ recent_sample_entry (const GRecentPanel *panel, uint32_t code, const GRecentRang
       points[point]++;
   }
 
-  return 1;
+  return range->first < range->total_last && recent_intersects (bits, range->first, range->total_last);
 }
 
 /* Count one panel interval with a scratch bitset shared across dates.
@@ -510,7 +514,8 @@ recent_count (const GComparisonRecent *recent, const GComparisonInterval *interv
   const GRecentDay *day = NULL;
   const GRecentPanel *panel = NULL;
   GRecentRange range = { 0 };
-  uint64_t ordinal = 0, end = interval->start + interval->length;
+  uint64_t ordinal = 0, end = interval->start + interval->length +
+    interval->live_points * (interval->length / interval->points);
   uint32_t key = 0;
   khint_t k = 0;
 
@@ -548,7 +553,8 @@ recent_count_visitors (const GComparisonRecent *recent, const GComparisonInterva
 
   khash_t (u6432) *identities = NULL;
   khint_t k = 0, entry = 0;
-  uint64_t ordinal = 0, end = interval->start + interval->length;
+  uint64_t ordinal = 0, end = interval->start + interval->length +
+    interval->live_points * (interval->length / interval->points);
   uint32_t key = 0;
   int ret = 0;
 
@@ -589,7 +595,7 @@ recent_count_visitors (const GComparisonRecent *recent, const GComparisonInterva
 int
 comparison_recent_window (const GComparisonRecent *recent, const GComparisonInterval *interval,
                           GComparisonWindow *window) {
-  GComparisonInterval selected = *interval;
+  GComparisonInterval selected = *interval, completed = *interval;
   GDistinctSet seen = { 0 };
   GComparisonSeries *series = NULL;
 
@@ -600,12 +606,16 @@ comparison_recent_window (const GComparisonRecent *recent, const GComparisonInte
   if (!recent || interval->start < recent->first)
     return 0;
 
+  completed.live_points = 0;
   for (slot = 0; slot < COMPARISON_MEMBERSHIP_METRICS; slot++) {
     metric = recent_metrics[slot];
     if (!comparison_metric_enabled (metric))
       continue;
-    if (!recent_complete (recent, interval, slot))
+    if (!recent_complete (recent, &completed, slot))
       return 0;
+    /* Legacy restores may cover completed dates without the current date. */
+    if (selected.live_points && !recent_complete (recent, &selected, slot))
+      selected.live_points = 0;
 
     bytes = metric == COMPARISON_VISITORS ? 0 : ht_distinct_bytes (recent_modules[slot]);
     if (bytes > largest)
@@ -615,13 +625,14 @@ comparison_recent_window (const GComparisonRecent *recent, const GComparisonInte
   if (largest)
     seen.bits = xmalloc (largest);
 
+  window->live_points = selected.live_points;
   for (slot = 0; slot < COMPARISON_MEMBERSHIP_METRICS; slot++) {
     metric = recent_metrics[slot];
     if (!comparison_metric_enabled (metric))
       continue;
 
     series = &window->series[metric];
-    series->count = interval->points;
+    series->count = selected.points + selected.live_points;
     selected.start = interval->start;
 
     if (metric == COMPARISON_VISITORS) {

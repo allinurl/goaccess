@@ -906,7 +906,8 @@ ol[role="list"] {
 	outline-offset: 1px;
 }
 
-#overall .comparison-range {
+#overall .comparison-range,
+#overall .comparison-detail {
 	display: block;
 	margin: -2px 0 6px;
 	color: var(--overall-muted);
@@ -915,6 +916,8 @@ ol[role="list"] {
 }
 
 #overall .comparison-range:empty,
+#overall .comparison-detail:empty,
+#overall .comparison-detail[hidden],
 #overall .comparison-range[hidden] {
 	display: none;
 }
@@ -1056,6 +1059,10 @@ ol[role="list"] {
 }
 
 #overall .comparison-marker-previous {
+	fill: rgb(var(--comparison-surface));
+}
+
+#overall .comparison-live {
 	fill: rgb(var(--comparison-surface));
 }
 

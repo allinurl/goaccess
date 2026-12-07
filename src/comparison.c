@@ -534,7 +534,7 @@ activity_available (const GComparison *snapshot, uint64_t start, uint64_t end) {
   const GComparisonStore *store = snapshot->activity;
   uint64_t day = 0;
 
-  if (!store || !store->capacity || !store->last || start <= store->first || end > store->last || start >= end)
+  if (!store || !store->capacity || !store->last || start <= store->first || end > store->last + 1 || start >= end)
     return 0;
   if (store->last / COMPARISON_DAY_BUCKETS - start / COMPARISON_DAY_BUCKETS >= comparison_history_days ())
     return 0;
@@ -546,19 +546,20 @@ activity_available (const GComparison *snapshot, uint64_t start, uint64_t end) {
   return 1;
 }
 
-/* Aggregate one activity interval into a bounded chart series and total. */
+/* Extend chart samples into the unfinished period without changing completed totals. */
 static void
-activity_series (const GComparisonStore *store, uint64_t start, uint64_t length,
-                 GComparisonWindow *window, int previous, size_t count) {
+activity_series (const GComparisonStore *store, const GComparisonInterval *interval,
+                 GComparisonWindow *window, int previous) {
   const GComparisonBucket *bucket = NULL;
   GComparisonSeries *series = NULL;
   uint64_t stamp = 0, *total = NULL, *points = NULL;
-  size_t point = 0;
+  uint64_t start = interval->start + (previous ? 0 : interval->length), width = interval->length / interval->points;
+  size_t point = 0, count = interval->points + window->live_points;
   int metric = 0;
 
-  for (stamp = start; stamp < start + length; stamp++) {
+  for (stamp = start; stamp < start + count * width; stamp++) {
     bucket = &store->buckets[stamp % store->capacity];
-    point = (stamp - start) * count / length;
+    point = (stamp - start) / width;
 
     for (metric = 0; metric < COMPARISON_ACTIVITY_METRICS; metric++) {
       series = &window->series[metric];
@@ -567,18 +568,19 @@ activity_series (const GComparisonStore *store, uint64_t start, uint64_t length,
       total = previous ? &window->previous[metric] : &window->current[metric];
       if (bucket->stamp == stamp) {
         points[point] += bucket->values[metric];
-        *total += bucket->values[metric];
+        if (stamp < start + interval->length)
+          *total += bucket->values[metric];
       }
     }
   }
 }
 
-/* Build a configured preset with the same exact samples for every enabled metric.
+/* Build completed totals and optionally extend chart samples into the current period.
  *
  * On success, non-zero is returned and totals and series are populated.
  * On missing, partial, or disabled history, zero is returned. */
-int
-comparison_window (const GComparison *snapshot, int index, GComparisonWindow *window) {
+static int
+build_window (const GComparison *snapshot, int index, GComparisonWindow *window, int live) {
   GComparisonInterval interval = { 0 };
   uint64_t end = 0;
   unsigned days = 0, hours = 0;
@@ -610,6 +612,11 @@ comparison_window (const GComparison *snapshot, int index, GComparisonWindow *wi
   if (!activity_available (snapshot, interval.start, end))
     return 0;
 
+  window->completed_points = interval.points;
+  window->interval_minutes = interval.length / interval.points * COMPARISON_BUCKET_MINUTES;
+  if (live && activity_available (snapshot, interval.start, snapshot->activity->last + 1))
+    interval.live_points = (snapshot->activity->last - end) / (interval.length / interval.points) + 1;
+
   for (metric = 0; metric < COMPARISON_METRICS; metric++)
     if (comparison_metric_enabled (metric))
       window->metrics |= COMPARISON_METRIC_BIT (metric);
@@ -617,7 +624,25 @@ comparison_window (const GComparison *snapshot, int index, GComparisonWindow *wi
   if (!comparison_recent_window (snapshot->recent, &interval, window))
     return 0;
 
-  activity_series (snapshot->activity, interval.start, interval.length, window, 1, interval.points);
-  activity_series (snapshot->activity, interval.start + interval.length, interval.length, window, 0, interval.points);
+  activity_series (snapshot->activity, &interval, window, 1);
+  activity_series (snapshot->activity, &interval, window, 0);
   return 1;
+}
+
+/* Build completed-period comparisons for the terminal.
+ *
+ * On success, non-zero is returned with exact totals and chart samples.
+ * On missing or disabled history, zero is returned. */
+int
+comparison_window (const GComparison *snapshot, int index, GComparisonWindow *window) {
+  return build_window (snapshot, index, window, 0);
+}
+
+/* Build HTML/JSON comparisons with live samples from the existing retained history.
+ *
+ * On success, non-zero is returned; totals still exclude the unfinished hour/day.
+ * On missing or disabled history, zero is returned. */
+int
+comparison_live_window (const GComparison *snapshot, int index, GComparisonWindow *window) {
+  return build_window (snapshot, index, window, 1);
 }

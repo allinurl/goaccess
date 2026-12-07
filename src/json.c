@@ -1198,7 +1198,7 @@ pcomparison_series (GJSON *json, const GComparisonWindow *window, int sp) {
 static void
 pcomparison_window (GJSON *json, const GComparison *snapshot, int index, int sp) {
   GComparisonWindow window = { 0 };
-  int available = comparison_window (snapshot, index, &window);
+  int available = comparison_live_window (snapshot, index, &window);
 
   popen_obj (json, sp);
   pskeysval (json, "id", comparison_window_name (index), sp, 0);
@@ -1209,6 +1209,9 @@ pcomparison_window (GJSON *json, const GComparison *snapshot, int index, int sp)
   pskeysval (json, "previous_end", window.previous_end, sp, !available);
 
   if (available) {
+    pskeyu64val (json, "interval_minutes", window.interval_minutes, sp, 0);
+    pskeyu64val (json, "completed_points", window.completed_points, sp, 0);
+    pskeyu64val (json, "live_points", window.live_points, sp, 0);
     pjson (json, "\"current\":");
     pcomparison_metrics (json, window.current, window.metrics, sp);
     pjson (json, ",\"previous\":");

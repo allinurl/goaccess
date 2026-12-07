@@ -1315,6 +1315,13 @@ print_json_i18n_def (FILE *fp) {
     {"button_settings"          , HTML_REPORT_NAV_BUTTON_SETTINGS}              ,
     {"websocket_connected"      , HTML_REPORT_WEBSOCKET_STATUS_CONNECTED}       ,
     {"websocket_disconnected"   , HTML_REPORT_WEBSOCKET_STATUS_DISCONNECTED}    ,
+    {"compare_current_interval" , COMPARE_CURRENT_INTERVAL}                   ,
+    {"compare_previous_interval", COMPARE_PREVIOUS_INTERVAL}                  ,
+    {"compare_in_progress"      , COMPARE_IN_PROGRESS}                        ,
+    {"compare_interval"         , COMPARE_INTERVAL}                           ,
+    {"compare_completed_note"   , COMPARE_COMPLETED_NOTE}                     ,
+    {"compare_live_hour"        , COMPARE_LIVE_HOUR}                          ,
+    {"compare_live_day"         , COMPARE_LIVE_DAY}                           ,
   };
   /* *INDENT-ON* */
 

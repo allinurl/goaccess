@@ -48,8 +48,9 @@ retention limit.
 In HTML, use the segmented Compare selector above the overall cards. In the terminal,
 press w or W to cycle within the configured limit. Static HTML reports can also
 switch windows without rereading logs. Browser preferences outside the current
-limit fall back to the configured initial selection. Comparisons show a selected
-period's count and percentage change from the preceding period of equal length.
+limit fall back to the configured initial selection. Comparison totals and
+percentage changes use completed periods and compare the selected period with
+the preceding period of equal length.
 Overall totals and panel date ranges remain unchanged.
 .IP
 The HTML overview groups cards into Traffic, Content & Errors, and Log, with
@@ -61,7 +62,14 @@ Badge colors follow the same preferred directions as the terminal.
 Section labels run vertically beside the cards. When cards do not fit, use the
 section's previous/next carets or swipe horizontally to reveal them. Paging and
 keyboard focus survive live updates. The Compare controls share the title row;
-the selected dates appear immediately below it.
+the completed comparison dates and chart interval size appear immediately below it.
+.IP
+HTML charts extend beyond the completed comparison periods into the current
+log hour or day. The newest selected interval is labeled "In progress" and
+updates as requests arrive. Its previous interval covers the full interval,
+so no partial-interval percentage is shown. Card comparison totals and change
+badges still exclude the unfinished hour or day. The live samples reuse the
+existing five-minute history without increasing retention.
 .IP
 Traffic includes Average Bytes per Request; Content & Errors includes HTTP Error
 Rate. Both use analyzed requests, excluding failed or filtered log entries but
@@ -151,7 +159,7 @@ usable timestamps. Total Requests also includes failures and excluded records
 without retained timing information. Total Requests and Failed Requests have no
 time comparison. Their card tooltips explain this limitation.
 .IP
-Hourly windows compare completed calendar hours before the newest logged hour;
+Hourly comparison totals use completed calendar hours before the newest logged hour;
 the first logged hour is excluded because it may be partial. Daily windows compare
 whole calendar days before the newest retained date, excluding the first retained
 date. Boundaries use log timestamps after any configured timezone conversion,
@@ -160,9 +168,9 @@ end dates are inclusive. Calendar hours follow the displayed clock, so timezone
 transitions do not define elapsed-time windows.
 .IP
 For example, when the newest log entry is at 11:30, 1h compares 10:00-11:00
-with 09:00-10:00. Traffic logged for 11:30 updates the report totals, while
-the comparison advances when a log entry reaches 12:00. The hour or day in
-progress is excluded from the comparison.
+with 09:00-10:00. Traffic logged for 11:30 updates report totals and live HTML
+chart samples, while comparison totals advance when a log entry reaches 12:00.
+The hour or day in progress is excluded from comparison totals and change badges.
 .IP
 Both periods need complete history on every date they touch. Missing dates make
 a comparison unavailable; empty intervals within a covered date count as zero.
@@ -177,7 +185,8 @@ can therefore limit comparison availability.
 All comparable metrics use five-minute membership or activity history. The 1h
 chart has five-minute samples; 6h uses ten minutes; 12h uses twenty minutes;
 1d uses one hour; 3d uses two hours; 7d uses six hours; 14d uses twelve hours;
-and 30d uses one day. Charts contain at most 36 samples per period. A solid line
+and 30d uses one day. Completed periods contain at most 36 samples. HTML charts
+append samples from the current hour or day, up to 48 samples per series. A solid line
 shows the selected period, and a dashed line shows the preceding period on the
 same scale. Both have shaded areas that fade toward the bottom, with lighter
 shading for the preceding period. Arrow direction alone does not imply good or bad
@@ -216,7 +225,11 @@ limit drops excess history; increasing the limit cannot reconstruct discarded
 membership. Older databases without complete comparison history need logs to be
 reparsed or enough new data to cover both periods. Main report totals remain
 available. JSON exposes the configured maximum, available presets, exact totals,
-and chart samples under general.comparison. CSV totals keep their existing format.
+and chart samples under general.comparison. Each available JSON window includes
+interval_minutes, completed_points, and live_points. The first completed_points
+samples cover the completed period; live_points additional samples extend into
+the unfinished hour or day. The current and previous totals remain completed-period
+totals. CSV totals keep their existing format.
 .IP "Requested URLs"
 This panel displays requested non-static URLs, excluding requests classified
 as not found. URLs are taken from the access log and can identify files,
