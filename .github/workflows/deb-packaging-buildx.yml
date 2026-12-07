@@ -87,6 +87,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # The runner's Docker 29.4.2 blocks socketcall, breaking Debian i386 networking.
+      # https://github.com/actions/runner-images/issues/14790
+      - name: Setup Docker
+        uses: docker/setup-docker-action@v5
+        with:
+          version: v29.10.1
+
       - name: Setup QEMU
         uses: docker/setup-qemu-action@v3
 
