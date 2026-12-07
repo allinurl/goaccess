@@ -21,7 +21,7 @@ instantly.
 .IP "General Statistics:"
 This panel gives a summary of several metrics, such as the number of valid and
 invalid requests, time taken to analyze the dataset, unique visitors, requested
-files, static files (CSS, ICO, JPG, etc) HTTP referrers, 404s, size of the
+URLs, static files (CSS, ICO, JPG, etc) HTTP referrers, 404s, size of the
 parsed log file and bandwidth consumption.
 .IP "Unique visitors"
 This panel shows metrics such as hits, unique visitors and cumulative bandwidth
@@ -159,6 +159,11 @@ rather than report generation time. Hourly end boundaries are exclusive; daily
 end dates are inclusive. Calendar hours follow the displayed clock, so timezone
 transitions do not define elapsed-time windows.
 .IP
+For example, when the newest log entry is at 11:30, 1h compares 10:00-11:00
+with 09:00-10:00. Traffic logged for 11:30 updates the report totals, while
+the comparison advances when a log entry reaches 12:00. The hour or day in
+progress is excluded from the comparison.
+.IP
 Both periods need complete history on every date they touch. Missing dates make
 a comparison unavailable; empty intervals within a covered date count as zero.
 For example, 1d compares the preceding completed day with the day before it, so
@@ -185,6 +190,8 @@ the report's calendar times. Keyboard users can focus a card and use Left/Right
 to move between samples, Home/End to jump to either edge, and Escape to dismiss.
 The comparison selector supports keyboard navigation and retains its selection
 and focus during live updates.
+Open tooltips also stay visible during live updates and refresh when the
+selected sample's data changes.
 .IP
 Comparison storage is bounded by the configured maximum, independently of the
 report's overall retention. Numeric activity uses about 13.5 KiB per retained
@@ -709,11 +716,11 @@ GoAccess uses its own WebSocket server to push the data from the server to the
 client. See http://gwsocket.io for more details how the WebSocket server works.
 .IP
 While following live logs, the General panel displays the total requests and
-the current requests-per-second rate in the same summary field. The rate is
-sampled once per second from changes in the total request count and starts after
-the initial log import, so historical parsing throughput is not counted as live
-traffic. The \fB--html-refresh\fR interval controls how often the latest sample
-is sent to the browser, not the rate's sampling window.
+the current requests-per-second rate as separate cards in the Log group. The
+rate is sampled once per second from changes in the total request count and
+starts after the initial log import, so historical parsing throughput is not
+counted as live traffic. The \fB--html-refresh\fR interval controls how often
+the latest sample is sent to the browser, not the rate's sampling window.
 
 .TP
 \fB\-\-ws-auth=<jwt[:secret]> | jwt:verify:secret\fR
@@ -724,8 +731,8 @@ externally fetched and verified:
 \fB<jwt[:secret]>\fR: Specifies a static JWT for WebSocket authentication, with
 an optional secret for local generation or validation. If only "jwt" is
 provided (e.g., \fB\-\-ws-auth=jwt\fR), GoAccess generates a JWT using a secret
-sourced from the environment variable \fBGOACCESS_WSAUTH_SECRET\fR or a default
-HS256-compatible secret if unset. If a secret is included (e.g.,
+sourced from the environment variable \fBGOACCESS_WSAUTH_SECRET\fR or a randomly
+generated secret if unset. If a secret is included (e.g.,
 \fB\-\-ws-auth=jwt:<secret>\fR), it's used directly as the HS256 signing key or
 read from a file if the value is a valid path (e.g.,
 \fB\-\-ws-auth=jwt:/path/to/secret.key\fR).
@@ -736,7 +743,7 @@ is provided by an external source, and the secret must be specified for
 validation. The secret can be a direct HS256 key (e.g.,
 \fB\-\-ws-auth=jwt:verify:<secret>\fR), a file path (e.g.,
 \fB\-\-ws-auth=jwt:verify:/path/to/secret.key\fR), or an environment variable
-name (e.g., \fB\-\-ws-auth=jwt:verify:$JWT_SECRET\fR). This format is required
+reference (e.g., \fB\-\-ws-auth='jwt:verify:$JWT_SECRET'\fR). This format is required
 when using \fB\-\-ws-auth-url\fR and optionally \fB\-\-ws-auth-refresh-url\fR
 to fetch and verify JWTs from external endpoints.
 .IP
@@ -748,8 +755,8 @@ The system processes this option as follows:
 .IP
 For \fB<jwt[:secret]>\fR: If no secret is provided, GoAccess generates a JWT
 locally using the \fBGOACCESS_WSAUTH_SECRET\fR environment variable or a
-default secret. If a secret is specified, it's used to sign the JWT (either
-directly or from a file).
+randomly generated secret. If a secret is specified, it's used to sign the JWT
+(either directly or from a file).
 .IP
 For \fBjwt:verify:secret\fR: The secret is mandatory and used to verify
 externally fetched JWTs. It must match the signing key used by the external
@@ -761,8 +768,9 @@ GoAccess exits at startup, rather than run the WebSocket server with a secret
 that could be guessed, when the secret is shorter than that (including an empty
 one, e.g., \fB\-\-ws-auth=jwt:\fR, an environment variable that is set but
 empty, or a secret file whose first line is blank) or when the secret file
-cannot be read. Only the first line of a secret file is used, and a line longer
-than 4096 bytes is rejected. A suitable random secret can be generated with
+cannot be read. Only the first line of a secret file is used, with LF or CRLF
+line endings removed. Lines longer than 4096 bytes and embedded NUL bytes are
+rejected. A suitable random secret can be generated with
 \fBopenssl rand \-hex 32\fR.
 .IP
 Requires to build GoAccess with
@@ -1171,6 +1179,7 @@ Enable parsing and displaying the given panel.
   REMOTE_USER
   CACHE_STATUS
   GEO_LOCATION
+  ASN
   MIME_TYPE
   TLS_TYPE
   UTM_CAMPAIGNS
@@ -1218,6 +1227,7 @@ Ignore parsing and displaying the given panel.
   REMOTE_USER
   CACHE_STATUS
   GEO_LOCATION
+  ASN
   MIME_TYPE
   TLS_TYPE
   UTM_CAMPAIGNS
@@ -1524,6 +1534,7 @@ The TLS cipher suite negotiated for the connection. (In Apache LogFormat: %{SSL_
 With OpenSSL support, numeric cipher identifiers are resolved to suite names.
 Only suites specific to TLS 1.2 or TLS 1.3 imply a protocol when none is logged;
 older suites can be used by more than one protocol version.
+Numeric cipher identifiers above 65535 are rejected.
 .IP %M
 The MIME-type of the requested resource. (In Apache LogFormat: %{Content-Type}o)
 .IP %D
@@ -1578,6 +1589,9 @@ to your log format, or
 .I %D
 in Apache.
 .P
+Negative values for byte sizes (%b) and response times (%D, %L, %T, and %n)
+are rejected, as are response times outside the supported numeric range.
+.P
 .I Important:
 If multiple time served specifiers are used at the same time, the first option
 specified in the format string will take priority over the other specifiers.
@@ -1623,6 +1637,9 @@ Toggle reverse order of chart bars for the active module.
 Cycle chart metric forward for the active module (hits, visitors, bandwidth).
 .IP "M"
 Cycle chart metric backward for the active module.
+.IP "w or W"
+Cycle overall comparison windows forward or backward within the configured
+--compare-window limit, including Off.
 .IP "l"
 Toggle logarithmic scale for chart bars in the active module.
 .IP "TAB"
