@@ -160,9 +160,9 @@ and gzip support. On Debian or Ubuntu, install the dependencies first:
 
 Download, extract and compile GoAccess with:
 
-    $ wget https://tar.goaccess.io/goaccess-1.13.tar.gz
-    $ tar -xzvf goaccess-1.13.tar.gz
-    $ cd goaccess-1.13/
+    $ wget https://tar.goaccess.io/goaccess-1.13.1.tar.gz
+    $ tar -xzvf goaccess-1.13.1.tar.gz
+    $ cd goaccess-1.13.1/
     $ ./configure --enable-utf8 --enable-geoip=mmdb --with-zlib
     $ make
     # make install
@@ -193,7 +193,7 @@ Then clone and build the development branch. Release tarballs already include
 
 It is easiest to install GoAccess on Linux using your distribution's package
 manager. Package updates may follow the source release. Check the installed
-version with `goaccess --version`, or build from the v1.13 source archive above.
+version with `goaccess --version`, or build from the v1.13.1 source archive above.
 
 #### Debian/Ubuntu ####
 

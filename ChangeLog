@@ -1,3 +1,14 @@
+Changes to GoAccess 1.13.1 - Monday, December 7, 2026
+
+  - Extended HTML overview charts into the current hour or day, marking the
+    latest interval as "In progress" and showing the chart interval size.
+    Comparison totals and percentage changes still use completed periods.
+    Live samples reuse the existing history without increasing retention
+    or changing its five-minute granularity.
+  - Fixed a v1.13 regression where real-time HTML charts and tables stopped
+    updating until the page was scrolled due to a JavaScript error in
+    minified reports.
+
 Changes to GoAccess 1.13 - Sunday, December 6, 2026
 
   - Added an IP Version panel with IPv4/IPv6 request, visitor, and bandwidth
