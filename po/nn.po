@@ -55,9 +55,8 @@ msgid "[q]uit GoAccess"
 msgstr "[q] Avslutt GoAccess"
 
 #: src/labels.h:60
-#, fuzzy
 msgid "[?] Help [w] Compare [Enter] Exp. Panel"
-msgstr "[?] Hjelp [Enter] Utvid panel"
+msgstr "[?] Hjelp [w] Samanlikn [Enter] Utvid panel"
 
 #: src/labels.h:61
 msgid "Dashboard"
@@ -113,7 +112,7 @@ msgstr "Førespurnader totalt"
 
 #: src/labels.h:75
 msgid "Req/s"
-msgstr ""
+msgstr "Føresp./s"
 
 #: src/labels.h:76
 msgid "Static Files"
@@ -124,9 +123,8 @@ msgid "Not Found"
 msgstr "Ikkje funne"
 
 #: src/labels.h:78 src/labels.h:167
-#, fuzzy
 msgid "Requested URLs"
-msgstr "Førespurde filer (URL-ar)"
+msgstr "Førespurde URL-ar"
 
 #: src/labels.h:79
 msgid "Unique Visitors"
@@ -142,199 +140,213 @@ msgstr "Statiske førespurnader"
 
 #: src/labels.h:83
 msgid "HTTP 4xx/5xx"
-msgstr ""
+msgstr "HTTP 4xx/5xx"
 
 #: src/labels.h:84
 msgid ""
 "Requests returning HTTP 4xx or 5xx status codes, including 404s. Repeated "
 "requests count individually. See HTTP Status Codes for the breakdown."
 msgstr ""
+"Førespurnader som gav HTTP-statuskode 4xx eller 5xx, medrekna 404. Gjentekne"
+" førespurnader vert talde kvar for seg. Sjå HTTP-statuskodar for fordelinga."
 
 #: src/labels.h:87
 msgid "Traffic"
-msgstr ""
+msgstr "Trafikk"
 
 #: src/labels.h:88
-#, fuzzy
 msgid "Content & Errors"
-msgstr "4xx Klientfeil"
+msgstr "Innhald og feil"
 
 #: src/labels.h:89
 msgid "Log"
-msgstr ""
+msgstr "Logg"
 
 #: src/labels.h:90
 msgid "LPT"
-msgstr ""
+msgstr "Tolketid"
 
 #: src/labels.h:91
 msgid "Bandwidth"
-msgstr ""
+msgstr "Bandbreidd"
 
 #: src/labels.h:92
 msgid "Report"
-msgstr ""
+msgstr "Rapport"
 
 #: src/labels.h:93
 msgid "Window"
-msgstr ""
+msgstr "Tidsrom"
 
 #: src/labels.h:94
 msgid "Change"
-msgstr ""
+msgstr "Endring"
 
 #: src/labels.h:95
 msgid "w next  W prev"
-msgstr ""
+msgstr "w neste  W førre"
 
 #: src/labels.h:96
 msgid "Report totals; use w/W to select a comparison."
-msgstr ""
+msgstr "Summar for rapporten; bruk w/W for å velje ei samanlikning."
 
 #: src/labels.h:97
 msgid "Report totals; comparisons disabled (--compare-window=off)."
 msgstr ""
+"Summar for rapporten; samanlikning er slått av (--compare-window=off)."
 
 #: src/labels.h:98
 msgid "Insufficient comparison history; showing report totals."
-msgstr ""
+msgstr "For lite historikk til samanlikning; viser summar for rapporten."
 
 #: src/labels.h:99
 msgid "Off = report totals"
-msgstr ""
+msgstr "Av = summar for rapporten"
 
 #: src/labels.h:100
 msgid "Completed days; latest log day excluded"
-msgstr ""
+msgstr "Fullførte dagar; siste loggdag er ikkje med"
 
 #: src/labels.h:101
 msgid "Completed hours; latest log hour excluded"
-msgstr ""
+msgstr "Fullførte timar; siste loggtime er ikkje med"
 
 #: src/labels.h:102
 msgid "zero/unchanged"
-msgstr ""
+msgstr "null/uendra"
 
 #: src/labels.h:103
 msgid "- unavailable"
-msgstr ""
+msgstr "- ikkje tilgjengeleg"
 
 #: src/labels.h:104
 msgid "n/a no baseline"
-msgstr ""
+msgstr "i.t. manglar samanlikningsgrunnlag"
 
 #: src/labels.h:105
 msgid "Enlarge terminal to see the overview tables."
-msgstr ""
+msgstr "Gjer terminalen større for å sjå oversiktstabellane."
 
 #: src/labels.h:108
 msgid "Compare"
-msgstr ""
+msgstr "Samanlikn"
 
 #: src/labels.h:109
 msgid "n/a"
-msgstr ""
+msgstr "i.t."
 
 #: src/labels.h:110
 msgid "Off"
-msgstr ""
+msgstr "Av"
 
 #: src/labels.h:111
 msgid "1 hour"
-msgstr ""
+msgstr "1 time"
 
 #: src/labels.h:112
 msgid "6 hours"
-msgstr ""
+msgstr "6 timar"
 
 #: src/labels.h:113
 msgid "12 hours"
-msgstr ""
+msgstr "12 timar"
 
 #: src/labels.h:114
 msgid "3 days"
-msgstr ""
+msgstr "3 dagar"
 
 #: src/labels.h:115
 msgid "1 day"
-msgstr ""
+msgstr "1 dag"
 
 #: src/labels.h:116
 msgid "7 days"
-msgstr ""
+msgstr "7 dagar"
 
 #: src/labels.h:117
 msgid "14 days"
-msgstr ""
+msgstr "14 dagar"
 
 #: src/labels.h:118
 msgid "30 days"
-msgstr ""
+msgstr "30 dagar"
 
 #: src/labels.h:119
 msgid "Insufficient history"
-msgstr ""
+msgstr "For lite historikk"
 
 #: src/labels.h:120
 msgid "No previous activity"
-msgstr ""
+msgstr "Inga tidlegare aktivitet"
 
 #: src/labels.h:121
 msgid "Selected period"
-msgstr ""
+msgstr "Vald periode"
 
 #: src/labels.h:122
-#, fuzzy
 msgid "Previous period"
-msgstr "Førre"
+msgstr "Førre periode"
 
 #: src/labels.h:123
 msgid "vs"
-msgstr ""
+msgstr "mot"
 
 #: src/labels.h:124
 msgid ""
 "Compares completed log hours or days. The command-line limit controls the "
 "available windows and retained history. Both periods need complete history."
 msgstr ""
+"Samanliknar fullførte loggtimar eller loggdagar. Grensa på kommandolinja "
+"styrer kva tidsrom som er tilgjengelege, og kor mykje historikk som vert "
+"teken vare på. Begge periodane må ha fullstendig historikk."
 
 #: src/labels.h:125
 msgid ""
 "Counts each IP and user-agent once within the whole period, independently of "
 "date specificity."
 msgstr ""
+"Tel kvar IP og brukaragent éin gong for heile perioden, uavhengig av "
+"datooppløysinga."
 
 #: src/labels.h:126
 msgid "Activity over each period: solid = selected; dashed = previous"
-msgstr ""
+msgstr "Aktivitet i kvar periode: heiltrukke = vald; stipla = førre"
 
 #: src/labels.h:127
 msgid ""
 "Hover or tap to inspect samples. When focused, use Left and Right arrows; "
 "Escape closes the tooltip."
 msgstr ""
+"Hald peikaren over eller trykk for å sjå målepunkta. Med fokus kan du bruke "
+"venstre- og høgrepil; Escape lukkar verktøytipset."
 
 #: src/labels.h:128
 msgid "Counts each distinct entry once within the whole period."
-msgstr ""
+msgstr "Tel kvar ulik oppføring éin gong for heile perioden."
 
 #: src/labels.h:129
 msgid ""
 "Distinct entries per sample: solid = selected; dashed = previous. Sample "
 "counts can sum to more than the period total."
 msgstr ""
+"Ulike oppføringar per målepunkt: heiltrukke = vald; stipla = førre. Summen "
+"av målepunkta kan verte større enn totalen for perioden."
 
 #: src/labels.h:130
 msgid ""
 "Total Requests includes parsing failures and excluded records without "
 "retained timing information, so it has no time comparison."
 msgstr ""
+"Førespurnader totalt tek med tolkefeil og utelatne oppføringar utan lagra "
+"tidsinformasjon, og har difor inga samanlikning over tid."
 
 #: src/labels.h:131
 msgid ""
 "Parsing failures may not have usable timestamps, so Failed Requests has no "
 "time comparison."
 msgstr ""
+"Tolkefeil har ikkje alltid brukande tidsstempel, så Mislukka førespurnader "
+"har inga samanlikning over tid."
 
 #: src/labels.h:134
 msgid "Hits"
@@ -425,18 +437,16 @@ msgid "Hits having the same IP, date and agent are a unique visit."
 msgstr "Treff med same IP, dato og agent er eitt unikt besøk."
 
 #: src/labels.h:169
-#, fuzzy
 msgid "Requests by URL"
-msgstr "Førespurnader"
+msgstr "Førespurnader etter URL"
 
 #: src/labels.h:171
 msgid "Requests"
 msgstr "Førespurnader"
 
 #: src/labels.h:176
-#, fuzzy
 msgid "Static requests by URL"
-msgstr "Statiske førespurnader"
+msgstr "Statiske førespurnader etter URL"
 
 #: src/labels.h:181
 msgid "Time Distribution"
@@ -444,7 +454,7 @@ msgstr "Tidsfordeling"
 
 #: src/labels.h:183
 msgid "Requests by time of day"
-msgstr ""
+msgstr "Førespurnader etter tid på døgnet"
 
 #: src/labels.h:185
 msgid "Time"
@@ -456,7 +466,7 @@ msgstr "Virtuelle vertar"
 
 #: src/labels.h:190
 msgid "Requests by virtual host"
-msgstr ""
+msgstr "Førespurnader etter virtuell vert"
 
 #: src/labels.h:195
 msgid "Remote User (HTTP authentication)"
@@ -464,7 +474,7 @@ msgstr "Fjernbrukar (HTTP-autentisering)"
 
 #: src/labels.h:197
 msgid "Requests by authenticated user"
-msgstr ""
+msgstr "Førespurnader etter autentisert brukar"
 
 #: src/labels.h:199
 msgid "Remote User"
@@ -476,7 +486,7 @@ msgstr "Mellomlagringsstatusen til objektet som vart levert"
 
 #: src/labels.h:204
 msgid "Requests by cache status"
-msgstr ""
+msgstr "Førespurnader etter mellomlagringsstatus"
 
 #: src/labels.h:206
 msgid "Cache Status"
@@ -488,7 +498,7 @@ msgstr "URL-ar som ikkje vart funne (404)"
 
 #: src/labels.h:211
 msgid "Requests for URLs not found (404s)"
-msgstr ""
+msgstr "Førespurnader til URL-ar som ikkje vart funne (404)"
 
 #: src/labels.h:216
 msgid "Visitor Hostnames and IPs"
@@ -496,7 +506,7 @@ msgstr "Vertsnamn og IP-adresser for besøkjande"
 
 #: src/labels.h:218
 msgid "Requests by visitor hostname or IP address"
-msgstr ""
+msgstr "Førespurnader etter vertsnamn eller IP-adresse for besøkjande"
 
 #: src/labels.h:220
 msgid "Hosts"
@@ -507,9 +517,8 @@ msgid "Operating Systems"
 msgstr "Operativsystem"
 
 #: src/labels.h:225
-#, fuzzy
 msgid "Requests by operating system"
-msgstr "Operativsystem"
+msgstr "Førespurnader etter operativsystem"
 
 #: src/labels.h:227
 msgid "OS"
@@ -521,25 +530,23 @@ msgstr "Nettlesarar"
 
 #: src/labels.h:232
 msgid "Requests by browser"
-msgstr ""
+msgstr "Førespurnader etter nettlesar"
 
 #: src/labels.h:237
 msgid "Referrer URLs"
 msgstr "Tilvisings-URL-ar"
 
 #: src/labels.h:239
-#, fuzzy
 msgid "Requests by referrer URL"
-msgstr "Tilvisings-URL-ar"
+msgstr "Førespurnader etter tilvisings-URL"
 
 #: src/labels.h:244 src/labels.h:248
 msgid "Referring Sites"
 msgstr "Tilvisande nettstader"
 
 #: src/labels.h:246
-#, fuzzy
 msgid "Requests by referring site"
-msgstr "Tilvisande nettstader"
+msgstr "Førespurnader etter tilvisande nettstad"
 
 #: src/labels.h:251 src/labels.h:255
 msgid "Geo Location"
@@ -547,7 +554,7 @@ msgstr "Geografisk plassering"
 
 #: src/labels.h:253
 msgid "Requests by geographic location"
-msgstr ""
+msgstr "Førespurnader etter geografisk plassering"
 
 #: src/labels.h:260
 msgid "Autonomous System Numbers/Organizations (ASNs)"
@@ -558,9 +565,8 @@ msgid "HTTP Status Codes"
 msgstr "HTTP-statuskodar"
 
 #: src/labels.h:267
-#, fuzzy
 msgid "Requests by HTTP status code"
-msgstr "HTTP-statuskodar"
+msgstr "Førespurnader etter HTTP-statuskode"
 
 #: src/labels.h:269
 msgid "Status Codes"
@@ -572,7 +578,7 @@ msgstr "MIME-typar"
 
 #: src/labels.h:274
 msgid "Requests by media type"
-msgstr ""
+msgstr "Førespurnader etter medietype"
 
 #: src/labels.h:279
 msgid "Encryption settings"
@@ -618,11 +624,11 @@ msgstr "(utm_term ikkje sett)"
 
 #: src/labels.h:304 src/labels.h:308
 msgid "IP Version"
-msgstr ""
+msgstr "IP-versjon"
 
 #: src/labels.h:306
 msgid "Client address family from the access log"
-msgstr ""
+msgstr "Adressefamilien til klienten, frå tilgangsloggen"
 
 #: src/labels.h:312
 msgid "[ ] case sensitive"
@@ -1365,35 +1371,38 @@ msgstr "WebSocket-status: Fråkopla"
 
 #: src/labels.h:686
 msgid "Selected interval"
-msgstr ""
+msgstr "Valt intervall"
 
 #: src/labels.h:687
-#, fuzzy
 msgid "Previous interval"
-msgstr "Førre"
+msgstr "Førre intervall"
 
 #: src/labels.h:688
 msgid "In progress"
-msgstr ""
+msgstr "I gang"
 
 #: src/labels.h:689
 #, c-format
 msgid "Interval: %s"
-msgstr ""
+msgstr "Intervall: %s"
 
 #: src/labels.h:690
 msgid "Comparison totals and changes use completed periods."
-msgstr ""
+msgstr "Summar og endringar i samanlikninga byggjer på fullførte periodar."
 
 #: src/labels.h:691
 msgid ""
 "Charts also include the current hour, with the latest interval in progress."
 msgstr ""
+"Diagramma tek òg med inneverande time, der det siste intervallet framleis er"
+" i gang."
 
 #: src/labels.h:692
 msgid ""
 "Charts also include the current day, with the latest interval in progress."
 msgstr ""
+"Diagramma tek òg med inneverande dag, der det siste intervallet framleis er "
+"i gang."
 
 #~ msgid "Excl. IP / ASN Hits"
 #~ msgstr "Utan IP-/ASN-treff"
