@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: goaccess 1.6.3\n"
 "Report-Msgid-Bugs-To: hello@goaccess.io\n"
 "POT-Creation-Date: 2026-12-07 10:15-0600\n"
-"PO-Revision-Date: 2022-09-06 21:27+0900\n"
-"Last-Translator: David 창모 Yang <dcyang@users.noreply.github.com>\n"
+"PO-Revision-Date: 2026-12-09 12:00+0900\n"
+"Last-Translator: CokeRoach <341704930+CokeRoach@users.noreply.github.com>\n"
 "Language-Team: Korean <dcyang@users.noreply.github.com>\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
@@ -51,9 +51,8 @@ msgid "[q]uit GoAccess"
 msgstr "[q] GoAccess 종료"
 
 #: src/labels.h:60
-#, fuzzy
 msgid "[?] Help [w] Compare [Enter] Exp. Panel"
-msgstr "[?] 도움말 [Enter] 패널 펼치기"
+msgstr "[?] 도움말 [w] 비교 [Enter] 패널 펼치기"
 
 #: src/labels.h:61
 msgid "Dashboard"
@@ -109,7 +108,7 @@ msgstr "요청 수 합계"
 
 #: src/labels.h:75
 msgid "Req/s"
-msgstr ""
+msgstr "초당 요청 수"
 
 #: src/labels.h:76
 msgid "Static Files"
@@ -120,9 +119,8 @@ msgid "Not Found"
 msgstr "찾을 수 없음"
 
 #: src/labels.h:78 src/labels.h:167
-#, fuzzy
 msgid "Requested URLs"
-msgstr "요청된 파일 (URL)"
+msgstr "요청된 URL"
 
 #: src/labels.h:79
 msgid "Unique Visitors"
@@ -138,199 +136,212 @@ msgstr "정적 파일 요청 수"
 
 #: src/labels.h:83
 msgid "HTTP 4xx/5xx"
-msgstr ""
+msgstr "HTTP 4xx/5xx"
 
 #: src/labels.h:84
 msgid ""
 "Requests returning HTTP 4xx or 5xx status codes, including 404s. Repeated "
 "requests count individually. See HTTP Status Codes for the breakdown."
 msgstr ""
+"404를 포함해 HTTP 4xx 또는 5xx 상태 코드를 반환한 요청입니다. 반복된 요청은 "
+"각각 따로 셉니다. 자세한 내역은 HTTP 상태 코드를 참고하세요."
 
 #: src/labels.h:87
 msgid "Traffic"
-msgstr ""
+msgstr "트래픽"
 
 #: src/labels.h:88
-#, fuzzy
 msgid "Content & Errors"
-msgstr "4xx 클라이언트 오류"
+msgstr "콘텐츠 및 오류"
 
 #: src/labels.h:89
 msgid "Log"
-msgstr ""
+msgstr "로그"
 
 #: src/labels.h:90
 msgid "LPT"
-msgstr ""
+msgstr "분석 시간"
 
 #: src/labels.h:91
 msgid "Bandwidth"
-msgstr ""
+msgstr "대역폭"
 
 #: src/labels.h:92
 msgid "Report"
-msgstr ""
+msgstr "보고서"
 
 #: src/labels.h:93
 msgid "Window"
-msgstr ""
+msgstr "기간"
 
 #: src/labels.h:94
 msgid "Change"
-msgstr ""
+msgstr "증감"
 
 #: src/labels.h:95
 msgid "w next  W prev"
-msgstr ""
+msgstr "w 다음  W 이전"
 
 #: src/labels.h:96
 msgid "Report totals; use w/W to select a comparison."
-msgstr ""
+msgstr "보고서 합계입니다. w/W 키로 비교할 기간을 선택하세요."
 
 #: src/labels.h:97
 msgid "Report totals; comparisons disabled (--compare-window=off)."
-msgstr ""
+msgstr "보고서 합계입니다. 비교 기능이 꺼져 있습니다(--compare-window=off)."
 
 #: src/labels.h:98
 msgid "Insufficient comparison history; showing report totals."
-msgstr ""
+msgstr "비교할 기록이 부족하여 보고서 합계를 표시합니다."
 
 #: src/labels.h:99
 msgid "Off = report totals"
-msgstr ""
+msgstr "끔 = 보고서 합계"
 
 #: src/labels.h:100
 msgid "Completed days; latest log day excluded"
-msgstr ""
+msgstr "완료된 날만 비교, 로그의 마지막 날은 제외"
 
 #: src/labels.h:101
 msgid "Completed hours; latest log hour excluded"
-msgstr ""
+msgstr "완료된 시간만 비교, 로그의 마지막 시간은 제외"
 
 #: src/labels.h:102
 msgid "zero/unchanged"
-msgstr ""
+msgstr "0/변화 없음"
 
 #: src/labels.h:103
 msgid "- unavailable"
-msgstr ""
+msgstr "- 비교 불가"
 
 #: src/labels.h:104
 msgid "n/a no baseline"
-msgstr ""
+msgstr "n/a 비교 기준 없음"
 
 #: src/labels.h:105
 msgid "Enlarge terminal to see the overview tables."
-msgstr ""
+msgstr "개요 표를 보려면 터미널 창을 키우세요."
 
 #: src/labels.h:108
 msgid "Compare"
-msgstr ""
+msgstr "비교"
 
 #: src/labels.h:109
 msgid "n/a"
-msgstr ""
+msgstr "n/a"
 
 #: src/labels.h:110
 msgid "Off"
-msgstr ""
+msgstr "끔"
 
 #: src/labels.h:111
 msgid "1 hour"
-msgstr ""
+msgstr "1시간"
 
 #: src/labels.h:112
 msgid "6 hours"
-msgstr ""
+msgstr "6시간"
 
 #: src/labels.h:113
 msgid "12 hours"
-msgstr ""
+msgstr "12시간"
 
 #: src/labels.h:114
 msgid "3 days"
-msgstr ""
+msgstr "3일"
 
 #: src/labels.h:115
 msgid "1 day"
-msgstr ""
+msgstr "1일"
 
 #: src/labels.h:116
 msgid "7 days"
-msgstr ""
+msgstr "7일"
 
 #: src/labels.h:117
 msgid "14 days"
-msgstr ""
+msgstr "14일"
 
 #: src/labels.h:118
 msgid "30 days"
-msgstr ""
+msgstr "30일"
 
 #: src/labels.h:119
 msgid "Insufficient history"
-msgstr ""
+msgstr "기록 부족"
 
 #: src/labels.h:120
 msgid "No previous activity"
-msgstr ""
+msgstr "이전 활동 없음"
 
 #: src/labels.h:121
 msgid "Selected period"
-msgstr ""
+msgstr "선택한 기간"
 
 #: src/labels.h:122
-#, fuzzy
 msgid "Previous period"
-msgstr "이전"
+msgstr "이전 기간"
 
 #: src/labels.h:123
 msgid "vs"
-msgstr ""
+msgstr "vs"
 
 #: src/labels.h:124
 msgid ""
 "Compares completed log hours or days. The command-line limit controls the "
 "available windows and retained history. Both periods need complete history."
 msgstr ""
+"로그에서 완료된 시간이나 날짜를 비교합니다. 선택할 수 있는 기간과 보관되는 "
+"기록은 명령줄에서 정한 한도를 따릅니다. 두 기간 모두 기록이 빠짐없이 있어야 "
+"합니다."
 
 #: src/labels.h:125
 msgid ""
 "Counts each IP and user-agent once within the whole period, independently of "
 "date specificity."
 msgstr ""
+"날짜 구분 단위와 관계없이 전체 기간에서 각 IP와 사용자 에이전트를 한 번만 "
+"셉니다."
 
 #: src/labels.h:126
 msgid "Activity over each period: solid = selected; dashed = previous"
-msgstr ""
+msgstr "기간별 활동: 실선 = 선택한 기간, 점선 = 이전 기간"
 
 #: src/labels.h:127
 msgid ""
 "Hover or tap to inspect samples. When focused, use Left and Right arrows; "
 "Escape closes the tooltip."
 msgstr ""
+"마우스를 올리거나 탭하면 값을 볼 수 있습니다. 도표를 선택한 상태에서는 "
+"왼쪽/오른쪽 화살표 키로 이동하고 Esc 키로 설명을 닫습니다."
 
 #: src/labels.h:128
 msgid "Counts each distinct entry once within the whole period."
-msgstr ""
+msgstr "전체 기간에서 서로 다른 항목을 한 번씩만 셉니다."
 
 #: src/labels.h:129
 msgid ""
 "Distinct entries per sample: solid = selected; dashed = previous. Sample "
 "counts can sum to more than the period total."
 msgstr ""
+"구간별 고유 항목 수: 실선 = 선택한 기간, 점선 = 이전 기간. 구간별 수를 "
+"더하면 기간 합계보다 클 수 있습니다."
 
 #: src/labels.h:130
 msgid ""
 "Total Requests includes parsing failures and excluded records without "
 "retained timing information, so it has no time comparison."
 msgstr ""
+"요청 수 합계에는 분석에 실패한 기록과 시간 정보 없이 제외된 기록이 "
+"포함되므로 기간별로 비교할 수 없습니다."
 
 #: src/labels.h:131
 msgid ""
 "Parsing failures may not have usable timestamps, so Failed Requests has no "
 "time comparison."
 msgstr ""
+"분석에 실패한 기록에는 사용할 수 있는 시간 정보가 없을 수 있으므로 무효 요청 "
+"수는 기간별로 비교할 수 없습니다."
 
 #: src/labels.h:134
 msgid "Hits"
@@ -354,7 +365,7 @@ msgstr "v%"
 
 #: src/labels.h:140
 msgid "tx%"
-msgstr ""
+msgstr "tx%"
 
 #: src/labels.h:141
 msgid "Avg. T.S."
@@ -390,7 +401,7 @@ msgstr "도시"
 
 #: src/labels.h:149 src/labels.h:258 src/labels.h:262
 msgid "ASN"
-msgstr ""
+msgstr "ASN"
 
 #: src/labels.h:150
 msgid "Country"
@@ -421,18 +432,16 @@ msgid "Hits having the same IP, date and agent are a unique visit."
 msgstr "동일한 IP주소, 날짜, 에이전트를 가진 방문은 순 방문으로 간주됩니다."
 
 #: src/labels.h:169
-#, fuzzy
 msgid "Requests by URL"
-msgstr "요청 수"
+msgstr "URL별 요청 수"
 
 #: src/labels.h:171
 msgid "Requests"
 msgstr "요청 수"
 
 #: src/labels.h:176
-#, fuzzy
 msgid "Static requests by URL"
-msgstr "정적 파일 요청 수"
+msgstr "URL별 정적 파일 요청 수"
 
 #: src/labels.h:181
 msgid "Time Distribution"
@@ -440,7 +449,7 @@ msgstr "시간 분포"
 
 #: src/labels.h:183
 msgid "Requests by time of day"
-msgstr ""
+msgstr "시간대별 요청 수"
 
 #: src/labels.h:185
 msgid "Time"
@@ -452,7 +461,7 @@ msgstr "가상 호스트"
 
 #: src/labels.h:190
 msgid "Requests by virtual host"
-msgstr ""
+msgstr "가상 호스트별 요청 수"
 
 #: src/labels.h:195
 msgid "Remote User (HTTP authentication)"
@@ -460,7 +469,7 @@ msgstr "원격 사용자 (HTTP 인증)"
 
 #: src/labels.h:197
 msgid "Requests by authenticated user"
-msgstr ""
+msgstr "인증된 사용자별 요청 수"
 
 #: src/labels.h:199
 msgid "Remote User"
@@ -472,7 +481,7 @@ msgstr "로드되는 개체의 캐시 상태"
 
 #: src/labels.h:204
 msgid "Requests by cache status"
-msgstr ""
+msgstr "캐시 상태별 요청 수"
 
 #: src/labels.h:206
 msgid "Cache Status"
@@ -484,7 +493,7 @@ msgstr "찾을 수 없는 URL (404)"
 
 #: src/labels.h:211
 msgid "Requests for URLs not found (404s)"
-msgstr ""
+msgstr "찾을 수 없는 URL (404)의 요청 수"
 
 #: src/labels.h:216
 msgid "Visitor Hostnames and IPs"
@@ -492,7 +501,7 @@ msgstr "방문자 호스트명 및 IP"
 
 #: src/labels.h:218
 msgid "Requests by visitor hostname or IP address"
-msgstr ""
+msgstr "방문자 호스트명 또는 IP 주소별 요청 수"
 
 #: src/labels.h:220
 msgid "Hosts"
@@ -503,9 +512,8 @@ msgid "Operating Systems"
 msgstr "운영체제"
 
 #: src/labels.h:225
-#, fuzzy
 msgid "Requests by operating system"
-msgstr "운영체제"
+msgstr "운영체제별 요청 수"
 
 #: src/labels.h:227
 msgid "OS"
@@ -517,26 +525,23 @@ msgstr "브라우저"
 
 #: src/labels.h:232
 msgid "Requests by browser"
-msgstr ""
+msgstr "브라우저별 요청 수"
 
 #: src/labels.h:237
-#, fuzzy
 msgid "Referrer URLs"
 msgstr "참조자 URL"
 
 #: src/labels.h:239
-#, fuzzy
 msgid "Requests by referrer URL"
-msgstr "참조자 URL"
+msgstr "참조자 URL별 요청 수"
 
 #: src/labels.h:244 src/labels.h:248
 msgid "Referring Sites"
 msgstr "출발 사이트"
 
 #: src/labels.h:246
-#, fuzzy
 msgid "Requests by referring site"
-msgstr "출발 사이트"
+msgstr "출발 사이트별 요청 수"
 
 #: src/labels.h:251 src/labels.h:255
 msgid "Geo Location"
@@ -544,20 +549,19 @@ msgstr "지리적 위치"
 
 #: src/labels.h:253
 msgid "Requests by geographic location"
-msgstr ""
+msgstr "지리적 위치별 요청 수"
 
 #: src/labels.h:260
 msgid "Autonomous System Numbers/Organizations (ASNs)"
-msgstr ""
+msgstr "자율 시스템 번호/기관 (ASN)"
 
 #: src/labels.h:265
 msgid "HTTP Status Codes"
 msgstr "HTTP 상태 코드"
 
 #: src/labels.h:267
-#, fuzzy
 msgid "Requests by HTTP status code"
-msgstr "HTTP 상태 코드"
+msgstr "HTTP 상태 코드별 요청 수"
 
 #: src/labels.h:269
 msgid "Status Codes"
@@ -569,7 +573,7 @@ msgstr "MIME 유형"
 
 #: src/labels.h:274
 msgid "Requests by media type"
-msgstr ""
+msgstr "미디어 유형별 요청 수"
 
 #: src/labels.h:279
 msgid "Encryption settings"
@@ -577,7 +581,7 @@ msgstr "암호화 설정사항"
 
 #: src/labels.h:281
 msgid "TLS version, cipher suite, and key exchange group"
-msgstr ""
+msgstr "TLS 버전, 암호 스위트 및 키 교환 그룹"
 
 #: src/labels.h:283
 msgid "TLS Settings"
@@ -614,11 +618,11 @@ msgstr "(utm_term 설정되지 않음)"
 
 #: src/labels.h:304 src/labels.h:308
 msgid "IP Version"
-msgstr ""
+msgstr "IP 버전"
 
 #: src/labels.h:306
 msgid "Client address family from the access log"
-msgstr ""
+msgstr "접속 로그에 기록된 클라이언트의 주소 체계"
 
 #: src/labels.h:312
 msgid "[ ] case sensitive"
@@ -642,7 +646,7 @@ msgstr "로그 형식 구성"
 
 #: src/labels.h:324
 msgid "[SPACE] to toggle - [ENTER] to proceed - [q] to quit"
-msgstr "토글(똑딱)은 [SPACE] - 진행은 [ENTER] - 종료는 [q]"
+msgstr "전환은 [SPACE] - 진행은 [ENTER] - 종료는 [q]"
 
 #: src/labels.h:326
 msgid "Log Format - [c] to add/edit format"
@@ -691,7 +695,7 @@ msgstr "스크롤은 [↑/↓] - 종료는 [q]"
 
 #: src/labels.h:360
 msgid "Persistence Warning"
-msgstr ""
+msgstr "지속적 저장공간 경고"
 
 #: src/labels.h:362
 msgid ""
@@ -699,6 +703,9 @@ msgid ""
 "--http-method and --http-protocol cannot be validated.\n"
 "Rebuild it if request rows are grouped unexpectedly."
 msgstr ""
+"이 데이터베이스는 요청 묶음 정보가 생기기 전의 것입니다.\n"
+"--http-method와 --http-protocol을 검증할 수 없습니다.\n"
+"요청이 예상과 다르게 묶이면 데이터베이스를 다시 만드세요."
 
 #: src/labels.h:368
 msgid "In-Memory with On-Disk Persistent Storage."
@@ -710,7 +717,7 @@ msgstr "형식 오류 - 로그/날짜/시간 형식을 확인하세요"
 
 #: src/labels.h:374
 msgid "Use --invalid-requests option to store such lines in a file."
-msgstr ""
+msgstr "이러한 행을 파일에 저장하려면 --invalid-requests 옵션을 사용하세요."
 
 #: src/labels.h:376
 msgid "No date format was found on your conf file."
@@ -763,17 +770,16 @@ msgid "'%1$s' panel is disabled"
 msgstr "'%1$s' 패널은 비활성 상태입니다"
 
 #: src/labels.h:400
-#, fuzzy
 msgid "No input data was provided nor was there data to restore."
-msgstr "입력 데이터가 주어지지 않았고 복원할 데이터도 없음"
+msgstr "입력 데이터가 주어지지 않았고 복원할 데이터도 없습니다."
 
 #: src/labels.h:402
 msgid "Unable to allocate memory for a log instance."
-msgstr ""
+msgstr "로그 인스턴스에 메모리를 할당할 수 없습니다."
 
 #: src/labels.h:404
 msgid "Unable to find the given log."
-msgstr ""
+msgstr "지정한 로그를 찾을 수 없습니다."
 
 #: src/labels.h:408
 msgid "For more details visit"
@@ -913,11 +919,11 @@ msgstr "막대그래프"
 
 #: src/labels.h:478
 msgid "World Map"
-msgstr ""
+msgstr "세계 지도"
 
 #: src/labels.h:480
 msgid "Azimuthal/Globe"
-msgstr ""
+msgstr "방위 도법/지구본"
 
 #: src/labels.h:482
 msgid "Plot Metric"
@@ -929,7 +935,7 @@ msgstr "표의 열"
 
 #: src/labels.h:488
 msgid "0xx Unofficial Codes"
-msgstr ""
+msgstr "0xx 비공식 코드"
 
 #: src/labels.h:490
 msgid "1xx Informational"
@@ -953,7 +959,7 @@ msgstr "5xx 서버 오류"
 
 #: src/labels.h:501
 msgid "0 - Caddy: Unhandled - No configured routes"
-msgstr ""
+msgstr "0 - Caddy: 처리되지 않음 - 구성된 경로가 없음"
 
 #: src/labels.h:503
 msgid "100 - Continue: Server received the initial part of the request"
@@ -978,7 +984,7 @@ msgstr "202 - 허용됨: 서버가 요청을 접수했지만 아직 처리하지
 
 #: src/labels.h:513
 msgid "203 - Non-authoritative Information: Response from a third party"
-msgstr "203 - 신뢰할 수 없는 정보: 제3자에게서 온 담신"
+msgstr "203 - 신뢰할 수 없는 정보: 제3자에게서 온 답신"
 
 #: src/labels.h:515
 msgid "204 - No Content: Request did not return any content"
@@ -1002,7 +1008,7 @@ msgstr "208 - 이미 보고됨: WebDAV; RFC 5842"
 
 #: src/labels.h:525
 msgid "218 - This is fine: Apache servers. A catch-all error condition"
-msgstr ""
+msgstr "218 - 괜찮음: Apache 서버의 그 밖의 모든 오류 상태"
 
 #: src/labels.h:527
 msgid "300 - Multiple Choices: Multiple options for the resource"
@@ -1115,11 +1121,11 @@ msgstr "418 - 저는 주전자인데요"
 
 #: src/labels.h:581
 msgid "419 - Page Expired: Laravel Framework when a CSRF Token is missing"
-msgstr ""
+msgstr "419 - 페이지 만료됨: Laravel 프레임워크에서 CSRF 토큰이 누락됨"
 
 #: src/labels.h:583
 msgid "420 - Method Failure: Spring Framework when a method has failed"
-msgstr ""
+msgstr "420 - 메소드 실패: Spring 프레임워크에서 메소드가 실패함"
 
 #: src/labels.h:585
 msgid "421 - Misdirected Request"
@@ -1153,7 +1159,7 @@ msgstr "429 - 요청 과다: 사용자가 너무 많은 요청을 보냄"
 msgid ""
 "430 - Request Header Fields Too Large: Too many URLs are requested within a "
 "certain time frame"
-msgstr ""
+msgstr "430 - 요청 헤더란이 너무 큼: 일정 시간 안에 너무 많은 URL을 요청함"
 
 #: src/labels.h:601
 msgid "431 - Request Header Fields Too Large"
@@ -1161,18 +1167,17 @@ msgstr "431 - 요청 헤더란이 너무 큼"
 
 #: src/labels.h:603
 msgid "440 - Login Time-out: The client's session has expired"
-msgstr ""
+msgstr "440 - 로그인 시간초과: 클라이언트의 세션이 만료됨"
 
 #: src/labels.h:605
-#, fuzzy
 msgid "449 - Retry With: The server cannot honour the request"
-msgstr "408 - 요청 시간초과: 서버의 요청 대기 시간이 초과됨"
+msgstr "449 - 다시 시도: 서버가 요청을 처리할 수 없음"
 
 #: src/labels.h:607
 msgid ""
 "450 - Blocked by Windows Parental Controls: The Microsoft extension code "
 "indicated"
-msgstr ""
+msgstr "450 - Windows 자녀 보호 기능에 의해 차단됨: Microsoft 확장 코드"
 
 #: src/labels.h:609
 msgid "451 - Unavailable For Legal Reasons"
@@ -1184,17 +1189,18 @@ msgstr "444 - (Nginx) 헤더를 보내지 않고 연결이 끊어짐"
 
 #: src/labels.h:613
 msgid "460 - AWS Elastic Load Balancing: Client closed the connection "
-msgstr ""
+msgstr "460 - AWS Elastic Load Balancing: 클라이언트가 연결을 해제함 "
 
 #: src/labels.h:615
 msgid ""
 "463 - AWS Elastic Load Balancing: The load balancer received more than 30 IP "
 "addresses"
 msgstr ""
+"463 - AWS Elastic Load Balancing: 로드 밸런서가 30개가 넘는 IP 주소를 받음"
 
 #: src/labels.h:617
 msgid "464 - AWS Elastic Load Balancing: Incompatible protocol versions"
-msgstr ""
+msgstr "464 - AWS Elastic Load Balancing: 호환되지 않는 프로토콜 버전"
 
 #: src/labels.h:619
 msgid "494 - (Nginx) Request Header Too Large"
@@ -1214,7 +1220,7 @@ msgstr "497 - (Nginx) HTTP 요청이 HTTPS 포트로 보내짐"
 
 #: src/labels.h:627
 msgid "498 - Invalid Token: an expired or otherwise invalid token"
-msgstr ""
+msgstr "498 - 잘못된 토큰: 만료되었거나 유효하지 않은 토큰"
 
 #: src/labels.h:629
 msgid "499 - (Nginx) Connection closed by client while processing request"
@@ -1246,7 +1252,7 @@ msgstr "505 - HTTP 버전이 지원되지 않음"
 
 #: src/labels.h:643
 msgid "509 - Bandwidth Limit Exceeded: The server has exceeded the bandwidth"
-msgstr ""
+msgstr "509 - 대역폭 한도 초과: 서버가 대역폭을 초과함"
 
 #: src/labels.h:645
 msgid "520 - CloudFlare - Web server is returning an unknown error"
@@ -1272,99 +1278,98 @@ msgstr "524 - CloudFlare - 시간초과 발생"
 msgid ""
 "525 - SSL Handshake Failed: Cloudflare could not negotiate a SSL/TLS "
 "handshake"
-msgstr ""
+msgstr "525 - SSL 핸드셰이크 실패: Cloudflare가 SSL/TLS 핸드셰이크에 실패함"
 
 #: src/labels.h:657
 msgid ""
 "526 - Invalid SSL Certificate: Cloudflare could not validate the SSL "
 "certificate"
-msgstr ""
+msgstr "526 - 잘못된 SSL 인증서: Cloudflare가 SSL 인증서를 검증하지 못함"
 
 #: src/labels.h:659
 msgid "527 - Railgun Error: An interrupted connection"
-msgstr ""
+msgstr "527 - Railgun 오류: 연결이 중단됨"
 
 #: src/labels.h:661
 msgid "529 - Site is overloaded: A site can not process the request"
-msgstr ""
+msgstr "529 - 사이트 과부하: 사이트가 요청을 처리할 수 없음"
 
 #: src/labels.h:663
 msgid "530 - Site is frozen: A site has been frozen due to inactivity"
-msgstr ""
+msgstr "530 - 사이트 동결: 활동이 없어 사이트가 동결됨"
 
 #: src/labels.h:665
 msgid ""
 "540 - Temporarily Disabled: The requested endpoint has been temporarily "
 "disabled"
-msgstr ""
+msgstr "540 - 일시적 비활성화: 요청한 엔드포인트가 일시적으로 비활성화됨"
 
 #: src/labels.h:667
-#, fuzzy
 msgid "561 - Unauthorized: An error around authentication"
-msgstr "401 - 권한 없음: 요청에 사용자 인증이 필요함"
+msgstr "561 - 권한 없음: 인증 관련 오류"
 
 #: src/labels.h:669
 msgid ""
 "598 - Network read timeout error: some HTTP proxies to signal a network read "
 "timeout"
 msgstr ""
+"598 - 네트워크 읽기 시간초과 오류: 일부 HTTP 프록시가 네트워크 읽기 "
+"시간초과를 알릴 때 사용"
 
 #: src/labels.h:671
 msgid "599 - Network Connect Timeout Error: An error used by some HTTP proxies"
-msgstr ""
+msgstr "599 - 네트워크 연결 시간초과 오류: 일부 HTTP 프록시가 사용하는 오류"
 
 #: src/labels.h:673
 msgid "783 - Unexpected Token: The request includes a JSON syntax error"
-msgstr ""
+msgstr "783 - 예상치 못한 토큰: 요청에 JSON 구문 오류가 있음"
 
 #: src/labels.h:677
 msgid "Menu"
-msgstr ""
+msgstr "메뉴"
 
 #: src/labels.h:679
-#, fuzzy
 msgid "Settings"
-msgstr "TLS 설정사항"
+msgstr "설정"
 
 #: src/labels.h:681
 msgid "WebSocket Status: Connected"
-msgstr ""
+msgstr "WebSocket 상태: 연결됨"
 
 #: src/labels.h:683
 msgid "WebSocket Status: Disconnected"
-msgstr ""
+msgstr "WebSocket 상태: 연결 끊김"
 
 #: src/labels.h:686
 msgid "Selected interval"
-msgstr ""
+msgstr "선택한 구간"
 
 #: src/labels.h:687
-#, fuzzy
 msgid "Previous interval"
-msgstr "이전"
+msgstr "이전 구간"
 
 #: src/labels.h:688
 msgid "In progress"
-msgstr ""
+msgstr "진행 중"
 
 #: src/labels.h:689
 #, c-format
 msgid "Interval: %s"
-msgstr ""
+msgstr "구간: %s"
 
 #: src/labels.h:690
 msgid "Comparison totals and changes use completed periods."
-msgstr ""
+msgstr "비교 합계와 증감은 완료된 기간을 기준으로 합니다."
 
 #: src/labels.h:691
 msgid ""
 "Charts also include the current hour, with the latest interval in progress."
-msgstr ""
+msgstr "도표에는 현재 시간도 포함되며, 마지막 구간은 아직 진행 중입니다."
 
 #: src/labels.h:692
 msgid ""
 "Charts also include the current day, with the latest interval in progress."
-msgstr ""
+msgstr "도표에는 오늘도 포함되며, 마지막 구간은 아직 진행 중입니다."
 
 #~ msgid "Excl. IP / ASN Hits"
 #~ msgstr "제외된 IP/ASN 요청"
