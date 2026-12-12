@@ -1,0 +1,1377 @@
+# Arabic translations for goaccess package.
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the goaccess package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: goaccess 1.13.1\n"
+"Report-Msgid-Bugs-To: hello@goaccess.io\n"
+"POT-Creation-Date: 2026-12-07 10:15-0600\n"
+"PO-Revision-Date: 2026-12-12 04:40+0300\n"
+"Last-Translator: A-AL-ANAZI\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: src/labels.h:45
+msgid "en"
+msgstr "ar"
+
+#: src/labels.h:48
+msgid "Exp. Panel"
+msgstr "توسيع اللوحة"
+
+#: src/labels.h:49
+msgid "Help"
+msgstr "مساعدة"
+
+#: src/labels.h:50
+msgid "Quit"
+msgstr "خروج"
+
+#: src/labels.h:51
+msgid "Total"
+msgstr "الإجمالي"
+
+#: src/labels.h:54
+msgid "[x] ASC [ ] DESC"
+msgstr "[x] تصاعدي [ ] تنازلي"
+
+#: src/labels.h:55
+msgid "[ ] ASC [x] DESC"
+msgstr "[ ] تصاعدي [x] تنازلي"
+
+#: src/labels.h:58
+#, c-format
+msgid "[Active Panel: %1$s]"
+msgstr "[اللوحة النشطة: %1$s]"
+
+#: src/labels.h:59
+msgid "[q]uit GoAccess"
+msgstr "[q] الخروج من GoAccess"
+
+#: src/labels.h:60
+msgid "[?] Help [w] Compare [Enter] Exp. Panel"
+msgstr "[?] مساعدة [w] مقارنة [Enter] توسيع اللوحة"
+
+#: src/labels.h:61
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#: src/labels.h:62
+msgid "Dashboard - Overall Analyzed Requests"
+msgstr "لوحة المعلومات - إجمالي الطلبات المُحلَّلة"
+
+#: src/labels.h:63
+msgid "Overall Analyzed Requests"
+msgstr "إجمالي الطلبات المُحلَّلة"
+
+#: src/labels.h:65 src/labels.h:139
+msgid "Tx. Amount"
+msgstr "حجم النقل"
+
+#: src/labels.h:66
+msgid "Date/Time"
+msgstr "التاريخ/الوقت"
+
+#: src/labels.h:67
+msgid "Excl. ASN Hits"
+msgstr "زيارات ASN المستثناة"
+
+#: src/labels.h:68
+msgid "Excl. IP Hits"
+msgstr "زيارات IP المستثناة"
+
+#: src/labels.h:69
+msgid "Failed Requests"
+msgstr "الطلبات الفاشلة"
+
+#: src/labels.h:70
+msgid "Log Parsing Time"
+msgstr "مدة تحليل السجل"
+
+#: src/labels.h:71
+msgid "Log Size"
+msgstr "حجم السجل"
+
+#: src/labels.h:72
+msgid "Log Source"
+msgstr "مصدر السجل"
+
+#: src/labels.h:73 src/labels.h:241
+msgid "Referrers"
+msgstr "المُحيلون"
+
+#: src/labels.h:74
+msgid "Total Requests"
+msgstr "إجمالي الطلبات"
+
+#: src/labels.h:75
+msgid "Req/s"
+msgstr "طلب/ث"
+
+#: src/labels.h:76
+msgid "Static Files"
+msgstr "الملفات الثابتة"
+
+#: src/labels.h:77 src/labels.h:213
+msgid "Not Found"
+msgstr "غير موجود"
+
+#: src/labels.h:78 src/labels.h:167
+msgid "Requested URLs"
+msgstr "الروابط المطلوبة"
+
+#: src/labels.h:79
+msgid "Unique Visitors"
+msgstr "الزوار الفريدون"
+
+#: src/labels.h:80
+msgid "Valid Requests"
+msgstr "الطلبات الصالحة"
+
+#: src/labels.h:82 src/labels.h:174 src/labels.h:178
+msgid "Static Requests"
+msgstr "الطلبات الثابتة"
+
+#: src/labels.h:83
+msgid "HTTP 4xx/5xx"
+msgstr "HTTP 4xx/5xx"
+
+#: src/labels.h:84
+msgid ""
+"Requests returning HTTP 4xx or 5xx status codes, including 404s. Repeated "
+"requests count individually. See HTTP Status Codes for the breakdown."
+msgstr ""
+"الطلبات التي أعادت رموز الحالة HTTP 4xx أو 5xx، بما فيها 404. تُحتسب الطلبات "
+"المكررة كلٌّ على حدة. راجع رموز حالة HTTP للتفصيل."
+
+#: src/labels.h:87
+msgid "Traffic"
+msgstr "حركة المرور"
+
+#: src/labels.h:88
+msgid "Content & Errors"
+msgstr "المحتوى والأخطاء"
+
+#: src/labels.h:89
+msgid "Log"
+msgstr "السجل"
+
+#: src/labels.h:90
+msgid "LPT"
+msgstr "LPT"
+
+#: src/labels.h:91
+msgid "Bandwidth"
+msgstr "عرض النطاق"
+
+#: src/labels.h:92
+msgid "Report"
+msgstr "التقرير"
+
+#: src/labels.h:93
+msgid "Window"
+msgstr "النافذة"
+
+#: src/labels.h:94
+msgid "Change"
+msgstr "التغيّر"
+
+#: src/labels.h:95
+msgid "w next  W prev"
+msgstr "w التالي  W السابق"
+
+#: src/labels.h:96
+msgid "Report totals; use w/W to select a comparison."
+msgstr "إجماليات التقرير؛ استخدم w/W لاختيار مقارنة."
+
+#: src/labels.h:97
+msgid "Report totals; comparisons disabled (--compare-window=off)."
+msgstr "إجماليات التقرير؛ المقارنات معطّلة (--compare-window=off)."
+
+#: src/labels.h:98
+msgid "Insufficient comparison history; showing report totals."
+msgstr "سجل المقارنة غير كافٍ؛ تُعرض إجماليات التقرير."
+
+#: src/labels.h:99
+msgid "Off = report totals"
+msgstr "إيقاف = إجماليات التقرير"
+
+#: src/labels.h:100
+msgid "Completed days; latest log day excluded"
+msgstr "الأيام المكتملة؛ يُستثنى آخر يوم في السجل"
+
+#: src/labels.h:101
+msgid "Completed hours; latest log hour excluded"
+msgstr "الساعات المكتملة؛ تُستثنى آخر ساعة في السجل"
+
+#: src/labels.h:102
+msgid "zero/unchanged"
+msgstr "صفر/دون تغيير"
+
+#: src/labels.h:103
+msgid "- unavailable"
+msgstr "- غير متاح"
+
+#: src/labels.h:104
+msgid "n/a no baseline"
+msgstr "غير متاح، لا يوجد أساس للمقارنة"
+
+#: src/labels.h:105
+msgid "Enlarge terminal to see the overview tables."
+msgstr "كبّر نافذة الطرفية لرؤية جداول النظرة العامة."
+
+#: src/labels.h:108
+msgid "Compare"
+msgstr "مقارنة"
+
+#: src/labels.h:109
+msgid "n/a"
+msgstr "غير متاح"
+
+#: src/labels.h:110
+msgid "Off"
+msgstr "إيقاف"
+
+#: src/labels.h:111
+msgid "1 hour"
+msgstr "ساعة واحدة"
+
+#: src/labels.h:112
+msgid "6 hours"
+msgstr "6 ساعات"
+
+#: src/labels.h:113
+msgid "12 hours"
+msgstr "12 ساعة"
+
+#: src/labels.h:114
+msgid "3 days"
+msgstr "3 أيام"
+
+#: src/labels.h:115
+msgid "1 day"
+msgstr "يوم واحد"
+
+#: src/labels.h:116
+msgid "7 days"
+msgstr "7 أيام"
+
+#: src/labels.h:117
+msgid "14 days"
+msgstr "14 يومًا"
+
+#: src/labels.h:118
+msgid "30 days"
+msgstr "30 يومًا"
+
+#: src/labels.h:119
+msgid "Insufficient history"
+msgstr "السجل غير كافٍ"
+
+#: src/labels.h:120
+msgid "No previous activity"
+msgstr "لا يوجد نشاط سابق"
+
+#: src/labels.h:121
+msgid "Selected period"
+msgstr "الفترة المحددة"
+
+#: src/labels.h:122
+msgid "Previous period"
+msgstr "الفترة السابقة"
+
+#: src/labels.h:123
+msgid "vs"
+msgstr "مقابل"
+
+#: src/labels.h:124
+msgid ""
+"Compares completed log hours or days. The command-line limit controls the "
+"available windows and retained history. Both periods need complete history."
+msgstr ""
+"يقارن ساعات أو أيام السجل المكتملة. يحدد قيد سطر الأوامر النوافذ المتاحة "
+"والسجل المحفوظ. تحتاج كلتا الفترتين إلى سجل كامل."
+
+#: src/labels.h:125
+msgid ""
+"Counts each IP and user-agent once within the whole period, independently of "
+"date specificity."
+msgstr ""
+"يحتسب كل عنوان IP ووكيل مستخدم مرة واحدة خلال الفترة كاملةً، بغض النظر عن دقة"
+" التاريخ."
+
+#: src/labels.h:126
+msgid "Activity over each period: solid = selected; dashed = previous"
+msgstr "النشاط في كل فترة: الخط المتصل = المحددة؛ الخط المتقطع = السابقة"
+
+#: src/labels.h:127
+msgid ""
+"Hover or tap to inspect samples. When focused, use Left and Right arrows; "
+"Escape closes the tooltip."
+msgstr ""
+"مرّر المؤشر أو انقر لفحص العينات. عند التركيز، استخدم السهمين الأيمن والأيسر؛"
+" ويُغلق مفتاح Escape التلميح."
+
+#: src/labels.h:128
+msgid "Counts each distinct entry once within the whole period."
+msgstr "يحتسب كل إدخال مميز مرة واحدة خلال الفترة كاملةً."
+
+#: src/labels.h:129
+msgid ""
+"Distinct entries per sample: solid = selected; dashed = previous. Sample "
+"counts can sum to more than the period total."
+msgstr ""
+"الإدخالات المميزة لكل عينة: الخط المتصل = المحددة؛ الخط المتقطع = السابقة. قد"
+" يتجاوز مجموع أعداد العينات إجمالي الفترة."
+
+#: src/labels.h:130
+msgid ""
+"Total Requests includes parsing failures and excluded records without "
+"retained timing information, so it has no time comparison."
+msgstr ""
+"يشمل إجمالي الطلبات حالات فشل التحليل والسجلات المستثناة التي لا تحتفظ "
+"بمعلومات التوقيت، لذا لا تتوفر له مقارنة زمنية."
+
+#: src/labels.h:131
+msgid ""
+"Parsing failures may not have usable timestamps, so Failed Requests has no "
+"time comparison."
+msgstr ""
+"قد لا تحتوي حالات فشل التحليل على طوابع زمنية صالحة للاستخدام، لذا لا تتوفر "
+"مقارنة زمنية للطلبات الفاشلة."
+
+#: src/labels.h:134
+msgid "Hits"
+msgstr "الزيارات"
+
+#: src/labels.h:135
+msgid "h%"
+msgstr "h%"
+
+#: src/labels.h:136 src/labels.h:164
+msgid "Visitors"
+msgstr "الزوار"
+
+#: src/labels.h:137
+msgid "Vis."
+msgstr "زوار"
+
+#: src/labels.h:138
+msgid "v%"
+msgstr "v%"
+
+#: src/labels.h:140
+msgid "tx%"
+msgstr "tx%"
+
+#: src/labels.h:141
+msgid "Avg. T.S."
+msgstr "متوسط الوقت"
+
+#: src/labels.h:142
+msgid "Cum. T.S."
+msgstr "الوقت التراكمي"
+
+#: src/labels.h:143
+msgid "Max. T.S."
+msgstr "أقصى وقت"
+
+#: src/labels.h:144
+msgid "Method"
+msgstr "الطريقة"
+
+#: src/labels.h:145
+msgid "Mtd"
+msgstr "طريقة"
+
+#: src/labels.h:146
+msgid "Protocol"
+msgstr "البروتوكول"
+
+#: src/labels.h:147
+msgid "Proto"
+msgstr "بروتوكول"
+
+#: src/labels.h:148
+msgid "City"
+msgstr "المدينة"
+
+#: src/labels.h:149 src/labels.h:258 src/labels.h:262
+msgid "ASN"
+msgstr "ASN"
+
+#: src/labels.h:150
+msgid "Country"
+msgstr "الدولة"
+
+#: src/labels.h:151
+msgid "Hostname"
+msgstr "اسم المضيف"
+
+#: src/labels.h:152
+msgid "Data"
+msgstr "البيانات"
+
+#: src/labels.h:154
+msgid "Hits/Visitors"
+msgstr "الزيارات/الزوار"
+
+#: src/labels.h:158
+msgid "Unique visitors per day"
+msgstr "الزوار الفريدون يوميًا"
+
+#: src/labels.h:160
+msgid "Unique visitors per day - Including spiders"
+msgstr "الزوار الفريدون يوميًا - بما فيهم برامج الزحف"
+
+#: src/labels.h:162
+msgid "Hits having the same IP, date and agent are a unique visit."
+msgstr "الزيارات التي لها عنوان IP والتاريخ والوكيل نفسه تُعدّ زيارة فريدة."
+
+#: src/labels.h:169
+msgid "Requests by URL"
+msgstr "الطلبات حسب الرابط"
+
+#: src/labels.h:171
+msgid "Requests"
+msgstr "الطلبات"
+
+#: src/labels.h:176
+msgid "Static requests by URL"
+msgstr "الطلبات الثابتة حسب الرابط"
+
+#: src/labels.h:181
+msgid "Time Distribution"
+msgstr "التوزيع الزمني"
+
+#: src/labels.h:183
+msgid "Requests by time of day"
+msgstr "الطلبات حسب وقت اليوم"
+
+#: src/labels.h:185
+msgid "Time"
+msgstr "الوقت"
+
+#: src/labels.h:188 src/labels.h:192
+msgid "Virtual Hosts"
+msgstr "المضيفون الافتراضيون"
+
+#: src/labels.h:190
+msgid "Requests by virtual host"
+msgstr "الطلبات حسب المضيف الافتراضي"
+
+#: src/labels.h:195
+msgid "Remote User (HTTP authentication)"
+msgstr "المستخدم البعيد (مصادقة HTTP)"
+
+#: src/labels.h:197
+msgid "Requests by authenticated user"
+msgstr "الطلبات حسب المستخدم المُصادَق عليه"
+
+#: src/labels.h:199
+msgid "Remote User"
+msgstr "المستخدم البعيد"
+
+#: src/labels.h:202
+msgid "The cache status of the object served"
+msgstr "حالة التخزين المؤقت للعنصر المُقدَّم"
+
+#: src/labels.h:204
+msgid "Requests by cache status"
+msgstr "الطلبات حسب حالة التخزين المؤقت"
+
+#: src/labels.h:206
+msgid "Cache Status"
+msgstr "حالة التخزين المؤقت"
+
+#: src/labels.h:209
+msgid "Not Found URLs (404s)"
+msgstr "الروابط غير الموجودة (404)"
+
+#: src/labels.h:211
+msgid "Requests for URLs not found (404s)"
+msgstr "طلبات الروابط غير الموجودة (404)"
+
+#: src/labels.h:216
+msgid "Visitor Hostnames and IPs"
+msgstr "أسماء مضيفي الزوار وعناوين IP"
+
+#: src/labels.h:218
+msgid "Requests by visitor hostname or IP address"
+msgstr "الطلبات حسب اسم مضيف الزائر أو عنوان IP"
+
+#: src/labels.h:220
+msgid "Hosts"
+msgstr "المضيفون"
+
+#: src/labels.h:223
+msgid "Operating Systems"
+msgstr "أنظمة التشغيل"
+
+#: src/labels.h:225
+msgid "Requests by operating system"
+msgstr "الطلبات حسب نظام التشغيل"
+
+#: src/labels.h:227
+msgid "OS"
+msgstr "النظام"
+
+#: src/labels.h:230 src/labels.h:234
+msgid "Browsers"
+msgstr "المتصفحات"
+
+#: src/labels.h:232
+msgid "Requests by browser"
+msgstr "الطلبات حسب المتصفح"
+
+#: src/labels.h:237
+msgid "Referrer URLs"
+msgstr "روابط الإحالة"
+
+#: src/labels.h:239
+msgid "Requests by referrer URL"
+msgstr "الطلبات حسب رابط الإحالة"
+
+#: src/labels.h:244 src/labels.h:248
+msgid "Referring Sites"
+msgstr "المواقع المُحيلة"
+
+#: src/labels.h:246
+msgid "Requests by referring site"
+msgstr "الطلبات حسب الموقع المُحيل"
+
+#: src/labels.h:251 src/labels.h:255
+msgid "Geo Location"
+msgstr "الموقع الجغرافي"
+
+#: src/labels.h:253
+msgid "Requests by geographic location"
+msgstr "الطلبات حسب الموقع الجغرافي"
+
+#: src/labels.h:260
+msgid "Autonomous System Numbers/Organizations (ASNs)"
+msgstr "أرقام الأنظمة المستقلة/المؤسسات (ASN)"
+
+#: src/labels.h:265
+msgid "HTTP Status Codes"
+msgstr "رموز حالة HTTP"
+
+#: src/labels.h:267
+msgid "Requests by HTTP status code"
+msgstr "الطلبات حسب رمز حالة HTTP"
+
+#: src/labels.h:269
+msgid "Status Codes"
+msgstr "رموز الحالة"
+
+#: src/labels.h:272 src/labels.h:276
+msgid "MIME Types"
+msgstr "أنواع MIME"
+
+#: src/labels.h:274
+msgid "Requests by media type"
+msgstr "الطلبات حسب نوع الوسائط"
+
+#: src/labels.h:279
+msgid "Encryption settings"
+msgstr "إعدادات التشفير"
+
+#: src/labels.h:281
+msgid "TLS version, cipher suite, and key exchange group"
+msgstr "إصدار TLS ومجموعة التشفير ومجموعة تبادل المفاتيح"
+
+#: src/labels.h:283
+msgid "TLS Settings"
+msgstr "إعدادات TLS"
+
+#: src/labels.h:286 src/labels.h:290
+msgid "UTM Campaigns"
+msgstr "حملات UTM"
+
+#: src/labels.h:288
+msgid ""
+"Medium > Source > Campaign > Content > Term with optional campaign attributes"
+msgstr "الوسيط > المصدر > الحملة > المحتوى > المصطلح مع سمات اختيارية للحملة"
+
+#: src/labels.h:293
+msgid "(utm_medium not set)"
+msgstr "(utm_medium غير مضبوط)"
+
+#: src/labels.h:295
+msgid "(utm_source not set)"
+msgstr "(utm_source غير مضبوط)"
+
+#: src/labels.h:297
+msgid "(utm_campaign not set)"
+msgstr "(utm_campaign غير مضبوط)"
+
+#: src/labels.h:299
+msgid "(utm_content not set)"
+msgstr "(utm_content غير مضبوط)"
+
+#: src/labels.h:301
+msgid "(utm_term not set)"
+msgstr "(utm_term غير مضبوط)"
+
+#: src/labels.h:304 src/labels.h:308
+msgid "IP Version"
+msgstr "إصدار IP"
+
+#: src/labels.h:306
+msgid "Client address family from the access log"
+msgstr "عائلة عنوان العميل من سجل الوصول"
+
+#: src/labels.h:312
+msgid "[ ] case sensitive"
+msgstr "[ ] حساس لحالة الأحرف"
+
+#: src/labels.h:314
+msgid "[x] case sensitive"
+msgstr "[x] حساس لحالة الأحرف"
+
+#: src/labels.h:316
+msgid "Regex allowed - ^g to cancel - TAB switch case"
+msgstr "التعبيرات النمطية مسموحة - ^g للإلغاء - TAB لتبديل حالة الأحرف"
+
+#: src/labels.h:318
+msgid "Find pattern in all views"
+msgstr "البحث عن نمط في كل العروض"
+
+#: src/labels.h:322
+msgid "Log Format Configuration"
+msgstr "إعداد تنسيق السجل"
+
+#: src/labels.h:324
+msgid "[SPACE] to toggle - [ENTER] to proceed - [q] to quit"
+msgstr "[SPACE] للتبديل - [ENTER] للمتابعة - [q] للخروج"
+
+#: src/labels.h:326
+msgid "Log Format - [c] to add/edit format"
+msgstr "تنسيق السجل - [c] لإضافة/تعديل التنسيق"
+
+#: src/labels.h:328
+msgid "Date Format - [d] to add/edit format"
+msgstr "تنسيق التاريخ - [d] لإضافة/تعديل التنسيق"
+
+#: src/labels.h:330
+msgid "Time Format - [t] to add/edit format"
+msgstr "تنسيق الوقت - [t] لإضافة/تعديل التنسيق"
+
+#: src/labels.h:332 src/labels.h:336
+msgid "[UP/DOWN] to scroll - [q] to close window"
+msgstr "[UP/DOWN] للتمرير - [q] لإغلاق النافذة"
+
+#: src/labels.h:338
+#, c-format
+msgid "User Agents for %1$s"
+msgstr "وكلاء المستخدم لـ %1$s"
+
+#: src/labels.h:342
+msgid "Scheme Configuration"
+msgstr "إعداد نظام الألوان"
+
+#: src/labels.h:344
+msgid "[ENTER] to use scheme - [q]uit"
+msgstr "[ENTER] لاستخدام نظام الألوان - [q] للخروج"
+
+#: src/labels.h:348
+msgid "Sort active module by"
+msgstr "ترتيب الوحدة النشطة حسب"
+
+#: src/labels.h:350
+msgid "[ENTER] select - [TAB] sort - [q]uit"
+msgstr "[ENTER] اختيار - [TAB] ترتيب - [q] خروج"
+
+#: src/labels.h:354
+msgid "GoAccess Quick Help"
+msgstr "مساعدة GoAccess السريعة"
+
+#: src/labels.h:356
+msgid "[UP/DOWN] to scroll - [q] to quit"
+msgstr "[UP/DOWN] للتمرير - [q] للخروج"
+
+#: src/labels.h:360
+msgid "Persistence Warning"
+msgstr "تحذير الحفظ الدائم"
+
+#: src/labels.h:362
+msgid ""
+"This database predates request-grouping metadata.\n"
+"--http-method and --http-protocol cannot be validated.\n"
+"Rebuild it if request rows are grouped unexpectedly."
+msgstr ""
+"قاعدة البيانات هذه أقدم من بيانات تجميع الطلبات الوصفية.\n"
+"لا يمكن التحقق من --http-method و--http-protocol.\n"
+"أعد بناءها إذا جُمّعت صفوف الطلبات بشكل غير متوقع."
+
+#: src/labels.h:368
+msgid "In-Memory with On-Disk Persistent Storage."
+msgstr "تخزين في الذاكرة مع حفظ دائم على القرص."
+
+#: src/labels.h:372
+msgid "Format Errors - Verify your log/date/time format"
+msgstr "أخطاء التنسيق - تحقق من تنسيق السجل/التاريخ/الوقت"
+
+#: src/labels.h:374
+msgid "Use --invalid-requests option to store such lines in a file."
+msgstr "استخدم الخيار --invalid-requests لحفظ هذه الأسطر في ملف."
+
+#: src/labels.h:376
+msgid "No date format was found on your conf file."
+msgstr "لم يُعثر على تنسيق تاريخ في ملف الإعداد."
+
+#: src/labels.h:378
+msgid "No log format was found on your conf file."
+msgstr "لم يُعثر على تنسيق سجل في ملف الإعداد."
+
+#: src/labels.h:380
+msgid "No time format was found on your conf file."
+msgstr "لم يُعثر على تنسيق وقت في ملف الإعداد."
+
+#: src/labels.h:382
+msgid "No default config file found."
+msgstr "لم يُعثر على ملف إعداد افتراضي."
+
+#: src/labels.h:384
+msgid "You may specify one with"
+msgstr "يمكنك تحديد واحد باستخدام"
+
+#: src/labels.h:386
+msgid "producing the following errors"
+msgstr "مما أدى إلى الأخطاء التالية"
+
+#: src/labels.h:388
+#, c-format
+msgid "Parsed %1$d lines"
+msgstr "عدد الأسطر المُحلَّلة: %1$d"
+
+#: src/labels.h:390
+msgid "Please report it by opening an issue on GitHub"
+msgstr "يرجى الإبلاغ عنه بفتح بلاغ (issue) على GitHub"
+
+#: src/labels.h:392
+msgid "Select a time format."
+msgstr "اختر تنسيق الوقت."
+
+#: src/labels.h:394
+msgid "Select a date format."
+msgstr "اختر تنسيق التاريخ."
+
+#: src/labels.h:396
+msgid "Select a log format."
+msgstr "اختر تنسيق السجل."
+
+#: src/labels.h:398
+#, c-format
+msgid "'%1$s' panel is disabled"
+msgstr "اللوحة '%1$s' معطّلة"
+
+#: src/labels.h:400
+msgid "No input data was provided nor was there data to restore."
+msgstr "لم تُقدَّم بيانات إدخال ولا توجد بيانات لاستعادتها."
+
+#: src/labels.h:402
+msgid "Unable to allocate memory for a log instance."
+msgstr "تعذّر تخصيص الذاكرة لنسخة السجل."
+
+#: src/labels.h:404
+msgid "Unable to find the given log."
+msgstr "تعذّر العثور على السجل المحدد."
+
+#: src/labels.h:408
+msgid "For more details visit"
+msgstr "لمزيد من التفاصيل زُر"
+
+#: src/labels.h:410
+msgid "Last Updated"
+msgstr "آخر تحديث"
+
+#: src/labels.h:412
+msgid "WebSocket server ready to accept new client connections"
+msgstr "خادم WebSocket جاهز لاستقبال اتصالات العملاء الجديدة"
+
+#: src/labels.h:415
+msgid "The following options can also be supplied to the command"
+msgstr "يمكن أيضًا تمرير الخيارات التالية إلى الأمر"
+
+#: src/labels.h:417
+msgid "Examples can be found by running"
+msgstr "يمكن العثور على أمثلة بتشغيل"
+
+#: src/labels.h:420
+msgid "Server Statistics"
+msgstr "إحصاءات الخادم"
+
+#: src/labels.h:422
+msgid "Theme"
+msgstr "السمة"
+
+#: src/labels.h:424
+msgid "Dark Gray"
+msgstr "رمادي داكن"
+
+#: src/labels.h:426
+msgid "Bright"
+msgstr "فاتح"
+
+#: src/labels.h:428
+msgid "Dark Blue"
+msgstr "أزرق داكن"
+
+#: src/labels.h:430
+msgid "Dark Purple"
+msgstr "بنفسجي داكن"
+
+#: src/labels.h:432
+msgid "Panels"
+msgstr "اللوحات"
+
+#: src/labels.h:434
+msgid "Items per Page"
+msgstr "العناصر في كل صفحة"
+
+#: src/labels.h:436
+msgid "Tables"
+msgstr "الجداول"
+
+#: src/labels.h:438
+msgid "Display Tables"
+msgstr "عرض الجداول"
+
+#: src/labels.h:440
+msgid "Auto-Hide on Small Devices"
+msgstr "الإخفاء التلقائي على الأجهزة الصغيرة"
+
+#: src/labels.h:442
+msgid "Automatically hide tables on small screen devices"
+msgstr "إخفاء الجداول تلقائيًا على الأجهزة ذات الشاشات الصغيرة"
+
+#: src/labels.h:444
+msgid "Toggle Panel"
+msgstr "إظهار/إخفاء اللوحة"
+
+#: src/labels.h:446
+msgid "Layout"
+msgstr "التخطيط"
+
+#: src/labels.h:448
+msgid "Horizontal"
+msgstr "أفقي"
+
+#: src/labels.h:450
+msgid "Vertical"
+msgstr "عمودي"
+
+#: src/labels.h:452
+msgid "WideScreen"
+msgstr "شاشة عريضة"
+
+#: src/labels.h:454
+msgid "File Options"
+msgstr "خيارات الملف"
+
+#: src/labels.h:456
+msgid "Export as JSON"
+msgstr "تصدير بصيغة JSON"
+
+#: src/labels.h:458
+msgid "Panel Options"
+msgstr "خيارات اللوحة"
+
+#: src/labels.h:460
+msgid "Previous"
+msgstr "السابق"
+
+#: src/labels.h:462
+msgid "Next"
+msgstr "التالي"
+
+#: src/labels.h:464
+msgid "First"
+msgstr "الأول"
+
+#: src/labels.h:466
+msgid "Last"
+msgstr "الأخير"
+
+#: src/labels.h:468
+msgid "Chart Options"
+msgstr "خيارات المخطط"
+
+#: src/labels.h:470
+msgid "Chart"
+msgstr "المخطط"
+
+#: src/labels.h:472
+msgid "Type"
+msgstr "النوع"
+
+#: src/labels.h:474
+msgid "Area Spline"
+msgstr "منحنى مساحي"
+
+#: src/labels.h:476
+msgid "Bar"
+msgstr "أعمدة"
+
+#: src/labels.h:478
+msgid "World Map"
+msgstr "خريطة العالم"
+
+#: src/labels.h:480
+msgid "Azimuthal/Globe"
+msgstr "سمتي/كرة أرضية"
+
+#: src/labels.h:482
+msgid "Plot Metric"
+msgstr "المقياس المعروض"
+
+#: src/labels.h:484
+msgid "Table Columns"
+msgstr "أعمدة الجدول"
+
+#: src/labels.h:488
+msgid "0xx Unofficial Codes"
+msgstr "0xx رموز غير رسمية"
+
+#: src/labels.h:490
+msgid "1xx Informational"
+msgstr "1xx معلوماتية"
+
+#: src/labels.h:492
+msgid "2xx Success"
+msgstr "2xx نجاح"
+
+#: src/labels.h:494
+msgid "3xx Redirection"
+msgstr "3xx إعادة توجيه"
+
+#: src/labels.h:496
+msgid "4xx Client Errors"
+msgstr "4xx أخطاء العميل"
+
+#: src/labels.h:498
+msgid "5xx Server Errors"
+msgstr "5xx أخطاء الخادم"
+
+#: src/labels.h:501
+msgid "0 - Caddy: Unhandled - No configured routes"
+msgstr "0 - Caddy: غير مُعالَج - لا توجد مسارات مُعدّة"
+
+#: src/labels.h:503
+msgid "100 - Continue: Server received the initial part of the request"
+msgstr "100 - Continue: استلم الخادم الجزء الأول من الطلب"
+
+#: src/labels.h:505
+msgid "101 - Switching Protocols: Client asked to switch protocols"
+msgstr "101 - Switching Protocols: طلب العميل تبديل البروتوكول"
+
+#: src/labels.h:507
+msgid "200 - OK: The request sent by the client was successful"
+msgstr "200 - OK: نجح الطلب المرسل من العميل"
+
+#: src/labels.h:509
+msgid "201 - Created: The request has been fulfilled and created"
+msgstr "201 - Created: تمت تلبية الطلب وأُنشئ المورد"
+
+#: src/labels.h:511
+msgid "202 - Accepted: The request has been accepted for processing"
+msgstr "202 - Accepted: قُبل الطلب للمعالجة"
+
+#: src/labels.h:513
+msgid "203 - Non-authoritative Information: Response from a third party"
+msgstr "203 - Non-authoritative Information: استجابة من طرف ثالث"
+
+#: src/labels.h:515
+msgid "204 - No Content: Request did not return any content"
+msgstr "204 - No Content: لم يُعِد الطلب أي محتوى"
+
+#: src/labels.h:517
+msgid "205 - Reset Content: Server asked the client to reset the document"
+msgstr "205 - Reset Content: طلب الخادم من العميل إعادة تعيين المستند"
+
+#: src/labels.h:519
+msgid "206 - Partial Content: The partial GET has been successful"
+msgstr "206 - Partial Content: نجح طلب GET الجزئي"
+
+#: src/labels.h:521
+msgid "207 - Multi-Status: WebDAV; RFC 4918"
+msgstr "207 - Multi-Status: WebDAV؛ RFC 4918"
+
+#: src/labels.h:523
+msgid "208 - Already Reported: WebDAV; RFC 5842"
+msgstr "208 - Already Reported: WebDAV؛ RFC 5842"
+
+#: src/labels.h:525
+msgid "218 - This is fine: Apache servers. A catch-all error condition"
+msgstr "218 - This is fine: خوادم Apache. حالة خطأ عامة شاملة"
+
+#: src/labels.h:527
+msgid "300 - Multiple Choices: Multiple options for the resource"
+msgstr "300 - Multiple Choices: خيارات متعددة للمورد"
+
+#: src/labels.h:529
+msgid "301 - Moved Permanently: Resource has permanently moved"
+msgstr "301 - Moved Permanently: نُقل المورد نهائيًا"
+
+#: src/labels.h:531
+msgid "302 - Moved Temporarily (redirect)"
+msgstr "302 - Moved Temporarily (إعادة توجيه)"
+
+#: src/labels.h:533
+msgid "303 - See Other Document: The response is at a different URI"
+msgstr "303 - See Other Document: الاستجابة موجودة في رابط URI آخر"
+
+#: src/labels.h:535
+msgid "304 - Not Modified: Resource has not been modified"
+msgstr "304 - Not Modified: لم يُعدَّل المورد"
+
+#: src/labels.h:537
+msgid "305 - Use Proxy: Can only be accessed through the proxy"
+msgstr "305 - Use Proxy: لا يمكن الوصول إليه إلا عبر الوكيل"
+
+#: src/labels.h:539
+msgid "307 - Temporary Redirect: Resource temporarily moved"
+msgstr "307 - Temporary Redirect: نُقل المورد مؤقتًا"
+
+#: src/labels.h:541
+msgid "308 - Permanent Redirect"
+msgstr "308 - Permanent Redirect"
+
+#: src/labels.h:543
+msgid "400 - Bad Request: The syntax of the request is invalid"
+msgstr "400 - Bad Request: صيغة الطلب غير صالحة"
+
+#: src/labels.h:545
+msgid "401 - Unauthorized: Request needs user authentication"
+msgstr "401 - Unauthorized: يتطلب الطلب مصادقة المستخدم"
+
+#: src/labels.h:547
+msgid "402 - Payment Required"
+msgstr "402 - Payment Required"
+
+#: src/labels.h:549
+msgid "403 - Forbidden: Server is refusing to respond to it"
+msgstr "403 - Forbidden: يرفض الخادم الاستجابة له"
+
+#: src/labels.h:551
+msgid "404 - Not Found: Requested resource could not be found"
+msgstr "404 - Not Found: تعذّر العثور على المورد المطلوب"
+
+#: src/labels.h:553
+msgid "405 - Method Not Allowed: Request method not supported"
+msgstr "405 - Method Not Allowed: طريقة الطلب غير مدعومة"
+
+#: src/labels.h:555
+msgid "406 - Not Acceptable"
+msgstr "406 - Not Acceptable"
+
+#: src/labels.h:557
+msgid "407 - Proxy Authentication Required"
+msgstr "407 - Proxy Authentication Required"
+
+#: src/labels.h:559
+msgid "408 - Request Timeout: Server timed out waiting for the request"
+msgstr "408 - Request Timeout: انتهت مهلة الخادم في انتظار الطلب"
+
+#: src/labels.h:561
+msgid "409 - Conflict: Conflict in the request"
+msgstr "409 - Conflict: تعارض في الطلب"
+
+#: src/labels.h:563
+msgid "410 - Gone: Resource requested is no longer available"
+msgstr "410 - Gone: المورد المطلوب لم يعد متاحًا"
+
+#: src/labels.h:565
+msgid "411 - Length Required: Invalid Content-Length"
+msgstr "411 - Length Required: قيمة Content-Length غير صالحة"
+
+#: src/labels.h:567
+msgid "412 - Precondition Failed: Server does not meet preconditions"
+msgstr "412 - Precondition Failed: لا يستوفي الخادم الشروط المسبقة"
+
+#: src/labels.h:569
+msgid "413 - Payload Too Large"
+msgstr "413 - Payload Too Large"
+
+#: src/labels.h:571
+msgid "414 - Request-URI Too Long"
+msgstr "414 - Request-URI Too Long"
+
+#: src/labels.h:573
+msgid "415 - Unsupported Media Type: Media type is not supported"
+msgstr "415 - Unsupported Media Type: نوع الوسائط غير مدعوم"
+
+#: src/labels.h:575
+msgid "416 - Requested Range Not Satisfiable: Cannot supply that portion"
+msgstr "416 - Requested Range Not Satisfiable: لا يمكن توفير هذا الجزء"
+
+#: src/labels.h:577
+msgid "417 - Expectation Failed"
+msgstr "417 - Expectation Failed"
+
+#: src/labels.h:579
+msgid "418 - I'm a teapot"
+msgstr "418 - I'm a teapot"
+
+#: src/labels.h:581
+msgid "419 - Page Expired: Laravel Framework when a CSRF Token is missing"
+msgstr "419 - Page Expired: إطار Laravel عند فقدان رمز CSRF"
+
+#: src/labels.h:583
+msgid "420 - Method Failure: Spring Framework when a method has failed"
+msgstr "420 - Method Failure: إطار Spring عند فشل طريقة"
+
+#: src/labels.h:585
+msgid "421 - Misdirected Request"
+msgstr "421 - Misdirected Request"
+
+#: src/labels.h:587
+msgid "422 - Unprocessable Entity due to semantic errors: WebDAV"
+msgstr "422 - Unprocessable Entity بسبب أخطاء دلالية: WebDAV"
+
+#: src/labels.h:589
+msgid "423 - The resource that is being accessed is locked"
+msgstr "423 - المورد الذي يجري الوصول إليه مقفل"
+
+#: src/labels.h:591
+msgid "424 - Failed Dependency: WebDAV"
+msgstr "424 - Failed Dependency: WebDAV"
+
+#: src/labels.h:593
+msgid "426 - Upgrade Required: Client should switch to a different protocol"
+msgstr "426 - Upgrade Required: يجب أن ينتقل العميل إلى بروتوكول آخر"
+
+#: src/labels.h:595
+msgid "428 - Precondition Required"
+msgstr "428 - Precondition Required"
+
+#: src/labels.h:597
+msgid "429 - Too Many Requests: The user has sent too many requests"
+msgstr "429 - Too Many Requests: أرسل المستخدم طلبات كثيرة جدًا"
+
+#: src/labels.h:599
+msgid ""
+"430 - Request Header Fields Too Large: Too many URLs are requested within a "
+"certain time frame"
+msgstr ""
+"430 - Request Header Fields Too Large: طُلبت روابط كثيرة جدًا خلال إطار زمني "
+"معين"
+
+#: src/labels.h:601
+msgid "431 - Request Header Fields Too Large"
+msgstr "431 - Request Header Fields Too Large"
+
+#: src/labels.h:603
+msgid "440 - Login Time-out: The client's session has expired"
+msgstr "440 - Login Time-out: انتهت صلاحية جلسة العميل"
+
+#: src/labels.h:605
+msgid "449 - Retry With: The server cannot honour the request"
+msgstr "449 - Retry With: لا يستطيع الخادم تلبية الطلب"
+
+#: src/labels.h:607
+msgid ""
+"450 - Blocked by Windows Parental Controls: The Microsoft extension code "
+"indicated"
+msgstr ""
+"450 - Blocked by Windows Parental Controls: رمز الامتداد الذي أشارت إليه "
+"Microsoft"
+
+#: src/labels.h:609
+msgid "451 - Unavailable For Legal Reasons"
+msgstr "451 - Unavailable For Legal Reasons"
+
+#: src/labels.h:611
+msgid "444 - (Nginx) Connection closed without sending any headers"
+msgstr "444 - (Nginx) أُغلق الاتصال دون إرسال أي ترويسات"
+
+#: src/labels.h:613
+msgid "460 - AWS Elastic Load Balancing: Client closed the connection "
+msgstr "460 - AWS Elastic Load Balancing: أغلق العميل الاتصال "
+
+#: src/labels.h:615
+msgid ""
+"463 - AWS Elastic Load Balancing: The load balancer received more than 30 IP "
+"addresses"
+msgstr ""
+"463 - AWS Elastic Load Balancing: استلم موزّع الأحمال أكثر من 30 عنوان IP"
+
+#: src/labels.h:617
+msgid "464 - AWS Elastic Load Balancing: Incompatible protocol versions"
+msgstr "464 - AWS Elastic Load Balancing: إصدارات بروتوكول غير متوافقة"
+
+#: src/labels.h:619
+msgid "494 - (Nginx) Request Header Too Large"
+msgstr "494 - (Nginx) ترويسة الطلب كبيرة جدًا"
+
+#: src/labels.h:621
+msgid "495 - (Nginx) SSL client certificate error"
+msgstr "495 - (Nginx) خطأ في شهادة SSL للعميل"
+
+#: src/labels.h:623
+msgid "496 - (Nginx) Client didn't provide certificate"
+msgstr "496 - (Nginx) لم يقدّم العميل شهادة"
+
+#: src/labels.h:625
+msgid "497 - (Nginx) HTTP request sent to HTTPS port"
+msgstr "497 - (Nginx) أُرسل طلب HTTP إلى منفذ HTTPS"
+
+#: src/labels.h:627
+msgid "498 - Invalid Token: an expired or otherwise invalid token"
+msgstr "498 - Invalid Token: رمز منتهي الصلاحية أو غير صالح لسبب آخر"
+
+#: src/labels.h:629
+msgid "499 - (Nginx) Connection closed by client while processing request"
+msgstr "499 - (Nginx) أغلق العميل الاتصال أثناء معالجة الطلب"
+
+#: src/labels.h:631
+msgid "500 - Internal Server Error"
+msgstr "500 - Internal Server Error"
+
+#: src/labels.h:633
+msgid "501 - Not Implemented"
+msgstr "501 - Not Implemented"
+
+#: src/labels.h:635
+msgid "502 - Bad Gateway: Received an invalid response from the upstream"
+msgstr "502 - Bad Gateway: وصلت استجابة غير صالحة من الخادم الأعلى"
+
+#: src/labels.h:637
+msgid "503 - Service Unavailable: The server is currently unavailable"
+msgstr "503 - Service Unavailable: الخادم غير متاح حاليًا"
+
+#: src/labels.h:639
+msgid "504 - Gateway Timeout: The upstream server failed to send request"
+msgstr "504 - Gateway Timeout: فشل الخادم الأعلى في إرسال الطلب"
+
+#: src/labels.h:641
+msgid "505 - HTTP Version Not Supported"
+msgstr "505 - HTTP Version Not Supported"
+
+#: src/labels.h:643
+msgid "509 - Bandwidth Limit Exceeded: The server has exceeded the bandwidth"
+msgstr "509 - Bandwidth Limit Exceeded: تجاوز الخادم حد عرض النطاق"
+
+#: src/labels.h:645
+msgid "520 - CloudFlare - Web server is returning an unknown error"
+msgstr "520 - CloudFlare - يعيد خادم الويب خطأً غير معروف"
+
+#: src/labels.h:647
+msgid "521 - CloudFlare - Web server is down"
+msgstr "521 - CloudFlare - خادم الويب متوقف"
+
+#: src/labels.h:649
+msgid "522 - CloudFlare - Connection timed out"
+msgstr "522 - CloudFlare - انتهت مهلة الاتصال"
+
+#: src/labels.h:651
+msgid "523 - CloudFlare - Origin is unreachable"
+msgstr "523 - CloudFlare - لا يمكن الوصول إلى الخادم الأصلي"
+
+#: src/labels.h:653
+msgid "524 - CloudFlare - A timeout occurred"
+msgstr "524 - CloudFlare - انتهت المهلة"
+
+#: src/labels.h:655
+msgid ""
+"525 - SSL Handshake Failed: Cloudflare could not negotiate a SSL/TLS "
+"handshake"
+msgstr "525 - SSL Handshake Failed: تعذّر على Cloudflare إتمام مصافحة SSL/TLS"
+
+#: src/labels.h:657
+msgid ""
+"526 - Invalid SSL Certificate: Cloudflare could not validate the SSL "
+"certificate"
+msgstr ""
+"526 - Invalid SSL Certificate: تعذّر على Cloudflare التحقق من شهادة SSL"
+
+#: src/labels.h:659
+msgid "527 - Railgun Error: An interrupted connection"
+msgstr "527 - Railgun Error: انقطع الاتصال"
+
+#: src/labels.h:661
+msgid "529 - Site is overloaded: A site can not process the request"
+msgstr "529 - Site is overloaded: لا يستطيع الموقع معالجة الطلب"
+
+#: src/labels.h:663
+msgid "530 - Site is frozen: A site has been frozen due to inactivity"
+msgstr "530 - Site is frozen: جُمّد الموقع بسبب عدم النشاط"
+
+#: src/labels.h:665
+msgid ""
+"540 - Temporarily Disabled: The requested endpoint has been temporarily "
+"disabled"
+msgstr "540 - Temporarily Disabled: عُطّلت نقطة النهاية المطلوبة مؤقتًا"
+
+#: src/labels.h:667
+msgid "561 - Unauthorized: An error around authentication"
+msgstr "561 - Unauthorized: خطأ متعلق بالمصادقة"
+
+#: src/labels.h:669
+msgid ""
+"598 - Network read timeout error: some HTTP proxies to signal a network read "
+"timeout"
+msgstr ""
+"598 - Network read timeout error: تستخدمه بعض وكلاء HTTP للإشارة إلى انتهاء "
+"مهلة القراءة من الشبكة"
+
+#: src/labels.h:671
+msgid "599 - Network Connect Timeout Error: An error used by some HTTP proxies"
+msgstr "599 - Network Connect Timeout Error: خطأ تستخدمه بعض وكلاء HTTP"
+
+#: src/labels.h:673
+msgid "783 - Unexpected Token: The request includes a JSON syntax error"
+msgstr "783 - Unexpected Token: يحتوي الطلب على خطأ في صيغة JSON"
+
+#: src/labels.h:677
+msgid "Menu"
+msgstr "القائمة"
+
+#: src/labels.h:679
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: src/labels.h:681
+msgid "WebSocket Status: Connected"
+msgstr "حالة WebSocket: متصل"
+
+#: src/labels.h:683
+msgid "WebSocket Status: Disconnected"
+msgstr "حالة WebSocket: غير متصل"
+
+#: src/labels.h:686
+msgid "Selected interval"
+msgstr "الفترة المحددة"
+
+#: src/labels.h:687
+msgid "Previous interval"
+msgstr "الفترة السابقة"
+
+#: src/labels.h:688
+msgid "In progress"
+msgstr "قيد التقدم"
+
+#: src/labels.h:689
+#, c-format
+msgid "Interval: %s"
+msgstr "الفترة: %s"
+
+#: src/labels.h:690
+msgid "Comparison totals and changes use completed periods."
+msgstr "إجماليات المقارنة والتغيرات تستخدم الفترات المكتملة."
+
+#: src/labels.h:691
+msgid ""
+"Charts also include the current hour, with the latest interval in progress."
+msgstr "تشمل المخططات أيضًا الساعة الحالية، مع آخر فترة قيد التقدم."
+
+#: src/labels.h:692
+msgid ""
+"Charts also include the current day, with the latest interval in progress."
+msgstr "تشمل المخططات أيضًا اليوم الحالي، مع آخر فترة قيد التقدم."
