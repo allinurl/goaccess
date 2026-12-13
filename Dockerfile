@@ -1,5 +1,5 @@
 # Build stage
-FROM alpine:3.20 AS builds
+FROM alpine:3.22 AS builds
 RUN apk add --no-cache \
     autoconf \
     automake \
@@ -23,7 +23,7 @@ RUN make -j$(nproc) && make DESTDIR=/dist install
 RUN ldd /dist/usr/bin/goaccess && echo "Dependencies checked"
 
 # Runtime stage
-FROM alpine:3.20
+FROM alpine:3.22
 RUN apk add --no-cache \
     gettext-libs \
     libmaxminddb \
