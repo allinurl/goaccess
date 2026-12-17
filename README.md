@@ -284,6 +284,10 @@ Serve `report.html` through your web server. The browser must be able to reach
 the WebSocket endpoint, directly on port 7890 or through a reverse proxy. Use
 `--ws-url` if its address differs from the report host.
 
+The real-time example publishes port 7890 without WebSocket authentication.
+Protecting `report.html` alone does not restrict that port. For private reports,
+see [Private reports](#private-reports).
+
 Image updates may follow the source release. Check the image version with
 `docker run --rm allinurl/goaccess --version`. See also the
 [Docker Compose instructions](./docker-compose/README.md).
@@ -466,6 +470,18 @@ The process of generating a real-time HTML report is very similar to the
 process of creating a static report. Only `--real-time-html` is needed to make
 it real-time.
 
+**Report access:** `--real-time-html` also starts a separate WebSocket listener
+on `0.0.0.0:7890` by default, without authentication or Origin restrictions.
+Clients that can reach it can read report data, even if your web server requires
+a login to view the HTML. Public live reports are supported; for a private
+report, protect both access paths as described [below](#private-reports).
+
+GoAccess prints a startup warning when a TCP listener binds beyond loopback
+without `--ws-auth`, including when `--origin` is set. It reports the bound
+address, not whether the endpoint is internet-accessible. The warning goes to
+standard error and, when configured, `--debug-file`; use `--debug-file` to retain
+it with `--daemonize`.
+
 The General panel displays Total Requests and live Req/s as separate cards
 in the Log group while following live logs.
 The request rate is sampled once per second from changes in Total Requests and
@@ -503,6 +519,23 @@ Generate a suitable random secret with `openssl rand -hex 32`, and replace
 any shorter secret before upgrading. See the
 [authentication options](https://goaccess.io/man#options) for local JWTs,
 external verification, and token refresh.
+
+#### Private reports ####
+
+Use `--ws-auth` to require a valid JWT before GoAccess sends report data over
+the WebSocket connection. This requires an OpenSSL-enabled build.
+`--origin=https://reports.example.com` restricts browser origins; it does not
+authenticate clients. `--addr=127.0.0.1` or `--addr=::1` limits TCP listening
+to loopback, but loopback binding alone does not protect against browser
+access to local services.
+
+Protect generated files too. Ordinary static reports and live reports without
+`--ws-auth` contain a report snapshot in the HTML, or in JavaScript when
+`--external-assets` is used. Anyone who obtains those files can read that
+snapshot without connecting to GoAccess. Local JWT mode omits the snapshot but
+embeds an access token, so its generated files also require protection. Keep
+private reports and their assets behind authentication and restrict access to
+copies and backups. Opening a static report locally does not start a server.
 
 ### Filtering ###
 

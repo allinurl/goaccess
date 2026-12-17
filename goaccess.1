@@ -675,12 +675,26 @@ still need your own HTTP server, place the generated report in it's document
 root dir and open the html file in your browser. The browser will then open
 another WebSocket-connection to the ws-server you may setup here,
 to keep the dashboard up-to-date.
+.P
+With \fB\-\-real-time-html\fR, the WebSocket listener defaults to
+\fB0.0.0.0:7890\fR without authentication or Origin restrictions. Public
+reports are supported. For private reports, protect both the HTML and the
+WebSocket endpoint: HTTP authentication on the HTML alone does not restrict
+access to the separate WebSocket port. See \fBPRIVATE REPORTS\fR below.
+.P
+A successful non-loopback TCP bind without \fB\-\-ws-auth\fR produces a startup
+warning, even if \fB\-\-origin\fR is configured. The warning identifies the
+bound address; it does not determine internet reachability or change access
+controls. It is written to standard error and to \fB\-\-debug-file\fR when
+configured. Daemon mode redirects standard error, so use \fB\-\-debug-file\fR
+to retain the warning with \fB\-\-daemonize\fR.
 .TP
 \fB\-\-addr=<addr>
 Specify IP address to bind the server to. Otherwise it binds to 0.0.0.0.
 .IP
-Usually there is no need to specify the address, unless you intentionally would
-like to bind the server to a different address within your server.
+Use 127.0.0.1 or ::1 to limit TCP listening to loopback.
+The address :: listens on all IPv6 interfaces and may also accept IPv4,
+depending on the operating system's dual-stack settings.
 .TP
 \fB\-\-unix-socket=<addr>
 Specify the UNIX-domain socket address to bind the server to. It is used
@@ -714,6 +728,8 @@ user can access the SSL certificates.
 .TP
 \fB\-\-origin=<url>
 Ensure clients send the specified origin header upon the WebSocket handshake.
+This restricts browser origins, but does not authenticate clients or replace
+access controls on a private report.
 .TP
 \fB\-\-pid-file=<path/goaccess.pid>
 Write the daemon PID to a file when used along the --daemonize option.
@@ -763,6 +779,10 @@ to fetch and verify JWTs from external endpoints.
 When this option is used, the HTML report will not bootstrap the initial parsed
 data. Instead, it will only display the report if authentication succeeds,
 ensuring secure access to real-time data.
+.IP
+Local JWT mode embeds an access token in the generated HTML or external
+JavaScript. Protect those files; anyone who obtains the token can use it until
+it expires, subject to the endpoint's other access controls.
 .IP
 The system processes this option as follows:
 .IP
@@ -1766,6 +1786,26 @@ If GoAccess is running behind a reverse proxy, set the WebSocket URL to include
 the proxy path and port, e.g.:
 .IP
 # goaccess access.log -o report.html --real-time-html --ws-url=goaccess.io:8080/ws
+
+.SS
+PRIVATE REPORTS
+.P
+Protect both generated files and the live WebSocket endpoint. Ordinary static
+reports and live reports without \fB\-\-ws-auth\fR include a snapshot of the
+report data in the HTML, or in JavaScript with \fB\-\-external-assets\fR.
+Anyone who obtains those files can read the snapshot without a live server.
+Opening a static report locally does not start a server. Protect copies and
+backups as well as the served report and its assets.
+.P
+Use \fB\-\-ws-auth\fR to require a valid JWT before GoAccess sends report data
+over the WebSocket connection. This requires an OpenSSL-enabled build.
+Local JWT mode embeds an access token in the generated HTML or external
+JavaScript, so those files also require protection.
+.P
+\fB\-\-origin\fR restricts browser origins; it does not authenticate clients.
+\fB\-\-addr=127.0.0.1\fR or \fB\-\-addr=::1\fR limits TCP listening to
+loopback, but loopback binding alone does not protect against browser access
+to local services.
 
 .SS
 WORKING WITH DATES

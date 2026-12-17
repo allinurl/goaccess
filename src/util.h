@@ -59,6 +59,7 @@
 
 /* *INDENT-OFF* */
 #include <stdint.h>
+#include <sys/socket.h>
 #include <sys/types.h>
 #include <time.h>
 
@@ -100,6 +101,7 @@ int ignore_referer (const char *host);
 int intlen (uint64_t num);
 int invalid_ipaddr (const char *str, int *ipvx);
 int ip_in_range (const char *ip);
+int is_loopback_address (const struct sockaddr *addr);
 int is_valid_http_status (int code);
 int is_writable_path (const char *path);
 int ptr2int (char *ptr);

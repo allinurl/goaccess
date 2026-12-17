@@ -938,6 +938,33 @@ invalid_ipaddr (const char *str, int *ipvx) {
   return 1;
 }
 
+/* Check whether a socket address is IPv4, IPv6, or IPv4-mapped loopback.
+ *
+ * On a loopback address, non-zero is returned.
+ * On any other address or address family, 0 is returned. */
+int
+is_loopback_address (const struct sockaddr *addr) {
+  const struct sockaddr_in6 *ipv6 = NULL;
+  uint32_t ipv4 = 0;
+
+  if (addr->sa_family == AF_INET) {
+    ipv4 = ((const struct sockaddr_in *) addr)->sin_addr.s_addr;
+  } else if (addr->sa_family == AF_INET6) {
+    ipv6 = (const struct sockaddr_in6 *) addr;
+    if (IN6_IS_ADDR_LOOPBACK (&ipv6->sin6_addr))
+      return 1;
+    if (!IN6_IS_ADDR_V4MAPPED (&ipv6->sin6_addr))
+      return 0;
+
+    memcpy (&ipv4, ipv6->sin6_addr.s6_addr + sizeof (ipv6->sin6_addr) - sizeof (ipv4), sizeof (ipv4));
+  } else {
+    return 0;
+  }
+
+  /* The entire 127.0.0.0/8 range is loopback, including mapped IPv4 addresses. */
+  return (ntohl (ipv4) & IN_CLASSA_NET) == (INADDR_LOOPBACK & IN_CLASSA_NET);
+}
+
 /* Encode a data key and a unique visitor's key to a new uint64_t key. The
   * pair is ordered: x always occupies the high word, since (x,y) and (y,x)
   * are distinct pairs.

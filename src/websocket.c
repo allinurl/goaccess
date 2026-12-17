@@ -2971,6 +2971,44 @@ ws_socket (int *listener) {
     FATAL ("Unable to listen: %s.", strerror (errno));
 }
 
+/* Warn when a TCP listener beyond loopback has no built-in authentication. */
+static void
+ws_warn_unauthenticated_listener (int listener) {
+  static const char warning[] =
+    "Warning: WebSocket server listening on %s%s%s:%s without built-in authentication.\n"
+    "Clients allowed by your network/proxy and Origin settings can read the report.\n"
+    "Protect both the HTML report and the WebSocket endpoint for private reports.\n";
+  struct sockaddr_storage bound = { 0 };
+  struct sockaddr *addr = (struct sockaddr *) &bound;
+  socklen_t len = sizeof (bound);
+  char host[NI_MAXHOST] = { 0 }, port[NI_MAXSERV] = { 0 };
+  const char *host_open = "", *host_close = "";
+  int ret = 0;
+
+  if (wsconfig.auth_secret || wsconfig.unix_socket)
+    return;
+
+  if (getsockname (listener, addr, &len) == -1) {
+    LOG_DEBUG (("Unable to inspect WebSocket listener: %s.\n", strerror (errno)));
+    return;
+  }
+  if (is_loopback_address (addr))
+    return;
+
+  ret = getnameinfo (addr, len, host, sizeof (host), port, sizeof (port), NI_NUMERICHOST | NI_NUMERICSERV);
+  if (ret != 0) {
+    LOG_DEBUG (("Unable to format WebSocket listener: %s.\n", gai_strerror (ret)));
+    return;
+  }
+  if (addr->sa_family == AF_INET6) {
+    host_open = "[";
+    host_close = "]";
+  }
+
+  fprintf (stderr, warning, host_open, host, host_close, port);
+  LOG_DEBUG ((warning, host_open, host, host_close, port));
+}
+
 /* Start the websocket server and start to monitor multiple file
  * descriptors until we have something to read or write. */
 void
@@ -2995,6 +3033,7 @@ ws_start (WSServer *server) {
 #endif
 
   ws_socket (&listener);
+  ws_warn_unauthenticated_listener (listener);
   set_pollfd (listener, POLLIN);
 
   while (run) {

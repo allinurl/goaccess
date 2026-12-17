@@ -2,6 +2,12 @@
 
 Here are two docker-compose configurations for goaccess which
 combine a static site with a real-time report of goaccess.
+These examples expose live report data without authentication. For private
+reports, protect both the generated HTML/assets and the WebSocket endpoint;
+a login on the HTML route alone does not protect the WebSocket route or a
+separately published port. See the
+[private report guidance](../README.md#private-reports).
+
 The directories used are:
 
 - `configs` - for the nginx and goaccess configuration
