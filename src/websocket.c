@@ -2184,7 +2184,8 @@ ws_get_frm_payload (WSClient *client, WSServer *server) {
   readh = (*msg)->buflen; /* read from so far */
   need = (*frm)->payloadlen - readh; /* need to read */
   if (need > 0) {
-    if ((bytes = ws_read_payload (client, (*msg), (*msg)->payloadsz, need)) < 0)
+    /* Preserve the close status on EOF instead of treating it as a partial read. */
+    if ((bytes = ws_read_payload (client, (*msg), (*msg)->payloadsz, need)) < 1)
       return bytes;
     if (bytes != need)
       return ws_set_status (client, WS_READING, bytes);
