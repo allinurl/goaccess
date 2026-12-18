@@ -1812,15 +1812,15 @@ WORKING WITH DATES
 .P
 All requests from a specific date to end of file:
 .IP
-# sed -n '/05\/Dec\/2010/,$ p' access.log | goaccess -a -
+# sed -n '/05\e/Dec\e/2010/,$ p' access.log | goaccess -a -
 .P
 Using a relative date (one week ago):
 .IP
-# sed -n '/'$(date '+%d\/%b\/%Y' -d '1 week ago')'/,$ p' access.log | goaccess -a -
+# sed -n '/'$(date '+%d\e/%b\e/%Y' -d '1 week ago')'/,$ p' access.log | goaccess -a -
 .P
 Parse a specific date range:
 .IP
-# sed -n '/5\/Nov\/2010/,/5\/Dec\/2010/ p' access.log | goaccess -a -
+# sed -n '/5\e/Nov\e/2010/,/5\e/Dec\e/2010/ p' access.log | goaccess -a -
 .P
 Keep only the last 5 days of data:
 .IP
