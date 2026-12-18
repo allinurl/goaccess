@@ -1,14 +1,20 @@
+# Swedish translations for goaccess package.
+# Copyright (C) 2018-2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the goaccess package.
+# Anders Johansson <johansson@aljmedia.se>, 2018.
+# Claes Norin <info@infraverket.eu>, 2026.
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: goaccess 1.6\n"
+"Project-Id-Version: goaccess 1.13.1\n"
 "Report-Msgid-Bugs-To: hello@goaccess.io\n"
 "POT-Creation-Date: 2026-12-07 10:15-0600\n"
-"PO-Revision-Date: 2018-12-13 22:48-0600\n"
-"Last-Translator: Anders Johansson <johansson@aljmedia.se>\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-18 18:00+0100\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
@@ -18,7 +24,7 @@ msgstr "sv"
 
 #: src/labels.h:48
 msgid "Exp. Panel"
-msgstr "Exp. Panel"
+msgstr "Utvidga panel"
 
 #: src/labels.h:49
 msgid "Help"
@@ -47,32 +53,31 @@ msgstr "[Aktiv panel: %1$s]"
 
 #: src/labels.h:59
 msgid "[q]uit GoAccess"
-msgstr "[q]Avsluta GoAccess"
+msgstr "[q] Avsluta GoAccess"
 
 #: src/labels.h:60
-#, fuzzy
 msgid "[?] Help [w] Compare [Enter] Exp. Panel"
-msgstr "[?] Hjälp [Enter] Exp. Panel"
+msgstr "[?] Hjälp [w] Jämför [Enter] Utvidga panel"
 
 #: src/labels.h:61
 msgid "Dashboard"
-msgstr "Dashboard"
+msgstr "Översikt"
 
 #: src/labels.h:62
 msgid "Dashboard - Overall Analyzed Requests"
-msgstr "Dashboard - generellt analyserade förfrågningar"
+msgstr "Översikt - analyserade förfrågningar totalt"
 
 #: src/labels.h:63
 msgid "Overall Analyzed Requests"
-msgstr "Generellt Analyserade förfrågningar"
+msgstr "Analyserade förfrågningar totalt"
 
 #: src/labels.h:65 src/labels.h:139
 msgid "Tx. Amount"
-msgstr "Skickad mängd"
+msgstr "Överförd mängd"
 
 #: src/labels.h:66
 msgid "Date/Time"
-msgstr "Datum/Tid"
+msgstr "Datum/tid"
 
 #: src/labels.h:67
 msgid "Excl. ASN Hits"
@@ -88,7 +93,7 @@ msgstr "Misslyckade förfrågningar"
 
 #: src/labels.h:70
 msgid "Log Parsing Time"
-msgstr "Analystid av loggar"
+msgstr "Loggtolkningstid"
 
 #: src/labels.h:71
 msgid "Log Size"
@@ -104,11 +109,11 @@ msgstr "Hänvisningar"
 
 #: src/labels.h:74
 msgid "Total Requests"
-msgstr "Total antal förfrågningar"
+msgstr "Förfrågningar totalt"
 
 #: src/labels.h:75
 msgid "Req/s"
-msgstr ""
+msgstr "Förfr./s"
 
 #: src/labels.h:76
 msgid "Static Files"
@@ -119,9 +124,8 @@ msgid "Not Found"
 msgstr "Hittades inte"
 
 #: src/labels.h:78 src/labels.h:167
-#, fuzzy
 msgid "Requested URLs"
-msgstr "Begärda filer (URLer)"
+msgstr "Begärda URL:er"
 
 #: src/labels.h:79
 msgid "Unique Visitors"
@@ -129,7 +133,7 @@ msgstr "Unika besökare"
 
 #: src/labels.h:80
 msgid "Valid Requests"
-msgstr "Gilltiga förfrågningar"
+msgstr "Giltiga förfrågningar"
 
 #: src/labels.h:82 src/labels.h:174 src/labels.h:178
 msgid "Static Requests"
@@ -137,199 +141,212 @@ msgstr "Statiska förfrågningar"
 
 #: src/labels.h:83
 msgid "HTTP 4xx/5xx"
-msgstr ""
+msgstr "HTTP 4xx/5xx"
 
 #: src/labels.h:84
 msgid ""
 "Requests returning HTTP 4xx or 5xx status codes, including 404s. Repeated "
 "requests count individually. See HTTP Status Codes for the breakdown."
 msgstr ""
+"Förfrågningar som ger HTTP-statuskod 4xx eller 5xx, inklusive 404. Upprepade "
+"förfrågningar räknas var för sig. Se HTTP-statuskoder för fördelningen."
 
 #: src/labels.h:87
 msgid "Traffic"
-msgstr ""
+msgstr "Trafik"
 
 #: src/labels.h:88
-#, fuzzy
 msgid "Content & Errors"
-msgstr "4xx Klientel"
+msgstr "Innehåll och fel"
 
 #: src/labels.h:89
 msgid "Log"
-msgstr ""
+msgstr "Logg"
 
 #: src/labels.h:90
 msgid "LPT"
-msgstr ""
+msgstr "Tolkning"
 
 #: src/labels.h:91
 msgid "Bandwidth"
-msgstr ""
+msgstr "Bandbredd"
 
 #: src/labels.h:92
 msgid "Report"
-msgstr ""
+msgstr "Rapport"
 
 #: src/labels.h:93
 msgid "Window"
-msgstr ""
+msgstr "Period"
 
 #: src/labels.h:94
 msgid "Change"
-msgstr ""
+msgstr "Ändring"
 
 #: src/labels.h:95
 msgid "w next  W prev"
-msgstr ""
+msgstr "w nästa  W föreg."
 
 #: src/labels.h:96
 msgid "Report totals; use w/W to select a comparison."
-msgstr ""
+msgstr "Rapportsummor; använd w/W för att välja en jämförelse."
 
 #: src/labels.h:97
 msgid "Report totals; comparisons disabled (--compare-window=off)."
-msgstr ""
+msgstr "Rapportsummor; jämförelser inaktiverade (--compare-window=off)."
 
 #: src/labels.h:98
 msgid "Insufficient comparison history; showing report totals."
-msgstr ""
+msgstr "Otillräcklig jämförelsehistorik; visar rapportsummor."
 
 #: src/labels.h:99
 msgid "Off = report totals"
-msgstr ""
+msgstr "Av = rapportsummor"
 
 #: src/labels.h:100
 msgid "Completed days; latest log day excluded"
-msgstr ""
+msgstr "Avslutade dagar; senaste loggdagen undantagen"
 
 #: src/labels.h:101
 msgid "Completed hours; latest log hour excluded"
-msgstr ""
+msgstr "Avslutade timmar; senaste loggtimmen undantagen"
 
 #: src/labels.h:102
 msgid "zero/unchanged"
-msgstr ""
+msgstr "noll/oförändrat"
 
 #: src/labels.h:103
 msgid "- unavailable"
-msgstr ""
+msgstr "- otillgängligt"
 
 #: src/labels.h:104
 msgid "n/a no baseline"
-msgstr ""
+msgstr "e.t. inget utgångsvärde"
 
 #: src/labels.h:105
 msgid "Enlarge terminal to see the overview tables."
-msgstr ""
+msgstr "Förstora terminalen för att visa översiktstabellerna."
 
 #: src/labels.h:108
 msgid "Compare"
-msgstr ""
+msgstr "Jämför"
 
 #: src/labels.h:109
 msgid "n/a"
-msgstr ""
+msgstr "e.t."
 
 #: src/labels.h:110
 msgid "Off"
-msgstr ""
+msgstr "Av"
 
 #: src/labels.h:111
 msgid "1 hour"
-msgstr ""
+msgstr "1 timme"
 
 #: src/labels.h:112
 msgid "6 hours"
-msgstr ""
+msgstr "6 timmar"
 
 #: src/labels.h:113
 msgid "12 hours"
-msgstr ""
+msgstr "12 timmar"
 
 #: src/labels.h:114
 msgid "3 days"
-msgstr ""
+msgstr "3 dagar"
 
 #: src/labels.h:115
 msgid "1 day"
-msgstr ""
+msgstr "1 dag"
 
 #: src/labels.h:116
 msgid "7 days"
-msgstr ""
+msgstr "7 dagar"
 
 #: src/labels.h:117
 msgid "14 days"
-msgstr ""
+msgstr "14 dagar"
 
 #: src/labels.h:118
 msgid "30 days"
-msgstr ""
+msgstr "30 dagar"
 
 #: src/labels.h:119
 msgid "Insufficient history"
-msgstr ""
+msgstr "Otillräcklig historik"
 
 #: src/labels.h:120
 msgid "No previous activity"
-msgstr ""
+msgstr "Ingen tidigare aktivitet"
 
 #: src/labels.h:121
 msgid "Selected period"
-msgstr ""
+msgstr "Vald period"
 
 #: src/labels.h:122
-#, fuzzy
 msgid "Previous period"
-msgstr "Föregående"
+msgstr "Föregående period"
 
 #: src/labels.h:123
 msgid "vs"
-msgstr ""
+msgstr "mot"
 
 #: src/labels.h:124
 msgid ""
 "Compares completed log hours or days. The command-line limit controls the "
 "available windows and retained history. Both periods need complete history."
 msgstr ""
+"Jämför avslutade loggtimmar eller loggdagar. Kommandoradsgränsen styr "
+"tillgängliga tidsfönster och sparad historik. Båda perioderna kräver "
+"fullständig historik."
 
 #: src/labels.h:125
 msgid ""
 "Counts each IP and user-agent once within the whole period, independently of "
 "date specificity."
 msgstr ""
+"Räknar varje IP-adress och användaragent en gång under hela perioden, "
+"oberoende av datumupplösning."
 
 #: src/labels.h:126
 msgid "Activity over each period: solid = selected; dashed = previous"
-msgstr ""
+msgstr "Aktivitet per period: heldragen = vald; streckad = föregående"
 
 #: src/labels.h:127
 msgid ""
 "Hover or tap to inspect samples. When focused, use Left and Right arrows; "
 "Escape closes the tooltip."
 msgstr ""
+"Håll pekaren över eller tryck för att granska mätpunkter. Använd vänster- "
+"och högerpil vid fokus; Escape stänger verktygstipset."
 
 #: src/labels.h:128
 msgid "Counts each distinct entry once within the whole period."
-msgstr ""
+msgstr "Räknar varje unik post en gång under hela perioden."
 
 #: src/labels.h:129
 msgid ""
 "Distinct entries per sample: solid = selected; dashed = previous. Sample "
 "counts can sum to more than the period total."
 msgstr ""
+"Unika poster per mätpunkt: heldragen = vald; streckad = föregående. Summan "
+"av mätpunkterna kan överstiga periodens totalsumma."
 
 #: src/labels.h:130
 msgid ""
 "Total Requests includes parsing failures and excluded records without "
 "retained timing information, so it has no time comparison."
 msgstr ""
+"Förfrågningar totalt inkluderar tolkningsfel och undantagna poster utan "
+"sparad tidsinformation och saknar därför tidsjämförelse."
 
 #: src/labels.h:131
 msgid ""
 "Parsing failures may not have usable timestamps, so Failed Requests has no "
 "time comparison."
 msgstr ""
+"Tolkningsfel saknar ibland användbara tidsstämplar, så Misslyckade "
+"förfrågningar har ingen tidsjämförelse."
 
 #: src/labels.h:134
 msgid "Hits"
@@ -345,7 +362,7 @@ msgstr "Besökare"
 
 #: src/labels.h:137
 msgid "Vis."
-msgstr "Besök."
+msgstr "Bes."
 
 #: src/labels.h:138
 msgid "v%"
@@ -353,11 +370,11 @@ msgstr "v%"
 
 #: src/labels.h:140
 msgid "tx%"
-msgstr ""
+msgstr "tx%"
 
 #: src/labels.h:141
 msgid "Avg. T.S."
-msgstr "Genomsn. tid"
+msgstr "Snittid"
 
 #: src/labels.h:142
 msgid "Cum. T.S."
@@ -365,7 +382,7 @@ msgstr "Kum. tid"
 
 #: src/labels.h:143
 msgid "Max. T.S."
-msgstr "Max. tid"
+msgstr "Maxtid"
 
 #: src/labels.h:144
 msgid "Method"
@@ -373,7 +390,7 @@ msgstr "Metod"
 
 #: src/labels.h:145
 msgid "Mtd"
-msgstr "Mån till datum"
+msgstr "Mtd"
 
 #: src/labels.h:146
 msgid "Protocol"
@@ -405,7 +422,7 @@ msgstr "Data"
 
 #: src/labels.h:154
 msgid "Hits/Visitors"
-msgstr "Träffar/Besökare"
+msgstr "Träffar/besökare"
 
 #: src/labels.h:158
 msgid "Unique visitors per day"
@@ -413,25 +430,24 @@ msgstr "Unika besökare per dag"
 
 #: src/labels.h:160
 msgid "Unique visitors per day - Including spiders"
-msgstr "Unika besökare per dag  - inkl. nätspindlar"
+msgstr "Unika besökare per dag - inkl. sökrobotar"
 
 #: src/labels.h:162
 msgid "Hits having the same IP, date and agent are a unique visit."
-msgstr "Träffar med samma IP, datum och agent är unika besökare"
+msgstr ""
+"Träffar med samma IP-adress, datum och användaragent utgör ett unikt besök."
 
 #: src/labels.h:169
-#, fuzzy
 msgid "Requests by URL"
-msgstr "Uppslagningar"
+msgstr "Förfrågningar per URL"
 
 #: src/labels.h:171
 msgid "Requests"
-msgstr "Uppslagningar"
+msgstr "Förfrågningar"
 
 #: src/labels.h:176
-#, fuzzy
 msgid "Static requests by URL"
-msgstr "Statiska förfrågningar"
+msgstr "Statiska förfrågningar per URL"
 
 #: src/labels.h:181
 msgid "Time Distribution"
@@ -439,7 +455,7 @@ msgstr "Tidsfördelning"
 
 #: src/labels.h:183
 msgid "Requests by time of day"
-msgstr ""
+msgstr "Förfrågningar per tid på dygnet"
 
 #: src/labels.h:185
 msgid "Time"
@@ -451,7 +467,7 @@ msgstr "Virtuella värdar"
 
 #: src/labels.h:190
 msgid "Requests by virtual host"
-msgstr ""
+msgstr "Förfrågningar per virtuell värd"
 
 #: src/labels.h:195
 msgid "Remote User (HTTP authentication)"
@@ -459,7 +475,7 @@ msgstr "Fjärranvändare (HTTP-autentisering)"
 
 #: src/labels.h:197
 msgid "Requests by authenticated user"
-msgstr ""
+msgstr "Förfrågningar per autentiserad användare"
 
 #: src/labels.h:199
 msgid "Remote User"
@@ -467,11 +483,11 @@ msgstr "Fjärranvändare"
 
 #: src/labels.h:202
 msgid "The cache status of the object served"
-msgstr "Cachestatus för det visade objektet"
+msgstr "Cachestatus för det levererade objektet"
 
 #: src/labels.h:204
 msgid "Requests by cache status"
-msgstr ""
+msgstr "Förfrågningar per cachestatus"
 
 #: src/labels.h:206
 msgid "Cache Status"
@@ -479,19 +495,19 @@ msgstr "Cachestatus"
 
 #: src/labels.h:209
 msgid "Not Found URLs (404s)"
-msgstr "Hittar inte URL:en (404)"
+msgstr "Ej hittade URL:er (404)"
 
 #: src/labels.h:211
 msgid "Requests for URLs not found (404s)"
-msgstr ""
+msgstr "Förfrågningar till ej hittade URL:er (404)"
 
 #: src/labels.h:216
 msgid "Visitor Hostnames and IPs"
-msgstr "Besökares Värdnamn och IP:s"
+msgstr "Besökares värdnamn och IP-adresser"
 
 #: src/labels.h:218
 msgid "Requests by visitor hostname or IP address"
-msgstr ""
+msgstr "Förfrågningar per besökares värdnamn eller IP-adress"
 
 #: src/labels.h:220
 msgid "Hosts"
@@ -502,9 +518,8 @@ msgid "Operating Systems"
 msgstr "Operativsystem"
 
 #: src/labels.h:225
-#, fuzzy
 msgid "Requests by operating system"
-msgstr "Operativsystem"
+msgstr "Förfrågningar per operativsystem"
 
 #: src/labels.h:227
 msgid "OS"
@@ -516,25 +531,23 @@ msgstr "Webbläsare"
 
 #: src/labels.h:232
 msgid "Requests by browser"
-msgstr ""
+msgstr "Förfrågningar per webbläsare"
 
 #: src/labels.h:237
 msgid "Referrer URLs"
-msgstr "Hänvisande URL:er"
+msgstr "Hänvisnings-URL:er"
 
 #: src/labels.h:239
-#, fuzzy
 msgid "Requests by referrer URL"
-msgstr "Hänvisande URL:er"
+msgstr "Förfrågningar per hänvisnings-URL"
 
 #: src/labels.h:244 src/labels.h:248
 msgid "Referring Sites"
-msgstr "Hänvisade sidor"
+msgstr "Hänvisande webbplatser"
 
 #: src/labels.h:246
-#, fuzzy
 msgid "Requests by referring site"
-msgstr "Hänvisade sidor"
+msgstr "Förfrågningar per hänvisande webbplats"
 
 #: src/labels.h:251 src/labels.h:255
 msgid "Geo Location"
@@ -542,7 +555,7 @@ msgstr "Geografisk plats"
 
 #: src/labels.h:253
 msgid "Requests by geographic location"
-msgstr ""
+msgstr "Förfrågningar per geografisk plats"
 
 #: src/labels.h:260
 msgid "Autonomous System Numbers/Organizations (ASNs)"
@@ -550,12 +563,11 @@ msgstr "Autonoma systemnummer/organisationer (ASN)"
 
 #: src/labels.h:265
 msgid "HTTP Status Codes"
-msgstr "HTTP Statuskod"
+msgstr "HTTP-statuskoder"
 
 #: src/labels.h:267
-#, fuzzy
 msgid "Requests by HTTP status code"
-msgstr "HTTP Statuskod"
+msgstr "Förfrågningar per HTTP-statuskod"
 
 #: src/labels.h:269
 msgid "Status Codes"
@@ -567,7 +579,7 @@ msgstr "MIME-typer"
 
 #: src/labels.h:274
 msgid "Requests by media type"
-msgstr ""
+msgstr "Förfrågningar per medietyp"
 
 #: src/labels.h:279
 msgid "Encryption settings"
@@ -575,7 +587,7 @@ msgstr "Krypteringsinställningar"
 
 #: src/labels.h:281
 msgid "TLS version, cipher suite, and key exchange group"
-msgstr ""
+msgstr "TLS-version, chiffersvit och nyckelutbytesgrupp"
 
 #: src/labels.h:283
 msgid "TLS Settings"
@@ -593,7 +605,7 @@ msgstr ""
 
 #: src/labels.h:293
 msgid "(utm_medium not set)"
-msgstr "(utm_medium inte angiven)"
+msgstr "(utm_medium inte angivet)"
 
 #: src/labels.h:295
 msgid "(utm_source not set)"
@@ -605,7 +617,7 @@ msgstr "(utm_campaign inte angiven)"
 
 #: src/labels.h:299
 msgid "(utm_content not set)"
-msgstr "(utm_content inte angiven)"
+msgstr "(utm_content inte angivet)"
 
 #: src/labels.h:301
 msgid "(utm_term not set)"
@@ -613,85 +625,84 @@ msgstr "(utm_term inte angiven)"
 
 #: src/labels.h:304 src/labels.h:308
 msgid "IP Version"
-msgstr ""
+msgstr "IP-version"
 
 #: src/labels.h:306
 msgid "Client address family from the access log"
-msgstr ""
+msgstr "Klientens adressfamilj från åtkomstloggen"
 
 #: src/labels.h:312
 msgid "[ ] case sensitive"
-msgstr "[ ] skiftlägeskänsliga"
+msgstr "[ ] skiftlägeskänslig"
 
 #: src/labels.h:314
 msgid "[x] case sensitive"
-msgstr "[x] skiftlägeskänsliga"
+msgstr "[x] skiftlägeskänslig"
 
 #: src/labels.h:316
 msgid "Regex allowed - ^g to cancel - TAB switch case"
-msgstr "Regex tillåtet - ^ g för att avbryta - TAB-växla"
+msgstr "Regex tillåtet - ^g avbryt - TAB skiftläge"
 
 #: src/labels.h:318
 msgid "Find pattern in all views"
-msgstr "Hitta mönster i alla vyer"
+msgstr "Sök mönster i alla vyer"
 
 #: src/labels.h:322
 msgid "Log Format Configuration"
-msgstr "Loggformat konfiguration"
+msgstr "Konfiguration av loggformat"
 
 #: src/labels.h:324
 msgid "[SPACE] to toggle - [ENTER] to proceed - [q] to quit"
-msgstr ""
-"[SPACE] för att växla - [ENTER] för att fortsätta - [q] för att avsluta"
+msgstr "[MELLANSLAG] växla - [ENTER] fortsätt - [q] avsluta"
 
 #: src/labels.h:326
 msgid "Log Format - [c] to add/edit format"
-msgstr "Logformat - [c] för att lägga till / redigera format"
+msgstr "Loggformat - [c] lägg till/redigera format"
 
 #: src/labels.h:328
 msgid "Date Format - [d] to add/edit format"
-msgstr "Datumformat - [d] för att lägga till / redigera format"
+msgstr "Datumformat - [d] lägg till/redigera format"
 
 #: src/labels.h:330
 msgid "Time Format - [t] to add/edit format"
-msgstr "Tidsformat - [t] för att lägga till / redigera format"
+msgstr "Tidsformat - [t] lägg till/redigera format"
 
 #: src/labels.h:332 src/labels.h:336
 msgid "[UP/DOWN] to scroll - [q] to close window"
-msgstr "[UPP / NER] för att bläddra - [q] för att stänga fönstret"
+msgstr "[UPP/NER] bläddra - [q] stäng fönster"
 
 #: src/labels.h:338
 #, c-format
 msgid "User Agents for %1$s"
-msgstr "Användaragenter %1$s"
+msgstr "Användaragenter för %1$s"
 
 #: src/labels.h:342
 msgid "Scheme Configuration"
-msgstr "Schemakonfiguration"
+msgstr "Konfiguration av färgschema"
 
 #: src/labels.h:344
 msgid "[ENTER] to use scheme - [q]uit"
-msgstr "[ENTER] för att använda schema - [q]avsluta"
+msgstr "[ENTER] använd schema - [q] avsluta"
 
 #: src/labels.h:348
 msgid "Sort active module by"
-msgstr "Sortera aktiv modul med"
+msgstr "Sortera aktiv modul efter"
 
 #: src/labels.h:350
 msgid "[ENTER] select - [TAB] sort - [q]uit"
-msgstr "[ENTER] välj - [TAB] sortera - [q] avsluta"
+msgstr "[ENTER] välj - [TAB] sort. - [q] stäng"
 
 #: src/labels.h:354
 msgid "GoAccess Quick Help"
-msgstr "GoAccess snabbhjälp"
+msgstr "Snabbhjälp för GoAccess"
 
 #: src/labels.h:356
 msgid "[UP/DOWN] to scroll - [q] to quit"
-msgstr "[UP / DOWN] för att bläddra - [q] för att avsluta"
+msgstr "[UPP/NER] bläddra - [q] avsluta"
 
 #: src/labels.h:360
 msgid "Persistence Warning"
-msgstr ""
+msgstr "Varning om beständig lagring"
 
 #: src/labels.h:362
 msgid ""
@@ -699,34 +710,37 @@ msgid ""
 "--http-method and --http-protocol cannot be validated.\n"
 "Rebuild it if request rows are grouped unexpectedly."
 msgstr ""
+"Databasen är äldre än metadata för förfrågningsgruppering.\n"
+"--http-method och --http-protocol kan inte valideras.\n"
+"Bygg om den om förfrågningsrader grupperas oväntat."
 
 #: src/labels.h:368
 msgid "In-Memory with On-Disk Persistent Storage."
-msgstr "In-Memory med On-Disk persistent lagring."
+msgstr "I minnet med beständig lagring på disk."
 
 #: src/labels.h:372
 msgid "Format Errors - Verify your log/date/time format"
-msgstr "Fel format - Kontrollera din logg /datum/tidformat"
+msgstr "Formatfel - kontrollera ditt logg-, datum- och tidsformat"
 
 #: src/labels.h:374
 msgid "Use --invalid-requests option to store such lines in a file."
-msgstr ""
+msgstr "Använd flaggan --invalid-requests för att spara sådana rader i en fil."
 
 #: src/labels.h:376
 msgid "No date format was found on your conf file."
-msgstr "Inget datumformat hittades på din konfigurationsfil."
+msgstr "Inget datumformat hittades i din konfigurationsfil."
 
 #: src/labels.h:378
 msgid "No log format was found on your conf file."
-msgstr "Inget loggformat hittades på din konfigurationsfil."
+msgstr "Inget loggformat hittades i din konfigurationsfil."
 
 #: src/labels.h:380
 msgid "No time format was found on your conf file."
-msgstr "Inget tidsformat hittades i din konfigurationfil."
+msgstr "Inget tidsformat hittades i din konfigurationsfil."
 
 #: src/labels.h:382
 msgid "No default config file found."
-msgstr "Ingen standard konfiguationsfil hittades."
+msgstr "Ingen standardkonfigurationsfil hittades."
 
 #: src/labels.h:384
 msgid "You may specify one with"
@@ -734,16 +748,16 @@ msgstr "Du kan ange en med"
 
 #: src/labels.h:386
 msgid "producing the following errors"
-msgstr "producerar följande fel"
+msgstr "vilket gav följande fel"
 
 #: src/labels.h:388
 #, c-format
 msgid "Parsed %1$d lines"
-msgstr "Analyserade %1$d linjer"
+msgstr "Tolkade %1$d rader"
 
 #: src/labels.h:390
 msgid "Please report it by opening an issue on GitHub"
-msgstr "Var god rapportera det genom att öppna ett problem på GitHub"
+msgstr "Rapportera gärna detta genom att öppna ett ärende på GitHub"
 
 #: src/labels.h:392
 msgid "Select a time format."
@@ -760,12 +774,11 @@ msgstr "Välj ett loggformat."
 #: src/labels.h:398
 #, c-format
 msgid "'%1$s' panel is disabled"
-msgstr "’%1$s’ panelen är inaktiverad"
+msgstr "Panelen '%1$s' är inaktiverad"
 
 #: src/labels.h:400
-#, fuzzy
 msgid "No input data was provided nor was there data to restore."
-msgstr "Ingen ingångsdata tillhandahölls eller det finns data att återställa."
+msgstr "Ingen indata angavs och det fanns heller ingen data att återställa."
 
 #: src/labels.h:402
 msgid "Unable to allocate memory for a log instance."
@@ -777,7 +790,7 @@ msgstr "Det gick inte att hitta den angivna loggen."
 
 #: src/labels.h:408
 msgid "For more details visit"
-msgstr "För mer information besök"
+msgstr "För mer information, besök"
 
 #: src/labels.h:410
 msgid "Last Updated"
@@ -785,15 +798,15 @@ msgstr "Senast uppdaterad"
 
 #: src/labels.h:412
 msgid "WebSocket server ready to accept new client connections"
-msgstr "WebSocket-server redo att acceptera nya klientanslutningar"
+msgstr "WebSocket-server redo att ta emot nya klientanslutningar"
 
 #: src/labels.h:415
 msgid "The following options can also be supplied to the command"
-msgstr "Följande alternativ kan också levereras till kommandot"
+msgstr "Följande alternativ kan också anges till kommandot"
 
 #: src/labels.h:417
 msgid "Examples can be found by running"
-msgstr "Exempel kan hittas genom att köra"
+msgstr "Du hittar exempel genom att köra"
 
 #: src/labels.h:420
 msgid "Server Statistics"
@@ -805,15 +818,15 @@ msgstr "Tema"
 
 #: src/labels.h:424
 msgid "Dark Gray"
-msgstr "Mörkgrå"
+msgstr "Mörkgrått"
 
 #: src/labels.h:426
 msgid "Bright"
-msgstr "Ljus"
+msgstr "Ljust"
 
 #: src/labels.h:428
 msgid "Dark Blue"
-msgstr "Mörkblå"
+msgstr "Mörkblått"
 
 #: src/labels.h:430
 msgid "Dark Purple"
@@ -833,19 +846,19 @@ msgstr "Tabeller"
 
 #: src/labels.h:438
 msgid "Display Tables"
-msgstr "Skärmtabeller"
+msgstr "Visa tabeller"
 
 #: src/labels.h:440
 msgid "Auto-Hide on Small Devices"
-msgstr "Automatisk dölj på små enheter"
+msgstr "Dölj automatiskt på små enheter"
 
 #: src/labels.h:442
 msgid "Automatically hide tables on small screen devices"
-msgstr "Dölj automatiskt tabeller på små skärm enheter"
+msgstr "Dölj tabeller automatiskt på enheter med liten skärm"
 
 #: src/labels.h:444
 msgid "Toggle Panel"
-msgstr "Växla panel"
+msgstr "Visa/dölj panel"
 
 #: src/labels.h:446
 msgid "Layout"
@@ -861,7 +874,7 @@ msgstr "Vertikal"
 
 #: src/labels.h:452
 msgid "WideScreen"
-msgstr "WideScreen"
+msgstr "Bredskärm"
 
 #: src/labels.h:454
 msgid "File Options"
@@ -905,7 +918,7 @@ msgstr "Typ"
 
 #: src/labels.h:474
 msgid "Area Spline"
-msgstr "Kurva"
+msgstr "Ytkurva"
 
 #: src/labels.h:476
 msgid "Bar"
@@ -913,19 +926,19 @@ msgstr "Stapel"
 
 #: src/labels.h:478
 msgid "World Map"
-msgstr ""
+msgstr "Världskarta"
 
 #: src/labels.h:480
 msgid "Azimuthal/Globe"
-msgstr ""
+msgstr "Azimutal/glob"
 
 #: src/labels.h:482
 msgid "Plot Metric"
-msgstr "Plotmetrisk"
+msgstr "Diagrammått"
 
 #: src/labels.h:484
 msgid "Table Columns"
-msgstr "Tabellkolumn"
+msgstr "Tabellkolumner"
 
 #: src/labels.h:488
 msgid "0xx Unofficial Codes"
@@ -933,11 +946,11 @@ msgstr "0xx Inofficiella koder"
 
 #: src/labels.h:490
 msgid "1xx Informational"
-msgstr "1xx Informativ"
+msgstr "1xx Information"
 
 #: src/labels.h:492
 msgid "2xx Success"
-msgstr "2xx Success"
+msgstr "2xx Lyckades"
 
 #: src/labels.h:494
 msgid "3xx Redirection"
@@ -945,7 +958,7 @@ msgstr "3xx Omdirigering"
 
 #: src/labels.h:496
 msgid "4xx Client Errors"
-msgstr "4xx Klientel"
+msgstr "4xx Klientfel"
 
 #: src/labels.h:498
 msgid "5xx Server Errors"
@@ -953,48 +966,47 @@ msgstr "5xx Serverfel"
 
 #: src/labels.h:501
 msgid "0 - Caddy: Unhandled - No configured routes"
-msgstr "0 - Caddy: Ohanterad - Inga konfigurerade rutter"
+msgstr "0 - Caddy: Ohanterad - inga konfigurerade rutter"
 
 #: src/labels.h:503
 msgid "100 - Continue: Server received the initial part of the request"
-msgstr "100 - Fortsätt: Servern mottog den första delen av begäran"
+msgstr "100 - Fortsätt: Servern tog emot den inledande delen av förfrågan"
 
 #: src/labels.h:505
 msgid "101 - Switching Protocols: Client asked to switch protocols"
-msgstr "101 - Växlingsprotokoll: Klienten bad om att byta protokoll"
+msgstr "101 - Byter protokoll: Klienten begärde att byta protokoll"
 
 #: src/labels.h:507
 msgid "200 - OK: The request sent by the client was successful"
-msgstr "200 - OK: Förfrågan som skickades av klienten lyckades"
+msgstr "200 - OK: Förfrågan från klienten lyckades"
 
 #: src/labels.h:509
 msgid "201 - Created: The request has been fulfilled and created"
-msgstr "201 - Skapad: Förfrågan har uppfyllts och skapats"
+msgstr "201 - Skapad: Förfrågan har uppfyllts och resursen har skapats"
 
 #: src/labels.h:511
 msgid "202 - Accepted: The request has been accepted for processing"
-msgstr "202 - Godkänd: Förfrågan har godkänts för behandling"
+msgstr "202 - Godtagen: Förfrågan har godtagits för behandling"
 
 #: src/labels.h:513
 msgid "203 - Non-authoritative Information: Response from a third party"
-msgstr "203 - Ej auktoritativ information: Svar från en tredje part"
+msgstr "203 - Icke-auktoritativ information: Svar från en tredje part"
 
 #: src/labels.h:515
 msgid "204 - No Content: Request did not return any content"
-msgstr "204 - Inget innehåll: Förfrågan returnerade inte något innehåll"
+msgstr "204 - Inget innehåll: Förfrågan returnerade inget innehåll"
 
 #: src/labels.h:517
 msgid "205 - Reset Content: Server asked the client to reset the document"
-msgstr ""
-"205 - Återställ innehåll: Server bad klienten om att återställa dokumentet"
+msgstr "205 - Återställ innehåll: Servern bad klienten återställa dokumentet"
 
 #: src/labels.h:519
 msgid "206 - Partial Content: The partial GET has been successful"
-msgstr "206 - Delvis innehåll: Den partiella GET har blivit framgångsrik"
+msgstr "206 - Partiellt innehåll: Den partiella GET-förfrågan lyckades"
 
 #: src/labels.h:521
 msgid "207 - Multi-Status: WebDAV; RFC 4918"
-msgstr "207 - Multi-Status: WebDAV; RFC 4918"
+msgstr "207 - Flerstatus: WebDAV; RFC 4918"
 
 #: src/labels.h:523
 msgid "208 - Already Reported: WebDAV; RFC 5842"
@@ -1006,15 +1018,15 @@ msgstr "218 - Det är lugnt: Apache-servrar. Ett generellt felvillkor"
 
 #: src/labels.h:527
 msgid "300 - Multiple Choices: Multiple options for the resource"
-msgstr "300 - Flera val: Multipla alternativ för resursen"
+msgstr "300 - Flera val: Flera alternativ finns för resursen"
 
 #: src/labels.h:529
 msgid "301 - Moved Permanently: Resource has permanently moved"
-msgstr "301 - Flyttade permanent: Resursen har flyttats permanent"
+msgstr "301 - Permanent flyttad: Resursen har flyttats permanent"
 
 #: src/labels.h:531
 msgid "302 - Moved Temporarily (redirect)"
-msgstr "302 - Flyttade tillfälligt (omdirigera)"
+msgstr "302 - Tillfälligt flyttad (omdirigering)"
 
 #: src/labels.h:533
 msgid "303 - See Other Document: The response is at a different URI"
@@ -1022,15 +1034,15 @@ msgstr "303 - Se annat dokument: Svaret finns på en annan URI"
 
 #: src/labels.h:535
 msgid "304 - Not Modified: Resource has not been modified"
-msgstr "304 - Ej modifierad: Resursen har inte ändrats"
+msgstr "304 - Inte ändrad: Resursen har inte ändrats"
 
 #: src/labels.h:537
 msgid "305 - Use Proxy: Can only be accessed through the proxy"
-msgstr "305 - Använd proxy: Kan endast nås via proxy"
+msgstr "305 - Använd proxy: Kan endast nås via proxyn"
 
 #: src/labels.h:539
 msgid "307 - Temporary Redirect: Resource temporarily moved"
-msgstr "307 - Tillfällig omdirigering: Resurs flyttas tillfälligt"
+msgstr "307 - Tillfällig omdirigering: Resursen har flyttats tillfälligt"
 
 #: src/labels.h:541
 msgid "308 - Permanent Redirect"
@@ -1038,11 +1050,11 @@ msgstr "308 - Permanent omdirigering"
 
 #: src/labels.h:543
 msgid "400 - Bad Request: The syntax of the request is invalid"
-msgstr "400 - Dålig begäran: Syntaxen för förfrågan är ogiltig"
+msgstr "400 - Felaktig förfrågan: Syntaxen i förfrågan är ogiltig"
 
 #: src/labels.h:545
 msgid "401 - Unauthorized: Request needs user authentication"
-msgstr "401 - Ej auktoriserad: Begäran behöver användarautentisering"
+msgstr "401 - Obehörig: Förfrågan kräver användarautentisering"
 
 #: src/labels.h:547
 msgid "402 - Payment Required"
@@ -1050,52 +1062,54 @@ msgstr "402 - Betalning krävs"
 
 #: src/labels.h:549
 msgid "403 - Forbidden: Server is refusing to respond to it"
-msgstr "403 - Förbud: Server vägrar att svara på det"
+msgstr "403 - Förbjuden: Servern vägrar svara på förfrågan"
 
 #: src/labels.h:551
 msgid "404 - Not Found: Requested resource could not be found"
-msgstr "404 - Ej funnen: Begärd resurs kunde inte hittas"
+msgstr "404 - Hittades inte: Den begärda resursen kunde inte hittas"
 
 #: src/labels.h:553
 msgid "405 - Method Not Allowed: Request method not supported"
-msgstr "405 - Metod Ej tillåtet: Förfrågan metod stöds inte"
+msgstr "405 - Metod ej tillåten: Förfrågningsmetoden stöds inte"
 
 #: src/labels.h:555
 msgid "406 - Not Acceptable"
-msgstr "406 - Ej acceptabelt"
+msgstr "406 - Inte acceptabelt"
 
 #: src/labels.h:557
 msgid "407 - Proxy Authentication Required"
-msgstr "407 - Proxy-autentisering krävs"
+msgstr "407 - Proxyautentisering krävs"
 
 #: src/labels.h:559
 msgid "408 - Request Timeout: Server timed out waiting for the request"
-msgstr "408 - Begär tidsavbrott: Server slutade vänta på begäran"
+msgstr ""
+"408 - Tidsgräns för förfrågan: Serverns tidsgräns löpte ut i väntan på "
+"förfrågan"
 
 #: src/labels.h:561
 msgid "409 - Conflict: Conflict in the request"
-msgstr "409 - Konflikt: Konflikt i begäran"
+msgstr "409 - Konflikt: Konflikt i förfrågan"
 
 #: src/labels.h:563
 msgid "410 - Gone: Resource requested is no longer available"
-msgstr "410 - Borta: Begärd resurs är inte längre tillgänglig, Skicka feedback"
+msgstr "410 - Borta: Den begärda resursen är inte längre tillgänglig"
 
 #: src/labels.h:565
 msgid "411 - Length Required: Invalid Content-Length"
-msgstr "411 - Krav längd: Ogiltigt innehållslängd"
+msgstr "411 - Längd krävs: Ogiltig Content-Length"
 
 #: src/labels.h:567
 msgid "412 - Precondition Failed: Server does not meet preconditions"
 msgstr ""
-"412 - Förutsättning misslyckades: Server uppfyller inte förutsättningar"
+"412 - Förhandsvillkor misslyckades: Servern uppfyller inte förhandsvillkoren"
 
 #: src/labels.h:569
 msgid "413 - Payload Too Large"
-msgstr "413 - Belastningen för stor"
+msgstr "413 - Nyttolast för stor"
 
 #: src/labels.h:571
 msgid "414 - Request-URI Too Long"
-msgstr "414 - Begär-URI för lång"
+msgstr "414 - Förfrågnings-URI för lång"
 
 #: src/labels.h:573
 msgid "415 - Unsupported Media Type: Media type is not supported"
@@ -1103,8 +1117,7 @@ msgstr "415 - Medietyp som inte stöds: Medietypen stöds inte"
 
 #: src/labels.h:575
 msgid "416 - Requested Range Not Satisfiable: Cannot supply that portion"
-msgstr ""
-"416 - Begärd räckvidd Ej Tillfredställande: Kan inte leverera den delen"
+msgstr "416 - Begärt intervall kan inte uppfyllas: Kan inte leverera den delen"
 
 #: src/labels.h:577
 msgid "417 - Expectation Failed"
@@ -1112,11 +1125,11 @@ msgstr "417 - Förväntning misslyckades"
 
 #: src/labels.h:579
 msgid "418 - I'm a teapot"
-msgstr "Jag är en tekanna"
+msgstr "418 - Jag är en tekanna"
 
 #: src/labels.h:581
 msgid "419 - Page Expired: Laravel Framework when a CSRF Token is missing"
-msgstr "419 - Sidan har upphört: Laravel Framework när en CSRF-token saknas"
+msgstr "419 - Sidan har gått ut: Laravel Framework när en CSRF-token saknas"
 
 #: src/labels.h:583
 msgid "420 - Method Failure: Spring Framework when a method has failed"
@@ -1128,23 +1141,23 @@ msgstr "421 - Felriktad förfrågan"
 
 #: src/labels.h:587
 msgid "422 - Unprocessable Entity due to semantic errors: WebDAV"
-msgstr "422 - Obearbetad entitet på grund av semantiska fel: WebDAV"
+msgstr "422 - Entiteten kan inte behandlas på grund av semantiska fel: WebDAV"
 
 #: src/labels.h:589
 msgid "423 - The resource that is being accessed is locked"
-msgstr "423 - Resursen som nås är låst"
+msgstr "423 - Resursen som efterfrågas är låst"
 
 #: src/labels.h:591
 msgid "424 - Failed Dependency: WebDAV"
-msgstr "424 - Misslyckad beroende: WebDAV"
+msgstr "424 - Misslyckat beroende: WebDAV"
 
 #: src/labels.h:593
 msgid "426 - Upgrade Required: Client should switch to a different protocol"
-msgstr "426 - Uppgradering krävs: Klienten ska byta till ett annat protokoll"
+msgstr "426 - Uppgradering krävs: Klienten bör byta till ett annat protokoll"
 
 #: src/labels.h:595
 msgid "428 - Precondition Required"
-msgstr "428 - Förutsättning krävs"
+msgstr "428 - Förhandsvillkor krävs"
 
 #: src/labels.h:597
 msgid "429 - Too Many Requests: The user has sent too many requests"
@@ -1156,69 +1169,68 @@ msgid ""
 "430 - Request Header Fields Too Large: Too many URLs are requested within a "
 "certain time frame"
 msgstr ""
-"430 - Begäranshuvudfält för stora: För många URL:er begärs inom en viss "
+"430 - Huvudfält i förfrågan för stora: För många URL:er begärs inom en viss "
 "tidsram"
 
 #: src/labels.h:601
 msgid "431 - Request Header Fields Too Large"
-msgstr "431 - Begär headerfält för stort"
+msgstr "431 - Huvudfält i förfrågan för stora"
 
 #: src/labels.h:603
 msgid "440 - Login Time-out: The client's session has expired"
-msgstr "440 - Inloggningstid slut: Klientens session har upphört"
+msgstr "440 - Tidsgräns för inloggning: Klientens session har gått ut"
 
 #: src/labels.h:605
 msgid "449 - Retry With: The server cannot honour the request"
-msgstr "449 - Försök igen med: Servern kan inte uppfylla begäran"
+msgstr "449 - Försök igen med: Servern kan inte uppfylla förfrågan"
 
 #: src/labels.h:607
 msgid ""
 "450 - Blocked by Windows Parental Controls: The Microsoft extension code "
 "indicated"
 msgstr ""
-"450 - Blockerad av Windows föräldrakontroller: Den angivna Microsoft-"
-"tilläggskoden"
+"450 - Blockerad av föräldrakontrollen i Windows: Angiven Microsoft-"
+"tilläggskod"
 
 #: src/labels.h:609
 msgid "451 - Unavailable For Legal Reasons"
-msgstr "451 - Ej tillgänglig för juridiska skäl"
+msgstr "451 - Otillgänglig av juridiska skäl"
 
 #: src/labels.h:611
 msgid "444 - (Nginx) Connection closed without sending any headers"
-msgstr "444 - (Nginx) Anslutningen är stängd utan att skicka några rubriker"
+msgstr "444 - (Nginx) Anslutningen stängdes utan att skicka några HTTP-huvuden"
 
 #: src/labels.h:613
 msgid "460 - AWS Elastic Load Balancing: Client closed the connection "
-msgstr "460 - AWS Elastic Load Balancing: Klienten stängde anslutningen"
+msgstr "460 - AWS Elastic Load Balancing: Klienten stängde anslutningen "
 
 #: src/labels.h:615
 msgid ""
 "463 - AWS Elastic Load Balancing: The load balancer received more than 30 IP "
 "addresses"
 msgstr ""
-"463 - AWS Elastic Load Balancing: Lastbalanseraren tog emot mer än 30 IP-"
+"463 - AWS Elastic Load Balancing: Lastbalanseraren tog emot fler än 30 IP-"
 "adresser"
 
 #: src/labels.h:617
-#, fuzzy
 msgid "464 - AWS Elastic Load Balancing: Incompatible protocol versions"
 msgstr "464 - AWS Elastic Load Balancing: Inkompatibla protokollversioner"
 
 #: src/labels.h:619
 msgid "494 - (Nginx) Request Header Too Large"
-msgstr "494 - (Nginx) Begär Header För Stor"
+msgstr "494 - (Nginx) Förfrågningshuvud för stort"
 
 #: src/labels.h:621
 msgid "495 - (Nginx) SSL client certificate error"
-msgstr "495 - (Nginx) SSL-klientcertifikatfel"
+msgstr "495 - (Nginx) Fel i SSL-klientcertifikat"
 
 #: src/labels.h:623
 msgid "496 - (Nginx) Client didn't provide certificate"
-msgstr "496 - (Nginx) Klienten lämnade inte certifikat"
+msgstr "496 - (Nginx) Klienten skickade inget certifikat"
 
 #: src/labels.h:625
 msgid "497 - (Nginx) HTTP request sent to HTTPS port"
-msgstr "497 - (Nginx) HTTP-begäran skickad till HTTPS-porten"
+msgstr "497 - (Nginx) HTTP-förfrågan skickad till HTTPS-port"
 
 #: src/labels.h:627
 msgid "498 - Invalid Token: an expired or otherwise invalid token"
@@ -1226,7 +1238,8 @@ msgstr "498 - Ogiltig token: en utgången eller på annat sätt ogiltig token"
 
 #: src/labels.h:629
 msgid "499 - (Nginx) Connection closed by client while processing request"
-msgstr "499 - (Nginx) Anslutning sluten av klienten vid bearbetningsförfrågan"
+msgstr ""
+"499 - (Nginx) Anslutningen stängdes av klienten under behandling av förfrågan"
 
 #: src/labels.h:631
 msgid "500 - Internal Server Error"
@@ -1234,57 +1247,57 @@ msgstr "500 - Internt serverfel"
 
 #: src/labels.h:633
 msgid "501 - Not Implemented"
-msgstr "501 - Inte Implementerad"
+msgstr "501 - Inte implementerad"
 
 #: src/labels.h:635
 msgid "502 - Bad Gateway: Received an invalid response from the upstream"
-msgstr "502 - Dålig Gateway: Fick ett ogiltigt svar från uppströms"
+msgstr ""
+"502 - Felaktig gateway: Tog emot ett ogiltigt svar från uppströmsservern"
 
 #: src/labels.h:637
 msgid "503 - Service Unavailable: The server is currently unavailable"
-msgstr "503 - Service Otillgänglig: Servern är för närvarande inte tillgänglig"
+msgstr "503 - Tjänsten otillgänglig: Servern är för närvarande otillgänglig"
 
 #: src/labels.h:639
 msgid "504 - Gateway Timeout: The upstream server failed to send request"
-msgstr ""
-"504 - Gateway Timeout: Uppströms-servern misslyckades med att skicka "
-"förfrågan"
+msgstr "504 - Tidsgräns för gateway: Uppströmsservern svarade inte i tid"
 
 #: src/labels.h:641
 msgid "505 - HTTP Version Not Supported"
-msgstr "505 - HTTP-version stöds inte"
+msgstr "505 - HTTP-versionen stöds inte"
 
 #: src/labels.h:643
 msgid "509 - Bandwidth Limit Exceeded: The server has exceeded the bandwidth"
-msgstr "509 - Bandbreddsgräns överskriden: Servern har överskridit bandbredden"
+msgstr ""
+"509 - Bandbreddsgräns överskriden: Servern har överskridit bandbreddsgränsen"
 
 #: src/labels.h:645
 msgid "520 - CloudFlare - Web server is returning an unknown error"
-msgstr "520 - CloudFlare - Webbserver returnerar ett okänt fel"
+msgstr "520 - CloudFlare - Webbservern returnerar ett okänt fel"
 
 #: src/labels.h:647
 msgid "521 - CloudFlare - Web server is down"
-msgstr "521 - CloudFlare - webbservern är nere"
+msgstr "521 - CloudFlare - Webbservern är nere"
 
 #: src/labels.h:649
 msgid "522 - CloudFlare - Connection timed out"
-msgstr "522 - CloudFlare - Anslutningen avbröts"
+msgstr "522 - CloudFlare - Tidsgränsen för anslutningen överskreds"
 
 #: src/labels.h:651
 msgid "523 - CloudFlare - Origin is unreachable"
-msgstr "523 - CloudFlare - Ursprung är oåtkomligt"
+msgstr "523 - CloudFlare - Ursprungsservern kan inte nås"
 
 #: src/labels.h:653
 msgid "524 - CloudFlare - A timeout occurred"
-msgstr "524 - CloudFlare - En timeout inträffade"
+msgstr "524 - CloudFlare - En tidsgräns överskreds"
 
 #: src/labels.h:655
 msgid ""
 "525 - SSL Handshake Failed: Cloudflare could not negotiate a SSL/TLS "
 "handshake"
 msgstr ""
-"525 - SSL-handshake misslyckades: Cloudflare kunde inte förhandla en SSL/TLS-"
-"handshake"
+"525 - SSL-handskakning misslyckades: Cloudflare kunde inte genomföra en "
+"SSL/TLS-handskakning"
 
 #: src/labels.h:657
 msgid ""
@@ -1301,42 +1314,42 @@ msgstr "527 - Railgun-fel: En avbruten anslutning"
 #: src/labels.h:661
 msgid "529 - Site is overloaded: A site can not process the request"
 msgstr ""
-"529 - Webbplatsen är överbelastad: En webbplats kan inte behandla begäran"
+"529 - Webbplatsen är överbelastad: Webbplatsen kan inte behandla förfrågan"
 
 #: src/labels.h:663
 msgid "530 - Site is frozen: A site has been frozen due to inactivity"
 msgstr ""
-"530 - Webbplatsen är fryst: En webbplats har frysts på grund av inaktivitet"
+"530 - Webbplatsen är fryst: Webbplatsen har frysts på grund av inaktivitet"
 
 #: src/labels.h:665
 msgid ""
 "540 - Temporarily Disabled: The requested endpoint has been temporarily "
 "disabled"
 msgstr ""
-"540 - Tillfälligt inaktiverad: Den begärda ändpunkten har tillfälligt "
-"inaktiverats"
+"540 - Tillfälligt inaktiverad: Den begärda ändpunkten är tillfälligt "
+"inaktiverad"
 
 #: src/labels.h:667
 msgid "561 - Unauthorized: An error around authentication"
-msgstr "561 - Ej auktoriserad: Ett fel relaterat till autentisering"
+msgstr "561 - Obehörig: Ett autentiseringsfel inträffade"
 
 #: src/labels.h:669
 msgid ""
 "598 - Network read timeout error: some HTTP proxies to signal a network read "
 "timeout"
 msgstr ""
-"598 - Nätverksläsning tidsgräns överskriden: vissa HTTP-proxys signalerar "
-"ett nätverksläsningsavbrott"
+"598 - Tidsgräns vid nätverksläsning: används av vissa HTTP-proxyservrar för "
+"att signalera att tidsgränsen överskreds"
 
 #: src/labels.h:671
 msgid "599 - Network Connect Timeout Error: An error used by some HTTP proxies"
 msgstr ""
-"599 - Nätverksanslutning tidsgräns överskriden: Ett fel som används av vissa "
-"HTTP-proxys"
+"599 - Tidsgräns vid nätverksanslutning: Ett fel som används av vissa HTTP-"
+"proxyservrar"
 
 #: src/labels.h:673
 msgid "783 - Unexpected Token: The request includes a JSON syntax error"
-msgstr "783 - Oväntad token: Begäran innehåller ett JSON-syntaxfel"
+msgstr "783 - Oväntad token: Förfrågan innehåller ett JSON-syntaxfel"
 
 #: src/labels.h:677
 msgid "Menu"
@@ -1356,105 +1369,35 @@ msgstr "WebSocket-status: Frånkopplad"
 
 #: src/labels.h:686
 msgid "Selected interval"
-msgstr ""
+msgstr "Valt intervall"
 
 #: src/labels.h:687
-#, fuzzy
 msgid "Previous interval"
-msgstr "Föregående"
+msgstr "Föregående intervall"
 
 #: src/labels.h:688
 msgid "In progress"
-msgstr ""
+msgstr "Pågår"
 
 #: src/labels.h:689
 #, c-format
 msgid "Interval: %s"
-msgstr ""
+msgstr "Intervall: %s"
 
 #: src/labels.h:690
 msgid "Comparison totals and changes use completed periods."
-msgstr ""
+msgstr "Totalsummor och ändringar i jämförelsen använder avslutade perioder."
 
 #: src/labels.h:691
 msgid ""
 "Charts also include the current hour, with the latest interval in progress."
 msgstr ""
+"Diagrammen inkluderar även innevarande timme, där det senaste intervallet "
+"fortfarande pågår."
 
 #: src/labels.h:692
 msgid ""
 "Charts also include the current day, with the latest interval in progress."
 msgstr ""
-
-#~ msgid "Excl. IP / ASN Hits"
-#~ msgstr "Exkl. IP-/ASN-träffar"
-
-#~ msgid "Total Requests / Req/s"
-#~ msgstr "Totalt antal förfrågningar / Förfrågningar/s"
-
-#~ msgid "Requested Files"
-#~ msgstr "Begärda filer"
-
-#~ msgid "Top requests sorted by hits [, avgts, cumts, maxts, mthd, proto]"
-#~ msgstr ""
-#~ "Flest förfrågingar sorterade i träffar [, genomst. tid, kum. tid, max. "
-#~ "tid, mån-till-dag, proto]"
-
-#~ msgid ""
-#~ "Top static requests sorted by hits [, avgts, cumts, maxts, mthd, proto]"
-#~ msgstr ""
-#~ "Toppförfrågningar sorterade i trufar [, genomst. tid, kum. tid, max. tid, "
-#~ "mån-till-dag, proto]"
-
-#~ msgid "Data sorted by hour [, avgts, cumts, maxts]"
-#~ msgstr "Data sorterade i timmar [, genomst. tid, kum. tid, max. tid]"
-
-#~ msgid "Data sorted by hits [, avgts, cumts, maxts]"
-#~ msgstr "Data sorterat i träffar [, genomst. tid, kum. tid, max. tid]"
-
-#~ msgid ""
-#~ "Top not found URLs sorted by hits [, avgts, cumts, maxts, mthd, proto]"
-#~ msgstr ""
-#~ "Flest ej hittade URL:er sorterade i träffar [, genomst. tid, kum. tid, "
-#~ "max. tid, mån-till-dag, proto]proto]"
-
-#~ msgid "Top visitor hosts sorted by hits [, avgts, cumts, maxts]"
-#~ msgstr ""
-#~ "Flest besökares värdnamn sorterade i träffar [, genomst. tid, kum. tid, "
-#~ "max. tid]"
-
-#~ msgid "Top Operating Systems sorted by hits [, avgts, cumts, maxts]"
-#~ msgstr ""
-#~ "Flest operativsystem sorterade i träffar [, genomst. tid, kum. tid, max. "
-#~ "tid]"
-
-#~ msgid "Top Browsers sorted by hits [, avgts, cumts, maxts]"
-#~ msgstr ""
-#~ "Vanligast webbläsare sorterade i träffar [, genomst. tid, kum. tid, max. "
-#~ "tid]"
-
-#~ msgid "Top Requested Referrers sorted by hits [, avgts, cumts, maxts]"
-#~ msgstr ""
-#~ "Flest Hänvisningsförfrågningar sorterade i träffar [, genomst. tid, kum. "
-#~ "tid, max. tid]"
-
-#~ msgid "Top Referring Sites sorted by hits [, avgts, cumts, maxts]"
-#~ msgstr ""
-#~ "Flest hänvisade sidor sorterade i träffar [, genomst. tid, kum. tid, max. "
-#~ "tid]"
-
-#~ msgid "Continent > Country sorted by unique hits [, avgts, cumts, maxts]"
-#~ msgstr ""
-#~ "Kontinent > Land sorterad i unika träffar [, genomst. tid, kum. tid, max. "
-#~ "tid]"
-
-#~ msgid "Top HTTP Status Codes sorted by hits [, avgts, cumts, maxts]"
-#~ msgstr ""
-#~ "Flest HTTP Statuskod sorterade i träffar [, genomst. tid, kum. tid, max. "
-#~ "tid]"
-
-#~ msgid "File types shipped out"
-#~ msgstr "Filtyper skickas ut"
-
-#~ msgid "TLS version and picked algorithm"
-#~ msgstr "TLS-version och plockad algoritm"
+"Diagrammen inkluderar även innevarande dag, där det senaste intervallet "
+"fortfarande pågår."
