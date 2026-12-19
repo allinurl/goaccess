@@ -877,6 +877,27 @@ function WorldMap(selection) {
 	return chart;
 }
 
+// Refresh an open point tooltip from the current data without mouse movement.
+function refreshPointTooltip(selection, formatTooltip, x) {
+	var tooltip = selection.select('.chart-tooltip-wrap');
+	if (tooltip.empty() || tooltip.style('display') !== 'block')
+		return;
+
+	// selectAll preserves the point's bound datum instead of inheriting the chart's.
+	var point = selection.selectAll('g.rects rect.point:hover');
+	var indicator = selection.select('line.indicator');
+	if (point.empty()) {
+		tooltip.style('display', 'none');
+		indicator.style('display', 'none');
+		return;
+	}
+
+	var data = point.datum();
+	tooltip.html(formatTooltip(data))
+		.style('left', x(data) + 'px');
+	indicator.attr('transform', 'translate(' + x(data) + ',0)');
+}
+
 function AreaChart(dualYaxis) {
 	var opts = {};
 	var margin = {
@@ -1426,6 +1447,7 @@ function AreaChart(dualYaxis) {
 			addAxis(g, data);
 			// Add rects
 			addRects(selection, g, data);
+			refreshPointTooltip(selection, formatTooltip, X);
 		});
 	}
 
@@ -1935,6 +1957,7 @@ function BarChart(dualYaxis) {
 			addBars(g, data);
 			// Add rects
 			addRects(selection, g, data);
+			refreshPointTooltip(selection, formatTooltip, X);
 		});
 	}
 

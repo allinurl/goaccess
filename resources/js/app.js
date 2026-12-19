@@ -1897,8 +1897,7 @@ GoAccess.Charts = {
 	reloadChart: function (chart, panel) {
 		d3.select("#chart-" + panel)
 			.datum(this.getPanelData(panel))
-			.call(chart.width($("#chart-" + panel).offsetWidth))
-			.append("div").attr("class", "chart-tooltip-wrap");
+			.call(chart.width($("#chart-" + panel).offsetWidth));
 	},
 
 	// Reload (doesn't redraw) all chart's data
