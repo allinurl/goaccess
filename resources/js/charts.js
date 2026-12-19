@@ -1121,15 +1121,15 @@ function AreaChart(dualYaxis) {
 		if (!dualYaxis) return;
 
 		// Labels
-		var tEnter = svg.selectAll('text.axis-label.y1')
-			.data([null])
+		var text = svg.selectAll('text.axis-label.y1').data([null]);
+		text
 			.enter()
 			.append('text')
 			.attr('class', 'axis-label y1')
 			.attr('y', 10)
+			.merge(text)
+			.attr('x', width - 25)
 			.text(labels.y1);
-
-		dualYaxis && tEnter.attr('x', width - 25);
 	}
 
 	function createSkeleton(svg) {
@@ -1170,9 +1170,6 @@ function AreaChart(dualYaxis) {
 		// Rects
 		g.append('g')
 			.attr('class', 'rects');
-
-		setAxisLabels(svg);
-		setLegendLabels(svg);
 
 		// Mouseover line
 		g.append('line')
@@ -1406,9 +1403,14 @@ function AreaChart(dualYaxis) {
 
 			// if the SVG element doesn't exist, create it
 			if (svg.empty()) {
-				svg = d3.select(this).append('svg').attr('width', width).attr('height', height);
+				svg = d3.select(this).append('svg');
 				createSkeleton(svg);
 			}
+
+			// Keep the viewport and labels aligned with the scales after resizing.
+			svg.attr('width', width).attr('height', height);
+			setAxisLabels(svg);
+			setLegendLabels(svg);
 
 			// Update the inner dimensions.
 			var g = svg.select('g')
@@ -1701,15 +1703,15 @@ function BarChart(dualYaxis) {
 		if (!dualYaxis) return;
 
 		// Labels
-		var tEnter = svg.selectAll('text.axis-label.y1')
-			.data([null])
+		var text = svg.selectAll('text.axis-label.y1').data([null]);
+		text
 			.enter()
 			.append('text')
 			.attr('class', 'axis-label y1')
 			.attr('y', 10)
+			.merge(text)
+			.attr('x', width - 25)
 			.text(labels.y1);
-
-		dualYaxis && tEnter.attr('x', width - 25);
 	}
 
 	function createSkeleton(svg) {
@@ -1738,9 +1740,6 @@ function BarChart(dualYaxis) {
 		// Rects
 		g.append('g')
 			.attr('class', 'rects');
-
-		setAxisLabels(svg);
-		setLegendLabels(svg);
 
 		// Mouseover line
 		g.append('line')
@@ -1915,9 +1914,14 @@ function BarChart(dualYaxis) {
 
 			// if the SVG element doesn't exist, create it
 			if (svg.empty()) {
-				svg = d3.select(this).append('svg').attr('width', width).attr('height', height);
+				svg = d3.select(this).append('svg');
 				createSkeleton(svg);
 			}
+
+			// Keep the viewport and labels aligned with the scales after resizing.
+			svg.attr('width', width).attr('height', height);
+			setAxisLabels(svg);
+			setLegendLabels(svg);
 
 			// Update the inner dimensions.
 			var g = svg.select('g')
