@@ -517,8 +517,9 @@ your particular configuration.
 USER INTERFACE OPTIONS
 .TP
 \fB\-c \-\-config-dialog
-Prompt log/time/date configuration window on program start. Only when curses is
-initialized.
+Prompt for log, date, and time formats on program start, even when they are
+already configured. This option applies only in the interactive terminal when
+reading a log file rather than standard input.
 .TP
 \fB\-i \-\-hl-header
 Color highlight active terminal panel.
@@ -1403,7 +1404,8 @@ Display current storage method. i.e., B+ Tree, Hash.
 Display version information and exit.
 .TP
 \fB\-\-dcf
-Display the path of the default config file when `-p` is not used.
+Display the path of the default config file when `-p` is not used. This option
+only reports the path; it does not create a configuration file.
 .SS
 PERSISTENCE STORAGE OPTIONS
 .TP
@@ -1443,11 +1445,26 @@ Google Cloud Storage and W3C format (IIS).
 .P
 GoAccess allows any custom format string as well.
 .P
-There are two ways to configure the log format.
-The easiest is to run GoAccess with
+To set a custom format in a configuration file, provide
+.I log-format
+and both
+.I date-format
+and
+.IR time-format ,
+or use
+.I datetime-format
+instead of the separate date and time settings. You can pass the configuration
+file explicitly with
+.IR "goaccess access.log -p ~/.goaccessrc" .
+Use
+.I --dcf
+to find the default configuration file instead.
+.P
+In the interactive terminal, when reading a log file rather than standard
+input, GoAccess opens the format dialog if any required format is missing. The
+dialog can appear even when the configuration file was loaded. Omit
 .I -c
-to prompt a configuration window. Otherwise, it can be configured under
-~/.goaccessrc or the %sysconfdir%.
+if you do not want to force it to open.
 .IP "time-format"
 The
 .I time-format
