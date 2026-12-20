@@ -378,7 +378,7 @@ load_sort_win (WINDOW *main_win, GModule module, GSort *sort) {
   menu->items = (GItem *) xcalloc (n, sizeof (GItem));
 
   for (i = 0; i < n; ++i) {
-    GSortField field = sort_choices[module][opts[i]];
+    GSortField field = opts[i];
     if (SORT_BY_HITS == field) {
       menu->items[i].name = alloc_string (MTRC_HITS_LBL);
       if (sort->field == SORT_BY_HITS) {
@@ -469,31 +469,8 @@ load_sort_win (WINDOW *main_win, GModule module, GSort *sort) {
     case 0x0a:
     case 0x0d:
     case KEY_ENTER:
-      gmenu_driver (menu, REQ_SEL);
-      for (i = 0; i < n; ++i) {
-        if (menu->items[i].checked != 1)
-          continue;
-        if (strcmp ("Hits", menu->items[i].name) == 0)
-          sort->field = SORT_BY_HITS;
-        else if (strcmp ("Visitors", menu->items[i].name) == 0)
-          sort->field = SORT_BY_VISITORS;
-        else if (strcmp ("Data", menu->items[i].name) == 0)
-          sort->field = SORT_BY_DATA;
-        else if (strcmp ("Tx. Amount", menu->items[i].name) == 0)
-          sort->field = SORT_BY_BW;
-        else if (strcmp ("Avg. T.S.", menu->items[i].name) == 0)
-          sort->field = SORT_BY_AVGTS;
-        else if (strcmp ("Cum. T.S.", menu->items[i].name) == 0)
-          sort->field = SORT_BY_CUMTS;
-        else if (strcmp ("Max. T.S.", menu->items[i].name) == 0)
-          sort->field = SORT_BY_MAXTS;
-        else if (strcmp ("Protocol", menu->items[i].name) == 0)
-          sort->field = SORT_BY_PROT;
-        else if (strcmp ("Method", menu->items[i].name) == 0)
-          sort->field = SORT_BY_MTHD;
-        quit = 0;
-        break;
-      }
+      sort->field = opts[menu->idx];
+      quit = 0;
       break;
     case KEY_RESIZE:
     case 'q':
