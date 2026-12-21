@@ -270,10 +270,6 @@ if WITH_RDYNAMIC
 AM_LDFLAGS = -rdynamic
 endif
 
-if WITH_ZLIB
-AM_LDFLAGS = -lz
-endif
-
 goaccess_LDADD = -lm
 
 AM_CFLAGS += -Wall -Wextra -Wnested-externs -Wformat=2 -g
