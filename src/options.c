@@ -879,12 +879,16 @@ parse_long_opt (const char *name, const char *oarg) {
     conf.unix_socket = oarg;
 
   /* FIFO in (read) */
-  if (!strcmp ("fifo-in", name))
-    conf.fifo_in = oarg;
+  if (!strcmp ("fifo-in", name)) {
+    free ((char *) conf.fifo_in);
+    conf.fifo_in = xstrdup (oarg);
+  }
 
   /* FIFO out (write) */
-  if (!strcmp ("fifo-out", name))
-    conf.fifo_out = oarg;
+  if (!strcmp ("fifo-out", name)) {
+    free ((char *) conf.fifo_out);
+    conf.fifo_out = xstrdup (oarg);
+  }
 
   /* run program as a Unix daemon */
   if (!strcmp ("daemonize", name))
