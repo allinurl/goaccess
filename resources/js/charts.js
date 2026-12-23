@@ -350,7 +350,11 @@ function WorldMap(selection) {
 			.html();
 		return Hogan.compile(template)
 			.render({
-				'data': out
+				'data': out,
+				'labels': {
+					y0: opts.d3.y0.label,
+					y1: (opts.d3.y1 || {}).label
+				}
 			});
 	}
 
@@ -1362,7 +1366,8 @@ function AreaChart(dualYaxis) {
 
 		var template = d3.select('#tpl-chart-tooltip').html();
 		return Hogan.compile(template).render({
-			'data': d
+			'data': d,
+			'labels': labels
 		});
 	}
 
@@ -1874,7 +1879,8 @@ function BarChart(dualYaxis) {
 
 		var template = d3.select('#tpl-chart-tooltip').html();
 		return Hogan.compile(template).render({
-			'data': d
+			'data': d,
+			'labels': labels
 		});
 	}
 
