@@ -471,7 +471,7 @@ init_modules (void) {
 
 /* Get the logs size.
  *
- * If log was piped (from stdin), 0 is returned.
+ * If log was piped (from stdin), the bytes read so far are used as its size.
  * On success, it adds up all log sizes and its value is returned.
  * if --log-size was specified, it will be returned explicitly */
 intmax_t
@@ -485,7 +485,7 @@ get_log_sizes (void) {
 
   for (i = 0; i < conf.filenames_idx; ++i) {
     if (conf.filenames[i][0] == '-' && conf.filenames[i][1] == '\0')
-      size += 0;
+      size += conf.stdin_size;
     else
       size += file_size (conf.filenames[i]);
   }
