@@ -368,25 +368,27 @@ djb2 (const unsigned char *str) {
  * If match found, 0 is returned. */
 static int
 wc_match (const char *wc, char *str) {
-  while (*wc && *str) {
-    if (*wc == '*') {
-      while (*wc && *wc == '*')
-        wc++;
-      if (!*wc)
-        return 1;
+  const char *star = NULL;
+  char *mark = NULL;
 
-      while (*str && *str != *wc)
-        str++;
-    } else if (*wc == '?' || *wc == *str) {
+  while (*str) {
+    if (*wc == '*') {
+      star = ++wc;
+      mark = str;
+    } else if (*wc == '?' || (*wc && *wc == *str)) {
       wc++;
       str++;
+    } else if (star) {
+      wc = star;
+      str = ++mark;
     } else {
-      break;
+      return 0;
     }
   }
-  if (!*wc && !*str)
-    return 1;
-  return 0;
+  while (*wc == '*')
+    wc++;
+
+  return !*wc;
 }
 
 /**
