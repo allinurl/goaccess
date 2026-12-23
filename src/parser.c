@@ -1132,7 +1132,7 @@ parse_secs_to_usecs (const char *tkn) {
   if (!(usecs >= 0 && usecs < UINT64_RANGE_END))
     return 0;
 
-  return (uint64_t) usecs;
+  return (uint64_t) (usecs + 0.5);
 }
 
 /* Parse the log string given log format rule.
