@@ -1033,6 +1033,10 @@ mask_ip_address (const char *host, char *masked, size_t size, unsigned int level
     return 0;
 
   keep = keep6[level - 1];
+  /* An IPv4-mapped address (::ffff:a.b.c.d) carries the IPv4 address in its
+   * last four bytes; mask those as IPv4 instead of clearing all of them. */
+  if (IN6_IS_ADDR_V4MAPPED (&addr6))
+    keep = sizeof (addr6.s6_addr) - sizeof (addr4) + keep4[level - 1];
   memset (addr6.s6_addr + keep, 0, sizeof (addr6.s6_addr) - keep);
   return inet_ntop (AF_INET6, &addr6, masked, size) != NULL;
 }
