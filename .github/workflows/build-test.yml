@@ -93,6 +93,13 @@ jobs:
           ./goaccess vcommon.log --log-format=VCOMMON -o ${output_dir}/vcommon.json --json-pretty-print
           jq -e '(.general.valid_requests == 1) and any(.vhosts.data[]; .data == "test")' ${output_dir}/vcommon.json
 
+      - name: Run non-standard status codes
+        run: |
+          printf '1.2.3.4 - - [01/Jul/2013:06:20:38 -0500] "GET / HTTP/1.1" %s 1 "-" "status-test"\n' 460 463 464 527 529 530 > status.log
+          ./goaccess status.log --log-format=COMBINED -o ${output_dir}/status.json
+          jq -e '.general.failed_requests == 0' ${output_dir}/status.json
+          jq -e '[.status_codes.data[].items[].data[0:3]] | sort == ["460", "463", "464", "527", "529", "530"]' ${output_dir}/status.json
+
       - name: Run static output resolver
         run: |
           printf '%s\n' '127.0.0.1 - - [01/Jul/2013:06:20:38 -0500] "GET / HTTP/1.1" 200 1 "-" "resolver-test"' > resolver.log
