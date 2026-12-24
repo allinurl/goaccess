@@ -101,5 +101,15 @@ jobs:
           printf '%s\n' "${resolver_output}" | tr '\r' '\n' | grep -F '1/1 (0 pending)'
           jq -e '(.hosts.data | length) == 1 and (.hosts.data[0].hostname | type) == "string" and (.hosts.data[0].hostname | length) > 0' ${output_dir}/resolver.json
 
+      - name: Run anonymized IPv4-mapped hosts
+        run: |
+          printf '%s\n' \
+            '::ffff:192.0.2.10 - - [01/Jul/2013:06:20:38 -0500] "GET / HTTP/1.1" 200 1 "-" "anon-test"' \
+            '::ffff:198.51.100.7 - - [01/Jul/2013:06:20:39 -0500] "GET / HTTP/1.1" 200 1 "-" "anon-test"' > anon.log
+          ./goaccess anon.log --log-format=COMBINED --anonymize-ip -o ${output_dir}/anon.json --json-pretty-print
+          jq -e '[.hosts.data[].data] | sort == ["::ffff:192.0.2.0", "::ffff:198.51.100.0"]' ${output_dir}/anon.json
+          ./goaccess anon.log --log-format=COMBINED --anonymize-ip --anonymize-level=3 -o ${output_dir}/anon3.json --json-pretty-print
+          jq -e '[.hosts.data[].data] | sort == ["::ffff:192.0.0.0", "::ffff:198.0.0.0"]' ${output_dir}/anon3.json
+
       - name: Make distclean
         run: sudo make distclean
