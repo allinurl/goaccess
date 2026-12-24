@@ -616,6 +616,19 @@ The JSON object passed needs to be a one line JSON string. For instance,
 .nf
 \-\-html-prefs='{"theme":"bright","perPage":5,"layout":"horizontal","showTables":true,"visitors":{"plot":{"chartType":"bar"}}}'
 .fi
+.IP
+To reuse existing report preferences, adjust the settings in the HTML report.
+In the browser developer tools, inspect Local Storage for the report's origin
+and copy the value of \fBAppPrefs\fP, if present. Use that one-line JSON as the
+argument to \fB\-\-html-prefs\fP, quoting it for your shell as in the example
+above. Saved preferences in the browser for the same origin take precedence
+over the corresponding defaults. To see the new defaults, open the report in
+a browser profile without saved report preferences.
+.IP
+To link directly to a displayed panel, open the report's panel navigation menu
+and copy the panel's link. For example, the visit time panel uses the fragment
+\fB#visit_time\fP. Available panel links depend on which panels are enabled in
+the generated report.
 .TP
 \fB\-\-json-pretty-print
 Format JSON output using tabs and newlines.
