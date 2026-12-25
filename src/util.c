@@ -597,9 +597,10 @@ ip_in_range (const char *ip) {
       end = dash + 1;
     }
 
-    /* matches single IP */
+    /* matches single IP; an IPv6 address can be spelled in several ways, so
+     * compare its value as well */
     if (end == NULL) {
-      if (strcmp (ip, start) == 0) {
+      if (strcmp (ip, start) == 0 || within_range (ip, start, start)) {
         free (start);
         return 1;
       }
