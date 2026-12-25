@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Goaccess\n"
@@ -50,9 +51,8 @@ msgid "[q]uit GoAccess"
 msgstr "[q]Sair GoAccess"
 
 #: src/labels.h:60
-#, fuzzy
 msgid "[?] Help [w] Compare [Enter] Exp. Panel"
-msgstr "[?] Ajuda [Enter] Exp. Panel"
+msgstr "[?] Ajuda [w] Comparar [Enter] Exp. Panel"
 
 #: src/labels.h:61
 msgid "Dashboard"
@@ -88,7 +88,7 @@ msgstr "Req. Inválidas"
 
 #: src/labels.h:70
 msgid "Log Parsing Time"
-msgstr ""
+msgstr "Tempo de Análise do Log"
 
 #: src/labels.h:71
 msgid "Log Size"
@@ -108,7 +108,7 @@ msgstr "Requisições"
 
 #: src/labels.h:75
 msgid "Req/s"
-msgstr ""
+msgstr "Req/s"
 
 #: src/labels.h:76
 msgid "Static Files"
@@ -119,9 +119,8 @@ msgid "Not Found"
 msgstr "Não Encontrado"
 
 #: src/labels.h:78 src/labels.h:167
-#, fuzzy
 msgid "Requested URLs"
-msgstr "Requisições"
+msgstr "URLs Requisitadas"
 
 #: src/labels.h:79
 msgid "Unique Visitors"
@@ -137,199 +136,214 @@ msgstr "Requisições Estáticas"
 
 #: src/labels.h:83
 msgid "HTTP 4xx/5xx"
-msgstr ""
+msgstr "HTTP 4xx/5xx"
 
 #: src/labels.h:84
 msgid ""
 "Requests returning HTTP 4xx or 5xx status codes, including 404s. Repeated "
 "requests count individually. See HTTP Status Codes for the breakdown."
 msgstr ""
+"Requisições que retornaram códigos de status HTTP 4xx ou 5xx, incluindo 404. "
+"Requisições repetidas são contadas individualmente. Veja o detalhamento em "
+"Códigos de Status HTTP."
 
 #: src/labels.h:87
 msgid "Traffic"
-msgstr ""
+msgstr "Tráfego"
 
 #: src/labels.h:88
-#, fuzzy
 msgid "Content & Errors"
-msgstr "4xx Erros do cliente"
+msgstr "Conteúdo e Erros"
 
 #: src/labels.h:89
 msgid "Log"
-msgstr ""
+msgstr "Log"
 
 #: src/labels.h:90
 msgid "LPT"
-msgstr ""
+msgstr "Análise"
 
 #: src/labels.h:91
 msgid "Bandwidth"
-msgstr ""
+msgstr "Banda"
 
 #: src/labels.h:92
 msgid "Report"
-msgstr ""
+msgstr "Relatório"
 
 #: src/labels.h:93
 msgid "Window"
-msgstr ""
+msgstr "Janela"
 
 #: src/labels.h:94
 msgid "Change"
-msgstr ""
+msgstr "Variação"
 
 #: src/labels.h:95
 msgid "w next  W prev"
-msgstr ""
+msgstr "w próx.  W ant."
 
 #: src/labels.h:96
 msgid "Report totals; use w/W to select a comparison."
-msgstr ""
+msgstr "Totais do relatório; use w/W para escolher uma comparação."
 
 #: src/labels.h:97
 msgid "Report totals; comparisons disabled (--compare-window=off)."
-msgstr ""
+msgstr "Totais do relatório; comparações desativadas (--compare-window=off)."
 
 #: src/labels.h:98
 msgid "Insufficient comparison history; showing report totals."
-msgstr ""
+msgstr "Histórico insuficiente para comparar; exibindo totais do relatório."
 
 #: src/labels.h:99
 msgid "Off = report totals"
-msgstr ""
+msgstr "Desl. = totais do relatório"
 
 #: src/labels.h:100
 msgid "Completed days; latest log day excluded"
-msgstr ""
+msgstr "Dias completos; exclui o último dia do log"
 
 #: src/labels.h:101
 msgid "Completed hours; latest log hour excluded"
-msgstr ""
+msgstr "Horas completas; exclui a última hora do log"
 
 #: src/labels.h:102
 msgid "zero/unchanged"
-msgstr ""
+msgstr "zero/sem variação"
 
 #: src/labels.h:103
 msgid "- unavailable"
-msgstr ""
+msgstr "- indisponível"
 
 #: src/labels.h:104
 msgid "n/a no baseline"
-msgstr ""
+msgstr "n/d sem base de comparação"
 
 #: src/labels.h:105
 msgid "Enlarge terminal to see the overview tables."
-msgstr ""
+msgstr "Aumente o terminal para ver as tabelas da visão geral."
 
 #: src/labels.h:108
 msgid "Compare"
-msgstr ""
+msgstr "Comparar"
 
 #: src/labels.h:109
 msgid "n/a"
-msgstr ""
+msgstr "n/d"
 
 #: src/labels.h:110
 msgid "Off"
-msgstr ""
+msgstr "Desl."
 
 #: src/labels.h:111
 msgid "1 hour"
-msgstr ""
+msgstr "1 hora"
 
 #: src/labels.h:112
 msgid "6 hours"
-msgstr ""
+msgstr "6 horas"
 
 #: src/labels.h:113
 msgid "12 hours"
-msgstr ""
+msgstr "12 horas"
 
 #: src/labels.h:114
 msgid "3 days"
-msgstr ""
+msgstr "3 dias"
 
 #: src/labels.h:115
 msgid "1 day"
-msgstr ""
+msgstr "1 dia"
 
 #: src/labels.h:116
 msgid "7 days"
-msgstr ""
+msgstr "7 dias"
 
 #: src/labels.h:117
 msgid "14 days"
-msgstr ""
+msgstr "14 dias"
 
 #: src/labels.h:118
 msgid "30 days"
-msgstr ""
+msgstr "30 dias"
 
 #: src/labels.h:119
 msgid "Insufficient history"
-msgstr ""
+msgstr "Histórico insuficiente"
 
 #: src/labels.h:120
 msgid "No previous activity"
-msgstr ""
+msgstr "Sem atividade anterior"
 
 #: src/labels.h:121
 msgid "Selected period"
-msgstr ""
+msgstr "Período selecionado"
 
 #: src/labels.h:122
-#, fuzzy
 msgid "Previous period"
-msgstr "Anterior"
+msgstr "Período anterior"
 
 #: src/labels.h:123
 msgid "vs"
-msgstr ""
+msgstr "vs."
 
 #: src/labels.h:124
 msgid ""
 "Compares completed log hours or days. The command-line limit controls the "
 "available windows and retained history. Both periods need complete history."
 msgstr ""
+"Compara horas ou dias completos do log. O limite definido na linha de "
+"comando controla as janelas disponíveis e o histórico mantido. Os dois "
+"períodos precisam de histórico completo."
 
 #: src/labels.h:125
 msgid ""
 "Counts each IP and user-agent once within the whole period, independently of "
 "date specificity."
 msgstr ""
+"Conta cada par de IP e agente de usuário uma única vez em todo o período, "
+"independentemente da especificidade da data."
 
 #: src/labels.h:126
 msgid "Activity over each period: solid = selected; dashed = previous"
 msgstr ""
+"Atividade em cada período: linha contínua = selecionado; tracejada = anterior"
 
 #: src/labels.h:127
 msgid ""
 "Hover or tap to inspect samples. When focused, use Left and Right arrows; "
 "Escape closes the tooltip."
 msgstr ""
+"Passe o mouse ou toque para inspecionar as amostras. Com o foco no gráfico, "
+"use as setas para a esquerda e para a direita; Escape fecha a dica."
 
 #: src/labels.h:128
 msgid "Counts each distinct entry once within the whole period."
-msgstr ""
+msgstr "Conta cada entrada distinta uma única vez em todo o período."
 
 #: src/labels.h:129
 msgid ""
 "Distinct entries per sample: solid = selected; dashed = previous. Sample "
 "counts can sum to more than the period total."
 msgstr ""
+"Entradas distintas por amostra: linha contínua = selecionado; tracejada = "
+"anterior. A soma das amostras pode ser maior que o total do período."
 
 #: src/labels.h:130
 msgid ""
 "Total Requests includes parsing failures and excluded records without "
 "retained timing information, so it has no time comparison."
 msgstr ""
+"O total de Requisições inclui falhas de análise e registros excluídos sem "
+"informação de horário, por isso não há comparação temporal."
 
 #: src/labels.h:131
 msgid ""
 "Parsing failures may not have usable timestamps, so Failed Requests has no "
 "time comparison."
 msgstr ""
+"Falhas de análise podem não ter data e hora utilizáveis, por isso Req. "
+"Inválidas não tem comparação temporal."
 
 #: src/labels.h:134
 msgid "Hits"
@@ -353,7 +367,7 @@ msgstr "v%"
 
 #: src/labels.h:140
 msgid "tx%"
-msgstr ""
+msgstr "tx%"
 
 #: src/labels.h:141
 msgid "Avg. T.S."
@@ -389,7 +403,7 @@ msgstr "Cidade"
 
 #: src/labels.h:149 src/labels.h:258 src/labels.h:262
 msgid "ASN"
-msgstr ""
+msgstr "ASN"
 
 #: src/labels.h:150
 msgid "Country"
@@ -420,18 +434,16 @@ msgid "Hits having the same IP, date and agent are a unique visit."
 msgstr "Requisições com o mesmo IP, data e agente são uma visita única."
 
 #: src/labels.h:169
-#, fuzzy
 msgid "Requests by URL"
-msgstr "Requisições"
+msgstr "Requisições por URL"
 
 #: src/labels.h:171
 msgid "Requests"
 msgstr "Requisições"
 
 #: src/labels.h:176
-#, fuzzy
 msgid "Static requests by URL"
-msgstr "Requisições Estáticas"
+msgstr "Requisições estáticas por URL"
 
 #: src/labels.h:181
 msgid "Time Distribution"
@@ -439,7 +451,7 @@ msgstr "Requisições Por Hora"
 
 #: src/labels.h:183
 msgid "Requests by time of day"
-msgstr ""
+msgstr "Requisições por hora do dia"
 
 #: src/labels.h:185
 msgid "Time"
@@ -451,7 +463,7 @@ msgstr "Hosts Virtuais"
 
 #: src/labels.h:190
 msgid "Requests by virtual host"
-msgstr ""
+msgstr "Requisições por host virtual"
 
 #: src/labels.h:195
 msgid "Remote User (HTTP authentication)"
@@ -459,7 +471,7 @@ msgstr "Usuário Remoto (Autenticação HTTP)"
 
 #: src/labels.h:197
 msgid "Requests by authenticated user"
-msgstr ""
+msgstr "Requisições por usuário autenticado"
 
 #: src/labels.h:199
 msgid "Remote User"
@@ -467,15 +479,15 @@ msgstr "Usuário Remoto"
 
 #: src/labels.h:202
 msgid "The cache status of the object served"
-msgstr ""
+msgstr "O status de cache do objeto servido"
 
 #: src/labels.h:204
 msgid "Requests by cache status"
-msgstr ""
+msgstr "Requisições por status de cache"
 
 #: src/labels.h:206
 msgid "Cache Status"
-msgstr ""
+msgstr "Status do Cache"
 
 #: src/labels.h:209
 msgid "Not Found URLs (404s)"
@@ -483,15 +495,15 @@ msgstr "URLs Não Encontradas (404)"
 
 #: src/labels.h:211
 msgid "Requests for URLs not found (404s)"
-msgstr ""
+msgstr "Requisições para URLs não encontradas (404)"
 
 #: src/labels.h:216
 msgid "Visitor Hostnames and IPs"
-msgstr "Endereços IPv4"
+msgstr "Hostnames e IPs dos Visitantes"
 
 #: src/labels.h:218
 msgid "Requests by visitor hostname or IP address"
-msgstr ""
+msgstr "Requisições por hostname ou IP do visitante"
 
 #: src/labels.h:220
 msgid "Hosts"
@@ -502,9 +514,8 @@ msgid "Operating Systems"
 msgstr "Sistemas Operacionais"
 
 #: src/labels.h:225
-#, fuzzy
 msgid "Requests by operating system"
-msgstr "Sistemas Operacionais"
+msgstr "Requisições por sistema operacional"
 
 #: src/labels.h:227
 msgid "OS"
@@ -516,26 +527,23 @@ msgstr "Navegadores"
 
 #: src/labels.h:232
 msgid "Requests by browser"
-msgstr ""
+msgstr "Requisições por navegador"
 
 #: src/labels.h:237
-#, fuzzy
 msgid "Referrer URLs"
-msgstr "URLs Referenciadas"
+msgstr "URLs Referenciadoras"
 
 #: src/labels.h:239
-#, fuzzy
 msgid "Requests by referrer URL"
-msgstr "URLs Referenciadas"
+msgstr "Requisições por URL referenciadora"
 
 #: src/labels.h:244 src/labels.h:248
 msgid "Referring Sites"
 msgstr "Sites Referenciados"
 
 #: src/labels.h:246
-#, fuzzy
 msgid "Requests by referring site"
-msgstr "Sites Referenciados"
+msgstr "Requisições por site referenciador"
 
 #: src/labels.h:251 src/labels.h:255
 msgid "Geo Location"
@@ -543,20 +551,19 @@ msgstr "Geo Localização"
 
 #: src/labels.h:253
 msgid "Requests by geographic location"
-msgstr ""
+msgstr "Requisições por localização geográfica"
 
 #: src/labels.h:260
 msgid "Autonomous System Numbers/Organizations (ASNs)"
-msgstr ""
+msgstr "Números/Organizações de Sistema Autônomo (ASN)"
 
 #: src/labels.h:265
 msgid "HTTP Status Codes"
 msgstr "Codigos de Status HTTP"
 
 #: src/labels.h:267
-#, fuzzy
 msgid "Requests by HTTP status code"
-msgstr "Codigos de Status HTTP"
+msgstr "Requisições por código de status HTTP"
 
 #: src/labels.h:269
 msgid "Status Codes"
@@ -564,23 +571,23 @@ msgstr "Codigos de Status"
 
 #: src/labels.h:272 src/labels.h:276
 msgid "MIME Types"
-msgstr ""
+msgstr "Tipos MIME"
 
 #: src/labels.h:274
 msgid "Requests by media type"
-msgstr ""
+msgstr "Requisições por tipo de mídia"
 
 #: src/labels.h:279
 msgid "Encryption settings"
-msgstr ""
+msgstr "Configurações de criptografia"
 
 #: src/labels.h:281
 msgid "TLS version, cipher suite, and key exchange group"
-msgstr ""
+msgstr "Versão do TLS, conjunto de cifras e grupo de troca de chaves"
 
 #: src/labels.h:283
 msgid "TLS Settings"
-msgstr ""
+msgstr "Configurações de TLS"
 
 #: src/labels.h:286 src/labels.h:290
 msgid "UTM Campaigns"
@@ -615,11 +622,11 @@ msgstr "(utm_term não definido)"
 
 #: src/labels.h:304 src/labels.h:308
 msgid "IP Version"
-msgstr ""
+msgstr "Versão do IP"
 
 #: src/labels.h:306
 msgid "Client address family from the access log"
-msgstr ""
+msgstr "Família de endereço do cliente segundo o log de acesso"
 
 #: src/labels.h:312
 msgid "[ ] case sensitive"
@@ -692,7 +699,7 @@ msgstr "[UP/DOWN] para rolar - [q] para sair"
 
 #: src/labels.h:360
 msgid "Persistence Warning"
-msgstr ""
+msgstr "Aviso de Persistência"
 
 #: src/labels.h:362
 msgid ""
@@ -700,10 +707,13 @@ msgid ""
 "--http-method and --http-protocol cannot be validated.\n"
 "Rebuild it if request rows are grouped unexpectedly."
 msgstr ""
+"Este banco de dados é anterior aos metadados de agrupamento de requisições.\n"
+"--http-method e --http-protocol não podem ser validados.\n"
+"Recrie-o se as linhas de requisição forem agrupadas de forma inesperada."
 
 #: src/labels.h:368
 msgid "In-Memory with On-Disk Persistent Storage."
-msgstr ""
+msgstr "Em memória com armazenamento persistente em disco."
 
 #: src/labels.h:372
 msgid "Format Errors - Verify your log/date/time format"
@@ -711,7 +721,7 @@ msgstr "Formato de Erros - Verifique seu formato de log/data/hora"
 
 #: src/labels.h:374
 msgid "Use --invalid-requests option to store such lines in a file."
-msgstr ""
+msgstr "Use a opção --invalid-requests para salvar essas linhas em um arquivo."
 
 #: src/labels.h:376
 msgid "No date format was found on your conf file."
@@ -731,7 +741,7 @@ msgstr "Nenhum arquivo de configuração padrão foi encontrado."
 
 #: src/labels.h:384
 msgid "You may specify one with"
-msgstr "Você pode especificar uma largura"
+msgstr "Você pode especificar um com"
 
 #: src/labels.h:386
 msgid "producing the following errors"
@@ -765,15 +775,15 @@ msgstr "'%1$s' painel está desativado"
 
 #: src/labels.h:400
 msgid "No input data was provided nor was there data to restore."
-msgstr ""
+msgstr "Nenhum dado de entrada foi fornecido e não havia dados para restaurar."
 
 #: src/labels.h:402
 msgid "Unable to allocate memory for a log instance."
-msgstr ""
+msgstr "Não foi possível alocar memória para uma instância de log."
 
 #: src/labels.h:404
 msgid "Unable to find the given log."
-msgstr ""
+msgstr "Não foi possível encontrar o log informado."
 
 #: src/labels.h:408
 msgid "For more details visit"
@@ -816,7 +826,6 @@ msgid "Dark Blue"
 msgstr "Azul Escuro"
 
 #: src/labels.h:430
-#, fuzzy
 msgid "Dark Purple"
 msgstr "Roxo Escuro"
 
@@ -846,7 +855,7 @@ msgstr "Ocultar tabelas em dispositivos pequenos"
 
 #: src/labels.h:444
 msgid "Toggle Panel"
-msgstr ""
+msgstr "Alternar Painel"
 
 #: src/labels.h:446
 msgid "Layout"
@@ -862,7 +871,7 @@ msgstr "Vertical"
 
 #: src/labels.h:452
 msgid "WideScreen"
-msgstr ""
+msgstr "Tela Larga"
 
 #: src/labels.h:454
 msgid "File Options"
@@ -914,11 +923,11 @@ msgstr "Barra"
 
 #: src/labels.h:478
 msgid "World Map"
-msgstr ""
+msgstr "Mapa-múndi"
 
 #: src/labels.h:480
 msgid "Azimuthal/Globe"
-msgstr ""
+msgstr "Azimutal/Globo"
 
 #: src/labels.h:482
 msgid "Plot Metric"
@@ -930,7 +939,7 @@ msgstr "Colunas da Tabela"
 
 #: src/labels.h:488
 msgid "0xx Unofficial Codes"
-msgstr ""
+msgstr "0xx Códigos não oficiais"
 
 #: src/labels.h:490
 msgid "1xx Informational"
@@ -954,7 +963,7 @@ msgstr "5xx Erros do servidor"
 
 #: src/labels.h:501
 msgid "0 - Caddy: Unhandled - No configured routes"
-msgstr ""
+msgstr "0 - Caddy: Não tratado - Nenhuma rota configurada"
 
 #: src/labels.h:503
 msgid "100 - Continue: Server received the initial part of the request"
@@ -1004,7 +1013,7 @@ msgstr "208 - Já Relatado: WebDAV; RFC 5842"
 
 #: src/labels.h:525
 msgid "218 - This is fine: Apache servers. A catch-all error condition"
-msgstr ""
+msgstr "218 - This is fine: Servidores Apache. Uma condição genérica de erro"
 
 #: src/labels.h:527
 msgid "300 - Multiple Choices: Multiple options for the resource"
@@ -1035,9 +1044,8 @@ msgid "307 - Temporary Redirect: Resource temporarily moved"
 msgstr "307 - Redirecionamento Temporário: Recurso temporariamente movido"
 
 #: src/labels.h:541
-#, fuzzy
 msgid "308 - Permanent Redirect"
-msgstr "402 - Pagamento Exigido"
+msgstr "308 - Redirecionamento Permanente"
 
 #: src/labels.h:543
 msgid "400 - Bad Request: The syntax of the request is invalid"
@@ -1118,15 +1126,15 @@ msgstr "417 - Falha na Expectativa"
 
 #: src/labels.h:579
 msgid "418 - I'm a teapot"
-msgstr ""
+msgstr "418 - Sou um bule de chá"
 
 #: src/labels.h:581
 msgid "419 - Page Expired: Laravel Framework when a CSRF Token is missing"
-msgstr ""
+msgstr "419 - Página Expirada: Laravel Framework quando falta um token CSRF"
 
 #: src/labels.h:583
 msgid "420 - Method Failure: Spring Framework when a method has failed"
-msgstr ""
+msgstr "420 - Falha no Método: Spring Framework quando um método falhou"
 
 #: src/labels.h:585
 msgid "421 - Misdirected Request"
@@ -1151,9 +1159,8 @@ msgstr ""
 "diferente"
 
 #: src/labels.h:595
-#, fuzzy
 msgid "428 - Precondition Required"
-msgstr "428 - Pré-Requisito Obrigatório"
+msgstr "428 - Pré-Condição Necessária"
 
 #: src/labels.h:597
 msgid "429 - Too Many Requests: The user has sent too many requests"
@@ -1165,28 +1172,28 @@ msgid ""
 "430 - Request Header Fields Too Large: Too many URLs are requested within a "
 "certain time frame"
 msgstr ""
+"430 - Campos de Cabeçalho da Requisição Muito Grandes: URLs demais foram "
+"solicitadas em um determinado intervalo de tempo"
 
 #: src/labels.h:601
-#, fuzzy
 msgid "431 - Request Header Fields Too Large"
-msgstr "431 - Campos de Cabeçalho de requisição muito grande"
+msgstr "431 - Campos de Cabeçalho da Requisição Muito Grandes"
 
 #: src/labels.h:603
 msgid "440 - Login Time-out: The client's session has expired"
-msgstr ""
+msgstr "440 - Tempo Limite de Login: A sessão do cliente expirou"
 
 #: src/labels.h:605
-#, fuzzy
 msgid "449 - Retry With: The server cannot honour the request"
-msgstr ""
-"408 - Tempo Limite da Solicitação: O servidor expirou aguardando a "
-"solicitação"
+msgstr "449 - Repetir Com: O servidor não pode atender à requisição"
 
 #: src/labels.h:607
 msgid ""
 "450 - Blocked by Windows Parental Controls: The Microsoft extension code "
 "indicated"
 msgstr ""
+"450 - Bloqueado pelo Controle dos Pais do Windows: Código de extensão da "
+"Microsoft"
 
 #: src/labels.h:609
 msgid "451 - Unavailable For Legal Reasons"
@@ -1198,17 +1205,19 @@ msgstr "444 - (Nginx) Conexão fechada sem enviar cabeçalhos"
 
 #: src/labels.h:613
 msgid "460 - AWS Elastic Load Balancing: Client closed the connection "
-msgstr ""
+msgstr "460 - AWS Elastic Load Balancing: O cliente fechou a conexão "
 
 #: src/labels.h:615
 msgid ""
 "463 - AWS Elastic Load Balancing: The load balancer received more than 30 IP "
 "addresses"
 msgstr ""
+"463 - AWS Elastic Load Balancing: O balanceador de carga recebeu mais de 30 "
+"endereços IP"
 
 #: src/labels.h:617
 msgid "464 - AWS Elastic Load Balancing: Incompatible protocol versions"
-msgstr ""
+msgstr "464 - AWS Elastic Load Balancing: Versões de protocolo incompatíveis"
 
 #: src/labels.h:619
 msgid "494 - (Nginx) Request Header Too Large"
@@ -1228,7 +1237,7 @@ msgstr "497 - (Nginx) Requisição HTTP enviada para a porta HTTPS"
 
 #: src/labels.h:627
 msgid "498 - Invalid Token: an expired or otherwise invalid token"
-msgstr ""
+msgstr "498 - Token Inválido: um token expirado ou inválido por outro motivo"
 
 #: src/labels.h:629
 msgid "499 - (Nginx) Connection closed by client while processing request"
@@ -1262,7 +1271,7 @@ msgstr "505 - Versão HTTP Não Suportada"
 
 #: src/labels.h:643
 msgid "509 - Bandwidth Limit Exceeded: The server has exceeded the bandwidth"
-msgstr ""
+msgstr "509 - Limite de Banda Excedido: O servidor excedeu a largura de banda"
 
 #: src/labels.h:645
 msgid "520 - CloudFlare - Web server is returning an unknown error"
@@ -1289,97 +1298,109 @@ msgid ""
 "525 - SSL Handshake Failed: Cloudflare could not negotiate a SSL/TLS "
 "handshake"
 msgstr ""
+"525 - Falha no Handshake SSL: A Cloudflare não conseguiu negociar um "
+"handshake SSL/TLS"
 
 #: src/labels.h:657
 msgid ""
 "526 - Invalid SSL Certificate: Cloudflare could not validate the SSL "
 "certificate"
 msgstr ""
+"526 - Certificado SSL Inválido: A Cloudflare não conseguiu validar o "
+"certificado SSL"
 
 #: src/labels.h:659
 msgid "527 - Railgun Error: An interrupted connection"
-msgstr ""
+msgstr "527 - Erro do Railgun: Uma conexão interrompida"
 
 #: src/labels.h:661
 msgid "529 - Site is overloaded: A site can not process the request"
-msgstr ""
+msgstr "529 - Site sobrecarregado: O site não consegue processar a requisição"
 
 #: src/labels.h:663
 msgid "530 - Site is frozen: A site has been frozen due to inactivity"
-msgstr ""
+msgstr "530 - Site congelado: O site foi congelado por inatividade"
 
 #: src/labels.h:665
 msgid ""
 "540 - Temporarily Disabled: The requested endpoint has been temporarily "
 "disabled"
 msgstr ""
+"540 - Temporariamente Desativado: O endpoint solicitado foi temporariamente "
+"desativado"
 
 #: src/labels.h:667
-#, fuzzy
 msgid "561 - Unauthorized: An error around authentication"
-msgstr "401 - Não Autorizado: Solicitação precisa de autenticação de usuário"
+msgstr "561 - Não Autorizado: Um erro relacionado à autenticação"
 
 #: src/labels.h:669
 msgid ""
 "598 - Network read timeout error: some HTTP proxies to signal a network read "
 "timeout"
 msgstr ""
+"598 - Erro de tempo limite de leitura da rede: usado por alguns proxies HTTP "
+"para indicar que a leitura expirou"
 
 #: src/labels.h:671
 msgid "599 - Network Connect Timeout Error: An error used by some HTTP proxies"
 msgstr ""
+"599 - Erro de Tempo Limite de Conexão de Rede: Um erro usado por alguns "
+"proxies HTTP"
 
 #: src/labels.h:673
 msgid "783 - Unexpected Token: The request includes a JSON syntax error"
-msgstr ""
+msgstr "783 - Token Inesperado: A requisição contém um erro de sintaxe JSON"
 
 #: src/labels.h:677
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
 #: src/labels.h:679
 msgid "Settings"
-msgstr ""
+msgstr "Configurações"
 
 #: src/labels.h:681
 msgid "WebSocket Status: Connected"
-msgstr ""
+msgstr "Status do WebSocket: Conectado"
 
 #: src/labels.h:683
 msgid "WebSocket Status: Disconnected"
-msgstr ""
+msgstr "Status do WebSocket: Desconectado"
 
 #: src/labels.h:686
 msgid "Selected interval"
-msgstr ""
+msgstr "Intervalo selecionado"
 
 #: src/labels.h:687
-#, fuzzy
 msgid "Previous interval"
-msgstr "Anterior"
+msgstr "Intervalo anterior"
 
 #: src/labels.h:688
 msgid "In progress"
-msgstr ""
+msgstr "Em andamento"
 
 #: src/labels.h:689
 #, c-format
 msgid "Interval: %s"
-msgstr ""
+msgstr "Intervalo: %s"
 
 #: src/labels.h:690
 msgid "Comparison totals and changes use completed periods."
-msgstr ""
+msgstr "Os totais e as variações da comparação usam períodos completos."
 
 #: src/labels.h:691
 msgid ""
 "Charts also include the current hour, with the latest interval in progress."
 msgstr ""
+"Os gráficos também incluem a hora atual, com o intervalo mais recente em "
+"andamento."
 
 #: src/labels.h:692
 msgid ""
 "Charts also include the current day, with the latest interval in progress."
 msgstr ""
+"Os gráficos também incluem o dia atual, com o intervalo mais recente em "
+"andamento."
 
 #~ msgid "Excl. IP / ASN Hits"
 #~ msgstr "Acessos IP / ASN excl."
