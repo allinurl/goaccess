@@ -1152,7 +1152,6 @@ perform_tail_follow (GLog *glog) {
     if (0 == glog->bytes)
       return 0;
     glog->length += glog->bytes;
-    conf.stdin_size = glog->length;
     goto out;
   }
 

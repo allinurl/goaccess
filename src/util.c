@@ -1036,11 +1036,11 @@ u64decode (uint64_t n, uint32_t *x, uint32_t *y) {
   *y = (uint64_t) n & 0xFFFFFFFF;
 }
 
-/* Get information about the filename.
+/* Use a fixed width so callers with a narrower off_t receive the full file size.
  *
- * On error, -1 is returned.
- * On success, the file size of the given filename. */
-off_t
+ * On success, the file size in bytes is returned.
+ * On failure, -1 is returned. */
+int64_t
 file_size (const char *filename) {
   struct stat st;
 

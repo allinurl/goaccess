@@ -39,6 +39,7 @@
 
 #include "commons.h"
 
+#include "gkhash.h"
 #include "labels.h"
 #include "settings.h"
 #include "util.h"
@@ -469,28 +470,34 @@ init_modules (void) {
   return module_list[0] > -1 ? module_list[0] : 0;
 }
 
-/* Get the logs size.
+/* Sum the current file sizes and the bytes read from stdin.
  *
- * If log was piped (from stdin), the bytes read so far are used as its size.
- * On success, it adds up all log sizes and its value is returned.
- * if --log-size was specified, it will be returned explicitly */
-intmax_t
+ * On success, the log size override or the total in bytes is returned.
+ * On stat failure, the last known size of that file contributes to the total. */
+uint64_t
 get_log_sizes (void) {
-  int i;
-  off_t size = 0;
+  const Logs *logs = NULL;
+  const GLog *glog = NULL;
+  uint64_t total = 0;
+  int64_t size = 0;
+  int i = 0;
 
-  /* --log-size */
   if (conf.log_size > 0)
-    return (intmax_t) conf.log_size;
+    return conf.log_size;
 
-  for (i = 0; i < conf.filenames_idx; ++i) {
-    if (conf.filenames[i][0] == '-' && conf.filenames[i][1] == '\0')
-      size += conf.stdin_size;
-    else
-      size += file_size (conf.filenames[i]);
+  logs = get_db_logs (DB_INSTANCE);
+  for (i = 0; i < logs->size; ++i) {
+    glog = &logs->glog[i];
+    if (glog->piping) {
+      total += glog->length;
+      continue;
+    }
+
+    size = file_size (glog->props.filename);
+    total += size < 0 ? glog->props.size : (uint64_t) size;
   }
 
-  return (intmax_t) size;
+  return total;
 }
 
 /* Get the log sources used.

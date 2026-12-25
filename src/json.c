@@ -570,12 +570,10 @@ poverall_static_files (GJSON *json, int sp) {
   pskeyu64val (json, OVERALL_STATIC, ht_get_size_datamap (REQUESTS_STATIC), sp, 0);
 }
 
-/* Write to a buffer the size of the log being parsed under the
- * overall object. */
+/* Write the total log size in bytes to the overall object. */
 static void
 poverall_log_size (GJSON *json, int sp) {
-  pjson (json, "%.*s\"%s\": %jd,%.*s", sp, TAB, OVERALL_LOGSIZE,
-         (intmax_t) get_log_sizes (), nlines, NL);
+  pskeyu64val (json, OVERALL_LOGSIZE, get_log_sizes (), sp, 0);
 }
 
 /* Write to a buffer the total bandwidth consumed under the overall

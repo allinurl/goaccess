@@ -111,7 +111,7 @@ int str_to_time (const char *str, const char *fmt, struct tm *tm, int tz);
 int str_to_uint64 (const char *str, uint64_t * value);
 int utf8_seq_len (const char *s, int *valid);
 int valid_output_type (const char *filename);
-off_t file_size (const char *filename);
+int64_t file_size (const char *filename);
 size_t append_str (char **dest, const char *src);
 uint32_t djb2 (const unsigned char *str);
 uint64_t u64encode (uint32_t x, uint32_t y);

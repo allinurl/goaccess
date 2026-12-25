@@ -2912,8 +2912,6 @@ parse_log (Logs *logs, int dry_run) {
       return 1;
 
     glog->length = glog->bytes;
-    if (glog->piping)
-      conf.stdin_size = glog->length;
   }
 
   return 0;
