@@ -362,10 +362,10 @@ djb2 (const unsigned char *str) {
   return hash;
 }
 
-/* String matching where one string contains wildcard characters.
+/* Check whether the entire string matches the wildcard pattern.
  *
- * If no match found, 1 is returned.
- * If match found, 0 is returned. */
+ * On success, 1 is returned.
+ * On failure, 0 is returned. */
 static int
 wc_match (const char *wc, char *str) {
   const char *star = NULL;
