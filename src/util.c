@@ -63,6 +63,12 @@
 
 /* Maximum number of decimal digits in a uint64_t value. */
 #define UINT64_DECIMAL_DIGITS 20
+/* Scaling decimal seconds to microseconds shifts the point six places. */
+#define USEC_DECIMAL_PLACES 6
+/* Durations in access logs use base ten, including the exponent. */
+#define DECIMAL_RADIX 10
+/* Round up when the first discarded digit represents at least half a unit. */
+#define DECIMAL_ROUND_UP (DECIMAL_RADIX / 2)
 /* Group decimal counts in threes for terminal overview readability. */
 #define DECIMAL_DIGIT_GROUP 3
 /* A separator appears only between complete groups of decimal digits. */
@@ -1109,6 +1115,97 @@ str_to_uint64 (const char *str, uint64_t *value) {
   *value = parsed;
 
   return 0;
+}
+
+/* Shift the decimal point by the exponent of a duration in scientific notation.
+ *
+ * On success, the position is updated and 0 is returned.
+ * On a malformed exponent or overflow, 1 is returned. */
+static int
+apply_seconds_exponent (const char *suffix, int64_t *point) {
+  char *end = NULL;
+  int64_t exponent = 0;
+
+  if (*suffix != 'e' && *suffix != 'E')
+    return 1;
+  ++suffix;
+  if (isspace ((unsigned char) *suffix))
+    return 1;
+
+  errno = 0;
+  exponent = strtoll (suffix, &end, DECIMAL_RADIX);
+  if (suffix == end || *end != '\0' || errno == ERANGE)
+    return 1;
+
+  if ((exponent > 0 && *point > INT64_MAX - exponent) ||
+      (exponent < 0 && *point < INT64_MIN - exponent))
+    return 1;
+
+  *point += exponent;
+  return 0;
+}
+
+/* Convert significant decimal digits to microseconds, rounding ties up.
+ *
+ * On success, the rounded duration is returned.
+ * On overflow or a duration below half a microsecond, 0 is returned. */
+static uint64_t
+rounded_usecs (const uint8_t *digits, int64_t point) {
+  uint64_t usecs = 0;
+  int i = 0;
+
+  if (point < -USEC_DECIMAL_PLACES || point > UINT64_DECIMAL_DIGITS - USEC_DECIMAL_PLACES)
+    return 0;
+
+  point += USEC_DECIMAL_PLACES;
+  for (i = 0; i < point; ++i) {
+    if (usecs > (UINT64_MAX - digits[i]) / DECIMAL_RADIX)
+      return 0;
+    usecs = usecs * DECIMAL_RADIX + digits[i];
+  }
+
+  if (digits[i] < DECIMAL_ROUND_UP)
+    return usecs;
+  return usecs == UINT64_MAX ? 0 : usecs + 1;
+}
+
+/* Parse decimal seconds without rounding through a binary floating point value.
+ *
+ * On success, the duration rounded to the nearest microsecond is returned.
+ * On a malformed, signed or unrepresentable duration, 0 is returned. */
+uint64_t
+parse_secs_to_usecs (const char *str) {
+  uint8_t digits[UINT64_DECIMAL_DIGITS + 1] = { 0 };
+  size_t count = 0;
+  int64_t point = 0;
+  int fractional = 0;
+
+  for (; *str; ++str) {
+    if (*str == '.' && !fractional) {
+      fractional = 1;
+      continue;
+    }
+    if (!isdigit ((unsigned char) *str))
+      break;
+
+    /* The point is relative to the first significant digit. */
+    if (!count && *str == '0') {
+      if (fractional)
+        --point;
+      continue;
+    }
+    if (!fractional)
+      ++point;
+
+    /* Keep one rounding digit and still validate the rest of the token. */
+    if (count < sizeof digits)
+      digits[count++] = *str - '0';
+  }
+
+  if (!count || (*str && apply_seconds_exponent (str, &point)))
+    return 0;
+
+  return rounded_usecs (digits, point);
 }
 
 /* Checks if the given string is within the given array.

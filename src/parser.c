@@ -78,10 +78,6 @@
 /* Pause between polls of a non-blocking log that has no data yet (100ms). */
 #define READ_RETRY_NSECS 100000000L
 
-/* Smallest double beyond uint64_t (2^64); converting it, or anything larger,
- * to an unsigned 64-bit integer is undefined. */
-#define UINT64_RANGE_END 18446744073709551616.0
-
 /* Protocols whose cipher suites no other TLS version can negotiate, as named
  * by SSL_CIPHER_get_version(). */
 #define TLS_NAME_1_2 "TLSv1.2"
@@ -1111,30 +1107,6 @@ parse_usecs (const char *tkn, uint64_t usecs_per_unit) {
   return duration * usecs_per_unit;
 }
 
-/* Convert a duration in seconds, fractional or not, into microseconds.
- *
- * On success, the duration in microseconds is returned.
- * On a malformed, negative or unrepresentable duration, 0 is returned. */
-static uint64_t
-parse_secs_to_usecs (const char *tkn) {
-  char *end = NULL;
-  double usecs = 0.0;
-
-  if (!strchr (tkn, '.'))
-    return parse_usecs (tkn, SECS);
-
-  errno = 0;
-  usecs = strtod (tkn, &end) * SECS;
-  if (tkn == end || *end != '\0' || errno == ERANGE)
-    return 0;
-
-  /* phrased so that NaN is turned away along with the out-of-range values */
-  if (!(usecs >= 0 && usecs < UINT64_RANGE_END))
-    return 0;
-
-  return (uint64_t) (usecs + 0.5);
-}
-
 /* Parse the log string given log format rule.
  *
  * On error, or unable to parse it, 1 is returned.
@@ -1474,8 +1446,7 @@ parse_specifier (GLogItem *logitem, const char **str, const char *p, const char 
 
     free (tkn);
     break;
-    /* time taken to serve the request, in seconds with a milliseconds
-     * resolution */
+    /* time taken to serve the request, in decimal seconds */
   case 'T':
     /* ignore it if we already have served time */
     if (logitem->serve_time)

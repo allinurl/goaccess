@@ -1573,7 +1573,9 @@ The MIME-type of the requested resource. (In Apache LogFormat: %{Content-Type}o)
 .IP %D
 The time taken to serve the request, in microseconds as a decimal number.
 .IP %T
-The time taken to serve the request, in seconds with milliseconds resolution.
+The time taken to serve the request in unsigned decimal seconds. Scientific
+notation is accepted. GoAccess rounds to the nearest microsecond, with ties
+rounded up. For example, 0.0001255 seconds becomes 126 microseconds.
 .IP %L
 The time taken to serve the request, in milliseconds as a decimal number.
 .IP %n
