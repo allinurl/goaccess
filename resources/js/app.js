@@ -2630,10 +2630,16 @@ GoAccess.App = {
 	},
 
 	initialize: function () {
+		const panel = window.location.hash.slice(1);
+
 		this.setInitSort();
 		this.setTpls();
 		this.initDom();
 		this.renderPanels();
+
+		// The browser can resolve the initial fragment before the panel headings exist.
+		if (panel && GoAccess.getPanelUI(panel)?.id === panel)
+			document.getElementById(panel)?.scrollIntoView();
 	},
 };
 
