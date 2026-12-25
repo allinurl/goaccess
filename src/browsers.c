@@ -43,10 +43,24 @@
 
 #define BROWSER_TYPE_FEDIVERSE "Fediverse"
 
-/* ###NOTE: The size of the list is proportional to the run time,
- * which makes this pretty slow */
+/* Group of the rules whose token starts with the given two bytes, the second
+ * one being '\0' for a token of a single byte. Groups that collide only cost
+ * extra comparisons. */
+#define BROWSER_GROUPS 4096
+#define BROWSER_GROUP(a, b) \
+  ((((unsigned char) (a) << 5) ^ (unsigned char) (b)) & (BROWSER_GROUPS - 1))
+
+/* Rules grouped by the first two bytes of their token, so that a user agent is
+ * only compared with the rules that can start at each of its bytes. */
+typedef struct GBrowserIndex_ {
+  int head[BROWSER_GROUPS];     /* first rule of each group, or -1 */
+  int *next;                    /* next rule of the same group, or -1 */
+  int has_single;               /* whether any token is a single byte */
+} GBrowserIndex;
 
 static char ***browsers_hash = NULL;
+static GBrowserIndex browsers_index;
+static GBrowserIndex user_browsers_index;
 
 static const char *const browsers[][2] = {
   /* Fediverse: known ActivityPub server user agents. */
@@ -398,6 +412,69 @@ static const char *const browsers[][2] = {
   {"mozilla", "Others"}
 };
 
+/* Group the given rules by the first two bytes of their token, each group in
+ * the order of the list. */
+static void
+index_browsers (GBrowserIndex *index, char ***list, int len) {
+  int i, *head = NULL;
+
+  for (i = 0; i < BROWSER_GROUPS; ++i)
+    index->head[i] = -1;
+
+  index->next = xmalloc (len * sizeof (*index->next));
+  for (i = len - 1; i >= 0; --i) {
+    head = &index->head[BROWSER_GROUP (list[i][0][0], list[i][0][1])];
+    index->next[i] = *head;
+    *head = i;
+    if (list[i][0][1] == '\0')
+      index->has_single = 1;
+  }
+}
+
+/* Find the first rule of a group, listed before the given limit, whose token
+ * is at the start of the string.
+ *
+ * If no rule matches, the limit is returned.
+ * On success, the position of the rule in the list is returned. */
+static int
+match_group (const GBrowserIndex *index, char ***list, int group, const char *str, int limit) {
+  const char *s = NULL, *token = NULL;
+  int i;
+
+  for (i = index->head[group]; i != -1 && i < limit; i = index->next[i]) {
+    for (s = str, token = list[i][0]; *token && *token == *s; ++token, ++s);
+    if (*token == '\0')
+      return i;
+  }
+
+  return limit;
+}
+
+/* Find the first rule of the list whose token occurs in the user agent.
+ *
+ * If no rule matches, NULL is returned.
+ * On success, the first occurrence of the token is returned and idx is set to
+ * the position of the rule in the list. */
+static char *
+find_browser (const GBrowserIndex *index, char ***list, int len, char *str, int *idx) {
+  char *match = NULL;
+  int i, best = len;
+
+  /* only a rule listed before the best one so far can replace it */
+  for (; *str && best > 0; ++str) {
+    i = match_group (index, list, BROWSER_GROUP (str[0], str[1]), str, best);
+    if (index->has_single)
+      i = match_group (index, list, BROWSER_GROUP (str[0], '\0'), str, i);
+    if (i < best) {
+      best = i;
+      match = str;
+    }
+  }
+  *idx = best;
+
+  return match;
+}
+
 /* Free all browser entries from our array of key/value pairs. */
 void
 free_browsers_hash (void) {
@@ -410,7 +487,7 @@ free_browsers_hash (void) {
     free (browsers_hash[i]);
   }
   free (browsers_hash);
-
+  free (browsers_index.next);
 
   for (j = 0; j < conf.browsers_hash_idx; ++j) {
     free (conf.user_browsers_hash[j][0]);
@@ -419,6 +496,7 @@ free_browsers_hash (void) {
   }
   if (conf.browsers_file) {
     free (conf.user_browsers_hash);
+    free (user_browsers_index.next);
   }
 }
 
@@ -491,6 +569,7 @@ parse_browsers_file (void) {
   for (i = 0; i < len; ++i) {
     set_browser (browsers_hash, i, browsers[i][0], browsers[i][1]);
   }
+  index_browsers (&browsers_index, browsers_hash, len);
 
   if (!conf.browsers_file)
     return;
@@ -513,6 +592,8 @@ parse_browsers_file (void) {
     parse_browser_token (conf.user_browsers_hash, line, n);
   }
   fclose (file);
+  if (conf.browsers_hash_idx)
+    index_browsers (&user_browsers_index, conf.user_browsers_hash, conf.browsers_hash_idx);
 }
 
 /* Check whether a browser type belongs to a crawler category.
@@ -669,33 +750,25 @@ parse_browser (char *match, char *type, int i, char ***hash) {
 
 /* Given a user agent, determine the browser used.
  *
- * ###NOTE: The size of the list is proportional to the run time,
- * which makes this pretty slow
- *
  * On error, NULL is returned.
  * On success, a malloc'd  string containing the browser is returned. */
 char *
 verify_browser (char *str, char *type) {
   char *match = NULL, *token = NULL;
   int i = 0;
-  size_t j = 0;
 
   if (str == NULL || *str == '\0')
     return NULL;
 
   /* check user's list */
-  for (i = 0; i < conf.browsers_hash_idx; ++i) {
-    if ((match = strstr (str, conf.user_browsers_hash[i][0])) == NULL)
-      continue;
+  if (conf.browsers_hash_idx &&
+      (match = find_browser (&user_browsers_index, conf.user_browsers_hash, conf.browsers_hash_idx,
+                             str, &i)))
     return parse_browser (match, type, i, conf.user_browsers_hash);
-  }
 
   /* fallback to default browser list */
-  for (j = 0; j < ARRAY_SIZE (browsers); ++j) {
-    if ((match = strstr (str, browsers_hash[j][0])) == NULL)
-      continue;
-    return parse_browser (match, type, j, browsers_hash);
-  }
+  if ((match = find_browser (&browsers_index, browsers_hash, ARRAY_SIZE (browsers), str, &i)))
+    return parse_browser (match, type, i, browsers_hash);
 
   /* try heuristics */
   if ((match = check_http_crawler (str)) && (token = parse_crawler (str, match, type)))
