@@ -168,6 +168,7 @@ static const char *const browsers[][2] = {
   {"node", "Others"},
   {"PrivacyBrowser", "Others"},
   {"Transmission", "Others"},
+  {"WebDrive", "Others"},
   {"libmpv", "Others"},
   {"aria2", "Others"},
   {"Electron", "Others"},
