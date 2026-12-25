@@ -283,6 +283,7 @@ static const char *const browsers[][2] = {
   {"DuckDuckBot", "Crawlers"},
   {"bingbot", "Crawlers"},
   {"PetalBot", "Crawlers"},
+  {"MojeekBot", "Crawlers"},
   {"Discordbot", "Crawlers"},
   {"ZoominfoBot", "Crawlers"},
   {"Googlebot", "Crawlers"},
