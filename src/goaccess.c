@@ -113,6 +113,8 @@ static int main_win_height = 0;
 
 #define REQUEST_RATE_SAMPLE_SECONDS 1
 #define NANOSECONDS_PER_SECOND 1000000000L
+/* Restore the normal dashboard shortcuts after a brief startup notice. */
+#define RESTORE_NOTICE_SECONDS 8
 
 /* Parsing throughput and private state for sampling requests while following logs. */
 typedef struct GRequestRateTracker_ {
@@ -548,19 +550,10 @@ allocate_data (void) {
   }
 }
 
+/* Display the dashboard shortcuts, offset and time. */
 static void
-clean_stdscrn (void) {
-  int row, col;
-
-  getmaxyx (stdscr, row, col);
-  draw_header (stdscr, "", "%s", row - 1, 0, col, color_default);
-}
-
-/* A wrapper to render all windows within the dashboard. */
-static void
-render_screens (uint32_t offset) {
+render_footer (uint32_t offset) {
   GColors *color = get_color (COLOR_DEFAULT);
-  GRealtimeStats realtime = { 0 };
   int row, col;
   char time_str_buf[32];
 
@@ -579,14 +572,41 @@ render_screens (uint32_t offset) {
   wattroff (stdscr, color->attr | COLOR_PAIR (color->pair->idx));
 
   refresh ();
+}
 
-  /* call general stats header */
-  realtime = get_realtime_stats ();
+/* Display the legacy masking notice in the available footer space. */
+static void
+render_mask_notice (void) {
+  const char *notice = INFO_LEGACY_IP_MASK;
+  int row, col;
+
+  getmaxyx (stdscr, row, col);
+  if (str_cell_width (notice) >= (size_t) col)
+    notice = T_LEGACY_IP_MASK;
+  if (str_cell_width (notice) >= (size_t) col)
+    notice = T_LEGACY_IP_MASK_SHORT;
+
+  draw_header (stdscr, notice, " %s", row - 1, 0, col, color_panel_header);
+  refresh ();
+}
+
+/* Refresh the dashboard data without overwriting the footer. */
+static void
+render_panels (void) {
+  GRealtimeStats realtime = get_realtime_stats ();
+
   display_general (header_win, holder, &realtime);
   term_size (header_win, main_win, &main_win_height);
   wrefresh (header_win);
 
   display_content (main_win, dash, &gscroll, holder);
+}
+
+/* Refresh the dashboard and its normal footer. */
+static void
+render_screens (uint32_t offset) {
+  render_footer (offset);
+  render_panels ();
 }
 
 /* Collapse the current expanded module */
@@ -1328,10 +1348,10 @@ render_sort_dialog (void) {
   allocate_data ();
 }
 
+/* Follow new requests while leaving any startup notice visible. */
 static void
-term_tail_logs (Logs *logs) {
+term_tail_logs (Logs *logs, int keep_footer) {
   struct timespec ts = {.tv_sec = 0,.tv_nsec = 200000000 }; /* 0.2 seconds */
-  uint32_t offset = 0;
   int i = 0, rate_changed = 0, ret = 0;
 
   for (i = 0, ret = 0; i < logs->size; ++i)
@@ -1341,8 +1361,9 @@ term_tail_logs (Logs *logs) {
   if (1 == ret)
     tail_term ();
   if (1 == ret || rate_changed) {
-    offset = *logs->processed - logs->offset;
-    render_screens (offset);
+    if (!keep_footer)
+      render_footer (*logs->processed - logs->offset);
+    render_panels ();
   }
   if (nanosleep (&ts, NULL) == -1 && errno != EINTR) {
     FATAL ("nanosleep: %s", strerror (errno));
@@ -1385,14 +1406,16 @@ cycle_metric (GScroll *scroll, GHolder *holders, GModule mod, int direction) {
   return 0;
 }
 
-/* Interfacing with the keyboard */
+/* Process dashboard input and live log updates. */
 static void
-get_keys (Logs *logs) {
-  int search = 0;
-  int c, quit = 1;
+get_keys (Logs *logs, int notice_visible) {
+  int search = 0, c, quit = 1;
   uint32_t offset = 0;
-
+  struct timespec started = { 0 }, now = { 0 };
   struct sigaction act, oldact;
+
+  if (notice_visible)
+    clock_gettime (CLOCK_MONOTONIC, &started);
 
   /* Change the action for SIGINT to SIG_IGN and block Ctrl+c
    * before entering the subdialog */
@@ -1406,6 +1429,13 @@ get_keys (Logs *logs) {
 
     offset = *logs->processed - logs->offset;
     c = wgetch (stdscr);
+    /* The first key dismisses the notice and still performs its normal action. */
+    if (notice_visible && (c != ERR || clock_gettime (CLOCK_MONOTONIC, &now) == -1 ||
+                           get_elapsed_seconds (&started, &now) >= RESTORE_NOTICE_SECONDS)) {
+      notice_visible = 0;
+      render_footer (offset);
+    }
+
     switch (c) {
     case 'q':  /* quit */
       if (!gscroll.expanded) {
@@ -1617,7 +1647,7 @@ get_keys (Logs *logs) {
     default:
       if (logs->load_from_disk_only)
         break;
-      term_tail_logs (logs);
+      term_tail_logs (logs, notice_visible);
       break;
     }
   }
@@ -1680,15 +1710,17 @@ standard_output (Logs *logs) {
   free (json);
 }
 
-/* Output to a terminal */
+/* Show the initial dashboard and enter the input loop. */
 static void
-curses_output (Logs *logs) {
+curses_output (Logs *logs, int legacy_mask) {
   allocate_data ();
 
-  clean_stdscrn ();
-  render_screens (0);
-  /* will loop in here */
-  get_keys (logs);
+  if (legacy_mask)
+    render_mask_notice ();
+  else
+    render_footer (0);
+  render_panels ();
+  get_keys (logs, legacy_mask);
 }
 
 /* Set locale */
@@ -2018,8 +2050,9 @@ set_curses (Logs *logs, int *quit) {
 /* Where all begins... */
 int
 main (int argc, char **argv) {
+  const GKDB *db = NULL;
   Logs *logs = NULL;
-  int quit = 0, ret = 0;
+  int quit = 0, ret = 0, legacy_mask = 0;
 
   block_thread_signals ();
   setup_sigsegv_handler ();
@@ -2053,6 +2086,13 @@ main (int argc, char **argv) {
 
   init_processing ();
 
+  /* Stored host labels can resolve the masking policy during restore. */
+  if (conf.anonymize_ip) {
+    db = get_db_instance (DB_INSTANCE);
+    legacy_mask = db->anonymize.version == ANONYMIZE_VERSION_LEGACY;
+    LOG_DEBUG (("IP anonymization version %u, level %d\n", db->anonymize.version, conf.anonymize_level));
+  }
+
   /* main processing event */
   time (&start_proc);
 
@@ -2081,15 +2121,13 @@ main (int argc, char **argv) {
   if (should_sample_request_rate (logs))
     start_request_rate ();
 
-  if (conf.process_and_exit) {
-  }
-  /* stdout */
-  else if (conf.output_stdout) {
-    standard_output (logs);
-  }
-  /* curses */
-  else {
-    curses_output (logs);
+  if (conf.output_stdout || conf.process_and_exit) {
+    if (legacy_mask)
+      fprintf (stderr, "%s\n", INFO_LEGACY_IP_MASK);
+    if (!conf.process_and_exit)
+      standard_output (logs);
+  } else {
+    curses_output (logs, legacy_mask);
   }
 
   /* clean */

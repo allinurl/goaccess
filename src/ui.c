@@ -777,7 +777,7 @@ format_spinner_stats (const SpinnerSnapshot *snap, char *stats, size_t size) {
 
 /* Restore terminal output after the spinner finishes. */
 static void
-finish_spinner_output (const SpinnerSnapshot *snap, int is_interactive) {
+finish_spinner_output (const SpinnerSnapshot *snap, int is_interactive, int rendered) {
   if (snap->curses)
     return;
 
@@ -789,7 +789,8 @@ finish_spinner_output (const SpinnerSnapshot *snap, int is_interactive) {
     return;
   }
 
-  if (snap->determinate && !conf.no_progress)
+  /* Terminate the progress line before any subsequent stderr notices. */
+  if (rendered)
     fputc ('\n', stderr);
 }
 
@@ -802,7 +803,7 @@ ui_spinner (void *ptr_data) {
   GSpinner *sp = (GSpinner *) ptr_data;
   static int banner_shown = 0, bounce_pos = 0, bounce_dir = 1, spin_idx = 0;
   const int bounce_width = 8;
-  int is_interactive = 0;
+  int is_interactive = 0, rendered = 0;
   char stats[96];
   SpinnerSnapshot snap;
   struct timespec ts = {.tv_sec = 0,.tv_nsec = SPIN_UPDATE_INTERVAL };
@@ -817,10 +818,8 @@ ui_spinner (void *ptr_data) {
     memset (stats, 0, sizeof (stats));
     snap = snapshot_state (sp);
 
-    if (snap.state == SPN_END && (!snap.determinate || conf.no_progress)) {
-      finish_spinner_output (&snap, is_interactive);
+    if (snap.state == SPN_END && (!snap.determinate || conf.no_progress))
       break;
-    }
 
     if (conf.no_progress) {
       nanosleep (&ts, NULL);
@@ -838,15 +837,15 @@ ui_spinner (void *ptr_data) {
     else
       render_fallback (stderr, &snap, stats, spin_idx);
 
-    if (snap.state == SPN_END) {
-      finish_spinner_output (&snap, is_interactive);
+    rendered = 1;
+    if (snap.state == SPN_END)
       break;
-    }
 
     if (nanosleep (&ts, NULL) == -1 && errno != EINTR)
       FATAL ("nanosleep: %s", strerror (errno));
   }
 
+  finish_spinner_output (&snap, is_interactive, rendered);
   return NULL;
 }
 

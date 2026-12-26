@@ -362,6 +362,13 @@
   _("This database predates request-grouping metadata.\n" \
     "--http-method and --http-protocol cannot be validated.\n" \
     "Rebuild it if request rows are grouped unexpectedly.")
+#define INFO_LEGACY_IP_MASK            \
+  _("This database uses legacy IP anonymization. IPv4-mapped IPv6 addresses remain grouped under ::. " \
+    "Rebuild from the original logs in an empty --db-path to group them by IPv4 network.")
+#define T_LEGACY_IP_MASK               \
+  _("Legacy masking groups IPv4-mapped hosts under ::. Rebuild from logs to change.")
+#define T_LEGACY_IP_MASK_SHORT         \
+  _("Legacy mask groups mapped IPs under ::")
 
 /* Storage Built-in Option */
 #define BUILT_WITH_DEFHASH             \

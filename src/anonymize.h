@@ -35,8 +35,10 @@
 
 #include "siphash.h"
 
-/* Version 1 keys the existing visitor fingerprint and groups masked hosts. */
-#define ANONYMIZE_VERSION 1
+/* Version 1 applied the IPv6 mask to mapped addresses, grouping them all under ::. */
+#define ANONYMIZE_VERSION_LEGACY 1
+/* Version 2 keeps the mapped prefix and applies the IPv4 mask to the embedded address. */
+#define ANONYMIZE_VERSION 2
 #define ANONYMIZE_KEY_FILE "IP_PRIVACY.key"
 #define ANONYMIZE_DB_PREFIX "ANON_"
 #define ANONYMIZE_DEFAULT 1
@@ -45,6 +47,7 @@
 
 typedef struct GAnonymize_ {
   uint8_t key[SIPHASH_KEY_SIZE];
+  uint32_t version;
   uint32_t restored_level;
 } GAnonymize;
 

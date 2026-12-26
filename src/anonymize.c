@@ -107,7 +107,7 @@ anonymization_key_id (void) {
   return siphash24 (ANONYMIZE_KEY_ID_DOMAIN, sizeof (ANONYMIZE_KEY_ID_DOMAIN) - 1, db->anonymize.key);
 }
 
-/* Restore masking settings and initialize the database's single visitor key. */
+/* Select the database masking policy and initialize its visitor key. */
 void
 init_anonymization (uint32_t version, uint32_t level, uint64_t key_id) {
   GKDB *db = get_db_instance (DB_INSTANCE);
@@ -115,7 +115,9 @@ init_anonymization (uint32_t version, uint32_t level, uint64_t key_id) {
   int found = 0;
 
   if (version) {
-    if (version != ANONYMIZE_VERSION || level < ANONYMIZE_DEFAULT || level > ANONYMIZE_PEDANTIC)
+    if (version != ANONYMIZE_VERSION_LEGACY && version != ANONYMIZE_VERSION)
+      FATAL ("Unsupported persisted IP anonymization version %u.", version);
+    if (level < ANONYMIZE_DEFAULT || level > ANONYMIZE_PEDANTIC)
       FATAL ("Unsupported persisted IP anonymization settings.");
     if (conf.anonymize_level && conf.anonymize_level != (int) level)
       FATAL ("This database uses --anonymize-level=%u; restore it with the same level.", level);
@@ -126,6 +128,8 @@ init_anonymization (uint32_t version, uint32_t level, uint64_t key_id) {
   if (!conf.anonymize_ip)
     return;
 
+  /* A masked host cannot be regrouped once its original address has been discarded. */
+  db->anonymize.version = version ? version : ANONYMIZE_VERSION;
   if (!conf.anonymize_level)
     conf.anonymize_level = ANONYMIZE_DEFAULT;
   if (conf.anonymize_level < ANONYMIZE_DEFAULT || conf.anonymize_level > ANONYMIZE_PEDANTIC)
@@ -231,7 +235,10 @@ anonymize_visitor (uint64_t fingerprint) {
 /* Produce a masked host label without retaining unrecognized host tokens. */
 void
 anonymize_host (const char *host, char masked[INET6_ADDRSTRLEN]) {
-  if (!mask_ip_address (host, masked, INET6_ADDRSTRLEN, conf.anonymize_level))
+  const GKDB *db = get_db_instance (DB_INSTANCE);
+  int mapped_as_ipv4 = db->anonymize.version != ANONYMIZE_VERSION_LEGACY;
+
+  if (!mask_ip_address (host, masked, INET6_ADDRSTRLEN, conf.anonymize_level, mapped_as_ipv4))
     strcpy (masked, ANONYMIZED_UNKNOWN_HOST);
 }
 

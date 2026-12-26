@@ -1010,11 +1010,12 @@ visitor_fingerprint (const char *host, uint32_t agent_hash) {
   return h ? h : UINT64_MAX;
 }
 
-/* Mask an IPv4/IPv6 address at one of the three supported privacy levels.
+/* Mask an IP address using the selected level and mapped address policy.
  *
- * On success, 1 is returned. On an invalid address, level or buffer, 0 is returned. */
+ * On success, 1 is returned.
+ * On an invalid address, level or output buffer size, 0 is returned. */
 int
-mask_ip_address (const char *host, char *masked, size_t size, unsigned int level) {
+mask_ip_address (const char *host, char *masked, size_t size, unsigned int level, int mapped_as_ipv4) {
   /* Retained bytes for levels 1, 2 and 3: IPv4 /24,/16,/8; IPv6 /64,/48,/32. */
   static const unsigned int keep4[] = { 3, 2, 1 }, keep6[] = { 8, 6, 4 };
   struct in_addr addr4 = { 0 };
@@ -1032,11 +1033,12 @@ mask_ip_address (const char *host, char *masked, size_t size, unsigned int level
   if (inet_pton (AF_INET6, host, &addr6) != 1)
     return 0;
 
-  keep = keep6[level - 1];
-  /* An IPv4-mapped address (::ffff:a.b.c.d) carries the IPv4 address in its
-   * last four bytes; mask those as IPv4 instead of clearing all of them. */
-  if (IN6_IS_ADDR_V4MAPPED (&addr6))
+  /* The embedded IPv4 address occupies the final four bytes after the mapped prefix. */
+  if (mapped_as_ipv4 && IN6_IS_ADDR_V4MAPPED (&addr6))
     keep = sizeof (addr6.s6_addr) - sizeof (addr4) + keep4[level - 1];
+  else
+    keep = keep6[level - 1];
+
   memset (addr6.s6_addr + keep, 0, sizeof (addr6.s6_addr) - keep);
   return inet_ntop (AF_INET6, &addr6, masked, size) != NULL;
 }

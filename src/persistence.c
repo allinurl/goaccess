@@ -32,6 +32,7 @@
 #define _LARGEFILE64_SOURCE
 #define _FILE_OFFSET_BITS 64
 
+#include <arpa/inet.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <errno.h>
@@ -1113,12 +1114,28 @@ migrate_is32_to_ii08 (GSMetric metric, const char *path, int module) {
   return 0;
 }
 
-/* Given a database filename, restore a uint32_t key, string value back to
- * the storage */
+/* Recognize mapped hosts saved before the anonymization version changed. */
+static void
+restore_host_mask_version (GAnonymize *policy, const char *host) {
+  struct in6_addr addr = { 0 };
+
+  if (policy->version != ANONYMIZE_VERSION_LEGACY)
+    return;
+
+  /* The original IPv6 mask could never produce a mapped host label. */
+  if (inet_pton (AF_INET6, host, &addr) == 1 && IN6_IS_ADDR_V4MAPPED (&addr))
+    policy->version = ANONYMIZE_VERSION;
+}
+
+/* Restore string values indexed by unsigned integer keys.
+ *
+ * On success, 0 is returned.
+ * On failure to map the database format, 1 is returned. */
 static int
 restore_is32 (GSMetric metric, const char *path, int module) {
+  GKDB *db = get_db_instance (DB_INSTANCE);
   khash_t (is32) * hash = NULL;
-  tpl_node *tn;
+  tpl_node *tn = NULL;
   char fmt[] = "A(iA(us))";
   int date = 0, ret = 0;
   uint32_t key = 0;
@@ -1135,6 +1152,9 @@ restore_is32 (GSMetric metric, const char *path, int module) {
       break;
 
     while (tpl_unpack (tn, 2) > 0) {
+      if (module == HOSTS && metric == MTRC_DATAMAP)
+        restore_host_mask_version (&db->anonymize, val);
+
       dupval = xstrdup (val);
       if (ins_is32 (hash, key, dupval) != 0)
         free (dupval);
@@ -2289,7 +2309,7 @@ persist_db_props (void) {
   set_db_prop (db_props, DB_PROP_VERSION, DB_VERSION);
   if (conf.anonymize_ip) {
     key_id = anonymization_key_id ();
-    set_db_prop (db_props, DB_PROP_ANONYMIZE_VERSION, ANONYMIZE_VERSION);
+    set_db_prop (db_props, DB_PROP_ANONYMIZE_VERSION, db->anonymize.version);
     set_db_prop (db_props, DB_PROP_ANONYMIZE_LEVEL, conf.anonymize_level);
     set_db_prop (db_props, DB_PROP_ANONYMIZE_KEY_HI, key_id >> 32);
     set_db_prop (db_props, DB_PROP_ANONYMIZE_KEY_LO, (uint32_t) key_id);

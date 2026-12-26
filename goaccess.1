@@ -1100,11 +1100,15 @@ Treat non-standard status code 444 as 404.
 Add 4xx client errors to the unique visitors count.
 .TP
 \fB\-\-anonymize-ip
-Anonymize the client IP address. The IP anonymization option sets the last
-octet of IPv4 user IP addresses and the last 64 bits of IPv6 addresses to
-zeros.
-e.g., 192.168.20.100 => 192.168.20.0
-e.g., 2a03:2880:2110:df07:face:b00c::1 => 2a03:2880:2110:df07::
+Mask client IP addresses. By default, GoAccess clears the last 8 bits of
+IPv4 addresses and the last 64 bits of IPv6 addresses. For IPv4-mapped
+IPv6 addresses, GoAccess keeps the ::ffff: prefix and masks the embedded
+IPv4 address. See \fB\-\-anonymize-level\fP for other masking levels.
+.nf
+192.168.20.100 => 192.168.20.0
+::ffff:192.168.20.100 => ::ffff:192.168.20.0
+2a03:2880:2110:df07:face:b00c::1 => 2a03:2880:2110:df07::
+.fi
 .IP
 .I Note:
 Host addresses are masked before aggregation and persistence. Addresses with
@@ -1117,8 +1121,16 @@ Older host records are masked and combined during restoration. When this
 conversion is saved, the original host and visitor tables are removed only
 after a successful save. Older database formats may also be saved by automatic
 migration. Existing backups and input logs are not modified.
-The database retains its anonymization level, which is automatically applied
-on future restores. An explicitly different level is rejected.
+.IP
+Restoring a database preserves its masking rules and anonymization level.
+GoAccess rejects an explicitly different level. Databases anonymized before
+support for IPv4-mapped IPv6 addresses continue to group them under \fB::\fP
+at every level, including for new requests. GoAccess displays a notice in
+the terminal dashboard or writes it to standard error when restoring these
+databases. The debug log records the active masking version and level.
+To group these addresses by IPv4 network, reprocess the original logs
+with \fB\-\-anonymize-ip\fP and
+\fB\-\-persist\fP in an empty \fB\-\-db-path\fP.
 .IP
 A single random visitor key is stored in IP_PRIVACY.key in --db-path, with
 owner-only permissions. Keep this file with the database when backing up or
@@ -1171,7 +1183,8 @@ T{
 T}	64	80	96
 .TE
 .IP
-IPv4-mapped IPv6 addresses (::ffff:a.b.c.d) are masked with the IPv4 values.
+IPv4-mapped IPv6 addresses (::ffff:a.b.c.d) use the IPv4 values. See
+\fB\-\-anonymize-ip\fP for the behavior of older anonymized databases.
 
 .TP
 \fB\-\-all-static-files
