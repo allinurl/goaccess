@@ -2795,6 +2795,19 @@ persist_last_parse (GLog *glog) {
   }
 }
 
+/* Set the current date, which completes the dates of a log that leaves out the
+ * year, e.g., syslog. */
+static void
+set_start_date (GLog *glog) {
+  struct tm tm;
+  time_t now = time (0);
+
+  localtime_r (&now, &tm);
+  glog->start_time.tm_year = tm.tm_year;
+  glog->start_time.tm_mon = tm.tm_mon;
+  glog->start_time.tm_mday = tm.tm_mday;
+}
+
 /* Read the given log line by line and process its data.
  *
  * On error, 1 is returned.
@@ -2819,6 +2832,9 @@ read_log (GLog *glog, int dry_run) {
   else if (!piping && (fh = gfile_open (glog->props.filename, "r")) == NULL)
     FATAL ("Unable to open the specified log file '%s'. %s", glog->props.filename,
            strerror (errno));
+
+  /* a pipe has no persisted data to set its start time along with */
+  set_start_date (glog);
 
   /* grab the inode of the file being parsed */
   if (!piping && stat (glog->props.filename, &fdstat) == 0) {
