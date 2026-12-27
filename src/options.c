@@ -1281,7 +1281,7 @@ read_option_args (int argc, char **argv) {
 #endif
     case 'e':
       if (conf.ignore_ip_idx < MAX_IGNORE_IPS)
-        conf.ignore_ips[conf.ignore_ip_idx++] = optarg;
+        add_ignore_ip (optarg);
       else
         LOG_DEBUG (("Max num of (%d) IPs to ignore reached.", MAX_IGNORE_IPS));
       break;

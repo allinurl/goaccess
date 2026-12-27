@@ -537,44 +537,46 @@ hide_referer (const char *host) {
   return handle_referer (host, conf.hide_referers, conf.hide_referer_idx);
 }
 
-/* Determine if the given ip is within a range of IPs.
+/* Convert an IP to its binary form. The buffer needs to hold an IPv6 address.
  *
- * On error, or not within the range, 0 is returned
- * On success, or if within the range, 1 is returned */
+ * If not a valid IP, 0 is returned.
+ * On success, the address family is returned. */
 static int
-within_range (const char *ip, const char *start, const char *end) {
-  struct in6_addr addr6, start6, end6;
-  struct in_addr addr4, start4, end4;
-
-  if (start == NULL || *start == '\0')
-    return 0;
-  if (end == NULL || *end == '\0')
-    return 0;
-  if (ip == NULL || *ip == '\0')
-    return 0;
-
-  /* IPv4 */
-  if (1 == inet_pton (AF_INET, ip, &addr4)) {
-    if (1 != inet_pton (AF_INET, start, &start4))
-      return 0;
-    if (1 != inet_pton (AF_INET, end, &end4))
-      return 0;
-    if (memcmp (&addr4, &start4, sizeof (addr4)) >= 0 &&
-        memcmp (&addr4, &end4, sizeof (addr4)) <= 0)
-      return 1;
-  }
-  /* IPv6 */
-  else if (1 == inet_pton (AF_INET6, ip, &addr6)) {
-    if (1 != inet_pton (AF_INET6, start, &start6))
-      return 0;
-    if (1 != inet_pton (AF_INET6, end, &end6))
-      return 0;
-    if (memcmp (&addr6, &start6, sizeof (addr6)) >= 0 &&
-        memcmp (&addr6, &end6, sizeof (addr6)) <= 0)
-      return 1;
-  }
-
+parse_ip (const char *ip, uint8_t *addr) {
+  if (1 == inet_pton (AF_INET, ip, addr))
+    return AF_INET;
+  if (1 == inet_pton (AF_INET6, ip, addr))
+    return AF_INET6;
   return 0;
+}
+
+/* Add an IP, a range of IPs (start-end) or a non-IP host to the list of IPs to
+ * ignore. It's parsed here so that it doesn't need to be parsed again for each
+ * log line. An invalid range is left without a family and a host, thus it
+ * never matches. */
+void
+add_ignore_ip (const char *str) {
+  GIgnoreIP *ignore = &conf.ignore_ips[conf.ignore_ip_idx++];
+  char *start = NULL, *dash = NULL;
+
+  /* single IP or host */
+  if (strchr (str, '-') == NULL) {
+    if ((ignore->family = parse_ip (str, ignore->start)))
+      memcpy (ignore->end, ignore->start, sizeof (ignore->end));
+    else if (*str != '\0')
+      ignore->host = str;
+    return;
+  }
+
+  /* split range */
+  start = xstrdup (str);
+  dash = strchr (start, '-');
+  *dash = '\0';
+
+  ignore->family = parse_ip (start, ignore->start);
+  if (ignore->family != parse_ip (dash + 1, ignore->end))
+    ignore->family = 0;
+  free (start);
 }
 
 /* Determine if the given IP needs to be ignored given the list of IPs
@@ -584,37 +586,31 @@ within_range (const char *ip, const char *start, const char *end) {
  * On success, or if within the range, 1 is returned */
 int
 ip_in_range (const char *ip) {
-  char *start, *end, *dash;
-  int i;
+  const GIgnoreIP *ignore = NULL;
+  uint8_t addr[16];
+  size_t len = 0;
+  int i, family = 0;
+
+  if (ip == NULL || *ip == '\0')
+    return 0;
+
+  family = parse_ip (ip, addr);
+  len = family == AF_INET ? sizeof (struct in_addr) : sizeof (struct in6_addr);
 
   for (i = 0; i < conf.ignore_ip_idx; ++i) {
-    end = NULL;
-    if (conf.ignore_ips[i] == NULL || *conf.ignore_ips[i] == '\0')
+    ignore = &conf.ignore_ips[i];
+    if (ignore->family != family)
       continue;
 
-    start = xstrdup (conf.ignore_ips[i]);
-    /* split range */
-    if ((dash = strchr (start, '-')) != NULL) {
-      *dash = '\0';
-      end = dash + 1;
-    }
-
-    /* matches single IP; an IPv6 address can be spelled in several ways, so
-     * compare its value as well */
-    if (end == NULL) {
-      if (strcmp (ip, start) == 0 || within_range (ip, start, start)) {
-        free (start);
+    /* not an IP, matches the exact text */
+    if (family == 0) {
+      if (ignore->host != NULL && strcmp (ip, ignore->host) == 0)
         return 1;
-      }
     }
-    /* within range */
-    else {
-      if (within_range (ip, start, end)) {
-        free (start);
-        return 1;
-      }
+    /* matches single IP or within range */
+    else if (memcmp (addr, ignore->start, len) >= 0 && memcmp (addr, ignore->end, len) <= 0) {
+      return 1;
     }
-    free (start);
   }
 
   return 0;
