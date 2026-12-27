@@ -100,6 +100,17 @@ jobs:
           jq -e '.general.failed_requests == 0' ${output_dir}/status.json
           jq -e '[.status_codes.data[].items[].data[0:3]] | sort == ["460", "463", "464", "527", "529", "530"]' ${output_dir}/status.json
 
+      - name: Run piped log without a year
+        run: |
+          printf 'Jul 01 06:20:%s 192.0.2.10 "GET / HTTP/1.1" 200 1\n' 38 39 > noyear.log
+          db="${output_dir}/noyear-db"
+          mkdir "$db"
+          for run in 1 2; do
+            cat noyear.log | ./goaccess - --log-format='%d %t %h "%r" %s %b' --date-format='%b %d' --time-format=%T \
+              --db-path="$db" --restore --persist -o "${output_dir}/noyear.json"
+          done
+          jq -e --arg date "01/Jul/$(date +%Y)" '.general | .start_date == $date and .valid_requests == 2' "${output_dir}/noyear.json"
+
       - name: Run static output resolver
         run: |
           printf '%s\n' '127.0.0.1 - - [01/Jul/2013:06:20:38 -0500] "GET / HTTP/1.1" 200 1 "-" "resolver-test"' > resolver.log
