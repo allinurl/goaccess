@@ -2015,16 +2015,28 @@ is_likely_same_log (GLog *glog, const GLastParse *lp) {
 
 /* Convert the date and time of a record into a timestamp.
  *
+ * Most records share their minute with the previous one, so each thread keeps
+ * the last minute it converted, as mktime(3) is slow for a call per record.
+ *
  * On success, 0 is returned and the timestamp is assigned.
  * On failure, 1 is returned. */
 static int
-get_logitem_ts (GLogItem *logitem, int64_t *ts) {
-  time_t converted = mktime (&logitem->dt);
+get_logitem_ts (const GLogItem *logitem, int64_t *ts) {
+  static _Thread_local struct tm last = { 0 };
+  static _Thread_local time_t minute = (time_t) -1;
+  const struct tm *dt = &logitem->dt;
+  struct tm tm;
 
-  if (converted == (time_t) -1)
-    return 1;
+  if (minute == (time_t) -1 || dt->tm_min != last.tm_min || dt->tm_hour != last.tm_hour ||
+      dt->tm_mday != last.tm_mday || dt->tm_mon != last.tm_mon || dt->tm_year != last.tm_year ||
+      dt->tm_isdst != last.tm_isdst) {
+    last = tm = *dt;
+    tm.tm_sec = 0;
+    if ((minute = mktime (&tm)) == (time_t) -1)
+      return 1;
+  }
 
-  *ts = converted;
+  *ts = (int64_t) minute + dt->tm_sec;
 
   return 0;
 }
