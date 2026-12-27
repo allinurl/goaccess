@@ -381,7 +381,6 @@ window.GoAccess = window.GoAccess || {
 		}.bind(this);
 
 		socket.onmessage = function (event) {
-			this.AppState['updated'] = true;
 			this.AppData = JSON.parse(event.data);
 			if (!this.isAppInitialized) {
 				GoAccess.App.initialize();
@@ -1222,7 +1221,6 @@ GoAccess.Nav = {
 
 	setPerPage: function (e) {
 		GoAccess.AppPrefs['perPage'] = +e.currentTarget.getAttribute('data-perpage');
-		GoAccess.App.renderData();
 		GoAccess.setPrefs();
 
 		GoAccess.Tables.initialize();
@@ -1599,16 +1597,6 @@ GoAccess.Panels = {
 
 // RENDER CHARTS
 GoAccess.Charts = {
-	iter: function (callback) {
-		Object.keys(GoAccess.AppCharts).forEach(function (panel) {
-			// redraw chart only if it's within the viewport
-			if (!GoAccess.Util.isWithinViewPort($('#panel-' + panel)))
-				return;
-			if (callback && typeof callback === 'function')
-				callback.call(this, GoAccess.AppCharts[panel], panel);
-		});
-	},
-
 	getMetricKeys: function (panel, key) {
 		return GoAccess.getPanelUI(panel)['items'].map(function (a) { return a[key]; });
 	},
@@ -1893,37 +1881,30 @@ GoAccess.Charts = {
 		this.addChart(panel, ui);
 	},
 
-	// Reload (doesn't redraw) the given chart's data
+	// Update the existing chart with the latest panel data and width.
 	reloadChart: function (chart, panel) {
 		d3.select("#chart-" + panel)
 			.datum(this.getPanelData(panel))
 			.call(chart.width($("#chart-" + panel).offsetWidth));
 	},
 
-	// Reload (doesn't redraw) all chart's data
+	// A panel entering the viewport may have missed earlier live updates.
 	reloadCharts: function () {
-		this.iter(function (chart, panel) {
-			this.reloadChart(chart, panel);
-		}.bind(this));
-		GoAccess.AppState.updated = false;
-	},
+		if (document.hidden)
+			return;
 
-	// Only redraw charts with current data
-	redrawCharts: function () {
-		this.iter(function (chart, panel) {
-			d3.select("#chart-" + panel).call(chart.width($("#chart-" + panel).offsetWidth));
-		});
+		Object.keys(GoAccess.AppCharts).forEach(function (panel) {
+			if (GoAccess.Util.isWithinViewPort($('#panel-' + panel)))
+				this.reloadChart(GoAccess.AppCharts[panel], panel);
+		}.bind(this));
 	},
 
 	initialize: function () {
 		this.renderCharts(GoAccess.getPanelUI());
 
-		// reload on scroll & redraw on resize
-		d3.select(window).on('scroll.charts', debounce(function () {
-			this.reloadCharts();
-		}, 250, false).bind(this)).on('resize.charts', function () {
-			this.redrawCharts();
-		}.bind(this));
+		d3.select(window)
+			.on('scroll.charts', debounce(this.reloadCharts.bind(this), 250, false))
+			.on('resize.charts', this.reloadCharts.bind(this));
 	}
 };
 
@@ -2475,6 +2456,9 @@ GoAccess.Tables = {
 	},
 
 	reloadTables: function () {
+		if (document.hidden)
+			return;
+
 		this.renderTables(false);
 		this.events();
 	},
@@ -2483,17 +2467,13 @@ GoAccess.Tables = {
 		this.renderTables(true);
 		this.events();
 
-		// redraw on scroll
-		d3.select(window).on('scroll.tables', debounce(function () {
-			this.reloadTables();
-		}, 250, false).bind(this));
+		d3.select(window)
+			.on('scroll.tables resize.tables', debounce(this.reloadTables.bind(this), 250, false));
 	},
 };
 
 // Main App
 GoAccess.App = {
-	hasFocus: true,
-
 	tpl: function (tpl) {
 		return Hogan.compile(tpl);
 	},
@@ -2599,8 +2579,7 @@ GoAccess.App = {
 	},
 
 	renderData: function () {
-		// update data and charts if tab/document has focus
-		if (!this.hasFocus)
+		if (document.hidden)
 			return;
 
 		// some panels may not have been properly rendered since no data was
@@ -2612,11 +2591,6 @@ GoAccess.App = {
 
 		this.verifySort();
 		GoAccess.OverallStats.initialize();
-
-		// do not rerender tables/charts if data hasn't changed
-		if (!GoAccess.AppState.updated)
-			return;
-
 		GoAccess.Charts.reloadCharts();
 		GoAccess.Tables.reloadTables();
 	},
@@ -2643,18 +2617,14 @@ GoAccess.App = {
 	},
 };
 
-// Adds the visibilitychange EventListener
+// Refresh live panels once the browser has restored the tab's viewport.
 document.addEventListener('visibilitychange', function () {
-	// fires when user switches tabs, apps, etc.
-	if (document.visibilityState === 'hidden')
-		GoAccess.App.hasFocus = false;
+	if (document.hidden || !GoAccess.isAppInitialized || !Object.keys(GoAccess.AppWSConn).length)
+		return;
 
-	// fires when app transitions from hidden or user returns to the app/tab.
-	if (document.visibilityState === 'visible' && GoAccess.isAppInitialized) {
-		var hasFocus = GoAccess.App.hasFocus;
-		GoAccess.App.hasFocus = true;
-		hasFocus || GoAccess.App.renderData();
-	}
+	requestAnimationFrame(function () {
+		GoAccess.App.renderData();
+	});
 });
 
 // Init app
