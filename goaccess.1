@@ -517,9 +517,10 @@ your particular configuration.
 USER INTERFACE OPTIONS
 .TP
 \fB\-c \-\-config-dialog
-Prompt for log, date, and time formats on program start, even when they are
-already configured. This option applies only in the interactive terminal when
-reading a log file rather than standard input.
+In the interactive terminal, open the format dialog at startup even if all
+formats are set. Use \fB\-\-restore \-c\fP to open the dialog when restoring
+data without a log file.
+GoAccess skips the dialog when reading log data from standard input.
 .TP
 \fB\-i \-\-hl-header
 Color highlight active terminal panel.
@@ -1431,8 +1432,10 @@ Display current storage method. i.e., B+ Tree, Hash.
 Display version information and exit.
 .TP
 \fB\-\-dcf
-Display the path of the default config file when `-p` is not used. This option
-only reports the path; it does not create a configuration file.
+Print the configuration file path and exit. Unless you specify a file with
+\fB\-p\fP, GoAccess checks \fI~/.goaccessrc\fP first, then the system
+configuration file. If no default file is found, GoAccess reports this
+without creating one.
 .SS
 PERSISTENCE STORAGE OPTIONS
 .TP
@@ -1470,28 +1473,20 @@ Predefined options include, Common Log Format (CLF), Combined Log Format
 (XLF/ELF), including virtual host, Amazon CloudFront (Download Distribution),
 Google Cloud Storage and W3C format (IIS).
 .P
-GoAccess allows any custom format string as well.
+Set \fB\%log-format\fP in your configuration file to match the fields in
+each log entry. For separate date and time fields, use \fB%d\fP and \fB%t\fP
+in \fB\%log-format\fP and set both \fB\%date-format\fP and \fB\%time-format\fP.
+To parse a combined timestamp with \fB\%datetime-format\fP, use \fB%x\fP
+in \fB\%log-format\fP and omit the separate date and time settings.
 .P
-To set a custom format in a configuration file, provide
-.I log-format
-and both
-.I date-format
-and
-.IR time-format ,
-or use
-.I datetime-format
-instead of the separate date and time settings. You can pass the configuration
-file explicitly with
-.IR "goaccess access.log -p ~/.goaccessrc" .
-Use
-.I --dcf
-to find the default configuration file instead.
+Use \fBgoaccess \-\-dcf\fP to find the default configuration file or
+specify one explicitly with \fBgoaccess access.log \-p ~/.goaccessrc\fP.
 .P
-In the interactive terminal, when reading a log file rather than standard
-input, GoAccess opens the format dialog if any required format is missing. The
-dialog can appear even when the configuration file was loaded. Omit
-.I -c
-if you do not want to force it to open.
+In the interactive terminal, GoAccess opens the dialog if any required
+format is missing, even after loading your configuration file. Use \fB\-c\fP
+to open it explicitly. When log data comes from standard input, the dialog
+is unavailable. Supply the formats in the configuration file or on the
+command line.
 .IP "time-format"
 The
 .I time-format
@@ -1537,13 +1532,8 @@ variable followed by a space or
 .I \\\\t
 , specifies the log format string.
 .IP %x
-A date and time field matching the
-.I time-format
-and
-.I date-format
-variables. This is used when given a timestamp or the date & time are
-concatenated as a single string (e.g., 1501647332 or 20170801235000) instead of
-the date and time being in two separated variables.
+A single field containing both the date and time, such as a Unix timestamp
+or \fB20170801235000\fP. This specifier is required with \fB\%datetime-format\fP.
 .IP %t
 time field matching the
 .I time-format
