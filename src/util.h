@@ -117,6 +117,7 @@ uint32_t djb2 (const unsigned char *str);
 uint64_t parse_secs_to_usecs (const char *str);
 uint64_t u64encode (uint32_t x, uint32_t y);
 uint64_t visitor_fingerprint (const char *host, uint32_t agent_hash);
+void add_ignore_ip (const char *str);
 void decode_hex(char *url, char *out, int decode_plus);
 void genstr (char *dest, size_t len);
 void set_tz (void);

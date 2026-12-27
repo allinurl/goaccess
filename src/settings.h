@@ -99,6 +99,14 @@ typedef struct GPreConfLog_ {
   const char *traefikclf;
 } GPreConfLog;
 
+/* IP, range of IPs or non-IP host to ignore, parsed once at startup */
+typedef struct GIgnoreIP_ {
+  const char *host;             /* not an IP, matched as text */
+  int family;                   /* AF_INET, AF_INET6 or 0 if not an IP */
+  uint8_t start[16];            /* binary address, network byte order */
+  uint8_t end[16];              /* same as start for a single IP */
+} GIgnoreIP;
+
 /* *INDENT-OFF* */
 /* All configuration properties */
 typedef struct GConf_
@@ -110,7 +118,7 @@ typedef struct GConf_
   const char *hide_referers[MAX_IGNORE_REF];    /* hide referrers from report */
   uint32_t exclude_asns[MAX_ASN_RULES];         /* sorted ASNs to exclude */
   uint32_t include_asns[MAX_ASN_RULES];         /* sorted ASNs to include */
-  const char *ignore_ips[MAX_IGNORE_IPS];       /* array of ips to ignore */
+  GIgnoreIP ignore_ips[MAX_IGNORE_IPS];         /* array of ips to ignore */
   const char *ignore_panels[TOTAL_MODULES];     /* array of panels to ignore */
   const char *ignore_referers[MAX_IGNORE_REF];  /* referrers to ignore */
   int ignore_status[MAX_IGNORE_STATUS]; /* status to ignore */
