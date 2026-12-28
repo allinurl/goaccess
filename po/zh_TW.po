@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: goaccess 1.10.2\n"
 "Report-Msgid-Bugs-To: hello@goaccess.io\n"
 "POT-Creation-Date: 2026-12-07 10:15-0600\n"
-"PO-Revision-Date: 2026-05-30 17:48+0800\n"
+"PO-Revision-Date: 2026-12-29 01:15+0800\n"
 "Last-Translator: Peter Dave Hello <hsu@peterdavehello.org>\n"
 "Language-Team: Traditional Chinese (Taiwan)\n"
 "Language: zh_TW\n"
@@ -55,9 +55,8 @@ msgid "[q]uit GoAccess"
 msgstr "[q] 離開 GoAccess"
 
 #: src/labels.h:60
-#, fuzzy
 msgid "[?] Help [w] Compare [Enter] Exp. Panel"
-msgstr "[?] 說明 [Enter] 展開面板"
+msgstr "[?] 說明 [w] 比較 [Enter] 展開面板"
 
 #: src/labels.h:61
 msgid "Dashboard"
@@ -113,7 +112,7 @@ msgstr "總請求數"
 
 #: src/labels.h:75
 msgid "Req/s"
-msgstr ""
+msgstr "每秒請求數"
 
 #: src/labels.h:76
 msgid "Static Files"
@@ -124,9 +123,8 @@ msgid "Not Found"
 msgstr "找不到"
 
 #: src/labels.h:78 src/labels.h:167
-#, fuzzy
 msgid "Requested URLs"
-msgstr "請求的檔案 (URL)"
+msgstr "請求的 URL"
 
 #: src/labels.h:79
 msgid "Unique Visitors"
@@ -142,199 +140,215 @@ msgstr "靜態請求"
 
 #: src/labels.h:83
 msgid "HTTP 4xx/5xx"
-msgstr ""
+msgstr "HTTP 4xx/5xx"
 
 #: src/labels.h:84
 msgid ""
 "Requests returning HTTP 4xx or 5xx status codes, including 404s. Repeated "
 "requests count individually. See HTTP Status Codes for the breakdown."
 msgstr ""
+"回傳 HTTP 4xx 或 5xx 狀態碼的請求，包含 404。"
+"重複的請求會分別計算。各狀態碼的統計請參閱 [HTTP 狀態碼]。"
 
 #: src/labels.h:87
 msgid "Traffic"
-msgstr ""
+msgstr "流量"
 
 #: src/labels.h:88
-#, fuzzy
 msgid "Content & Errors"
-msgstr "4xx 用戶端錯誤"
+msgstr "內容與錯誤"
 
 #: src/labels.h:89
 msgid "Log"
-msgstr ""
+msgstr "日誌"
 
 #: src/labels.h:90
 msgid "LPT"
-msgstr ""
+msgstr "解析時間"
 
 #: src/labels.h:91
 msgid "Bandwidth"
-msgstr ""
+msgstr "傳輸量"
 
 #: src/labels.h:92
 msgid "Report"
-msgstr ""
+msgstr "報表"
 
 #: src/labels.h:93
 msgid "Window"
-msgstr ""
+msgstr "時段"
 
 #: src/labels.h:94
 msgid "Change"
-msgstr ""
+msgstr "變化"
 
 #: src/labels.h:95
 msgid "w next  W prev"
-msgstr ""
+msgstr "w 下一個  W 上一個"
 
 #: src/labels.h:96
 msgid "Report totals; use w/W to select a comparison."
-msgstr ""
+msgstr "報表總計。按 w 或 W 選擇比較時段。"
 
 #: src/labels.h:97
 msgid "Report totals; comparisons disabled (--compare-window=off)."
-msgstr ""
+msgstr "報表總計。已停用比較功能（--compare-window=off）。"
 
 #: src/labels.h:98
 msgid "Insufficient comparison history; showing report totals."
-msgstr ""
+msgstr "歷史資料不足，無法比較。顯示報表總計。"
 
 #: src/labels.h:99
 msgid "Off = report totals"
-msgstr ""
+msgstr "關閉＝報表總計"
 
 #: src/labels.h:100
 msgid "Completed days; latest log day excluded"
-msgstr ""
+msgstr "僅計入已結束的整天，不含日誌的最後一天"
 
 #: src/labels.h:101
 msgid "Completed hours; latest log hour excluded"
-msgstr ""
+msgstr "僅計入已結束的小時，不含日誌的最後一小時"
 
 #: src/labels.h:102
 msgid "zero/unchanged"
-msgstr ""
+msgstr "零或無變化"
 
 #: src/labels.h:103
 msgid "- unavailable"
-msgstr ""
+msgstr "- 無法取得"
 
 #: src/labels.h:104
 msgid "n/a no baseline"
-msgstr ""
+msgstr "不適用：無基準值"
 
 #: src/labels.h:105
 msgid "Enlarge terminal to see the overview tables."
-msgstr ""
+msgstr "請放大終端機視窗以檢視總覽表。"
 
 #: src/labels.h:108
 msgid "Compare"
-msgstr ""
+msgstr "比較"
 
 #: src/labels.h:109
 msgid "n/a"
-msgstr ""
+msgstr "不適用"
 
 #: src/labels.h:110
 msgid "Off"
-msgstr ""
+msgstr "關閉"
 
 #: src/labels.h:111
 msgid "1 hour"
-msgstr ""
+msgstr "1 小時"
 
 #: src/labels.h:112
 msgid "6 hours"
-msgstr ""
+msgstr "6 小時"
 
 #: src/labels.h:113
 msgid "12 hours"
-msgstr ""
+msgstr "12 小時"
 
 #: src/labels.h:114
 msgid "3 days"
-msgstr ""
+msgstr "3 天"
 
 #: src/labels.h:115
 msgid "1 day"
-msgstr ""
+msgstr "1 天"
 
 #: src/labels.h:116
 msgid "7 days"
-msgstr ""
+msgstr "7 天"
 
 #: src/labels.h:117
 msgid "14 days"
-msgstr ""
+msgstr "14 天"
 
 #: src/labels.h:118
 msgid "30 days"
-msgstr ""
+msgstr "30 天"
 
 #: src/labels.h:119
 msgid "Insufficient history"
-msgstr ""
+msgstr "歷史資料不足"
 
 #: src/labels.h:120
 msgid "No previous activity"
-msgstr ""
+msgstr "前一時段無活動"
 
 #: src/labels.h:121
 msgid "Selected period"
-msgstr ""
+msgstr "所選時段"
 
 #: src/labels.h:122
-#, fuzzy
 msgid "Previous period"
-msgstr "上一頁"
+msgstr "前一時段"
 
 #: src/labels.h:123
 msgid "vs"
-msgstr ""
+msgstr "對照"
 
 #: src/labels.h:124
 msgid ""
 "Compares completed log hours or days. The command-line limit controls the "
 "available windows and retained history. Both periods need complete history."
 msgstr ""
+"以小時或天為單位，比較日誌中已結束的完整時段。"
+"命令列設定的上限決定可選的時段與保留的歷史資料量。"
+"兩個時段都必須有完整的歷史資料。"
 
 #: src/labels.h:125
 msgid ""
 "Counts each IP and user-agent once within the whole period, independently of "
 "date specificity."
 msgstr ""
+"不論日期統計的精細程度，整個時段內相同的 IP 位址與"
+"使用者代理程式組合只計算一次。"
 
 #: src/labels.h:126
 msgid "Activity over each period: solid = selected; dashed = previous"
 msgstr ""
+"各時段的活動情形：實線代表所選時段，"
+"虛線代表前一時段"
 
 #: src/labels.h:127
 msgid ""
 "Hover or tap to inspect samples. When focused, use Left and Right arrows; "
 "Escape closes the tooltip."
 msgstr ""
+"將滑鼠游標移到取樣點上或輕觸取樣點即可查看資料。"
+"焦點在圖表上時，可用左右方向鍵移動，按 Esc 鍵關閉提示。"
 
 #: src/labels.h:128
 msgid "Counts each distinct entry once within the whole period."
-msgstr ""
+msgstr "整個時段內相同的項目只計算一次。"
 
 #: src/labels.h:129
 msgid ""
 "Distinct entries per sample: solid = selected; dashed = previous. Sample "
 "counts can sum to more than the period total."
 msgstr ""
+"各取樣點的不重複項目數：實線代表所選時段，"
+"虛線代表前一時段。"
+"各取樣點的數量加總後可能高於整個時段的總計。"
 
 #: src/labels.h:130
 msgid ""
 "Total Requests includes parsing failures and excluded records without "
 "retained timing information, so it has no time comparison."
 msgstr ""
+"[總請求數] 包含未保留時間資訊的解析失敗記錄和排除記錄，"
+"因此無法按時段比較。"
 
 #: src/labels.h:131
 msgid ""
 "Parsing failures may not have usable timestamps, so Failed Requests has no "
 "time comparison."
 msgstr ""
+"解析失敗的記錄可能沒有可用的時間戳記，因此 "
+"[失敗請求] 無法按時段比較。"
 
 #: src/labels.h:134
 msgid "Hits"
@@ -425,18 +439,16 @@ msgid "Hits having the same IP, date and agent are a unique visit."
 msgstr "相同 IP、日期及使用者代理的命中視為一次造訪。"
 
 #: src/labels.h:169
-#, fuzzy
 msgid "Requests by URL"
-msgstr "請求"
+msgstr "依 URL 統計請求"
 
 #: src/labels.h:171
 msgid "Requests"
 msgstr "請求"
 
 #: src/labels.h:176
-#, fuzzy
 msgid "Static requests by URL"
-msgstr "靜態請求"
+msgstr "依 URL 統計靜態請求"
 
 #: src/labels.h:181
 msgid "Time Distribution"
@@ -444,7 +456,7 @@ msgstr "時間分佈"
 
 #: src/labels.h:183
 msgid "Requests by time of day"
-msgstr ""
+msgstr "依一天中的時段統計請求"
 
 #: src/labels.h:185
 msgid "Time"
@@ -456,7 +468,7 @@ msgstr "虛擬主機"
 
 #: src/labels.h:190
 msgid "Requests by virtual host"
-msgstr ""
+msgstr "依虛擬主機統計請求"
 
 #: src/labels.h:195
 msgid "Remote User (HTTP authentication)"
@@ -464,7 +476,7 @@ msgstr "遠端使用者 (HTTP 驗證)"
 
 #: src/labels.h:197
 msgid "Requests by authenticated user"
-msgstr ""
+msgstr "依已驗證的使用者統計請求"
 
 #: src/labels.h:199
 msgid "Remote User"
@@ -476,7 +488,7 @@ msgstr "所提供物件的快取狀態"
 
 #: src/labels.h:204
 msgid "Requests by cache status"
-msgstr ""
+msgstr "依快取狀態統計請求"
 
 #: src/labels.h:206
 msgid "Cache Status"
@@ -488,7 +500,7 @@ msgstr "找不到的 URL (404)"
 
 #: src/labels.h:211
 msgid "Requests for URLs not found (404s)"
-msgstr ""
+msgstr "收到 404 回應的 URL 請求"
 
 #: src/labels.h:216
 msgid "Visitor Hostnames and IPs"
@@ -496,7 +508,7 @@ msgstr "訪客主機名稱與 IP"
 
 #: src/labels.h:218
 msgid "Requests by visitor hostname or IP address"
-msgstr ""
+msgstr "依訪客主機名稱或 IP 位址統計請求"
 
 #: src/labels.h:220
 msgid "Hosts"
@@ -507,9 +519,8 @@ msgid "Operating Systems"
 msgstr "作業系統"
 
 #: src/labels.h:225
-#, fuzzy
 msgid "Requests by operating system"
-msgstr "作業系統"
+msgstr "依作業系統統計請求"
 
 #: src/labels.h:227
 msgid "OS"
@@ -521,25 +532,23 @@ msgstr "瀏覽器"
 
 #: src/labels.h:232
 msgid "Requests by browser"
-msgstr ""
+msgstr "依瀏覽器統計請求"
 
 #: src/labels.h:237
 msgid "Referrer URLs"
 msgstr "來源 URL"
 
 #: src/labels.h:239
-#, fuzzy
 msgid "Requests by referrer URL"
-msgstr "來源 URL"
+msgstr "依來源 URL 統計請求"
 
 #: src/labels.h:244 src/labels.h:248
 msgid "Referring Sites"
 msgstr "來源網站"
 
 #: src/labels.h:246
-#, fuzzy
 msgid "Requests by referring site"
-msgstr "來源網站"
+msgstr "依來源網站統計請求"
 
 #: src/labels.h:251 src/labels.h:255
 msgid "Geo Location"
@@ -547,7 +556,7 @@ msgstr "地理位置"
 
 #: src/labels.h:253
 msgid "Requests by geographic location"
-msgstr ""
+msgstr "依地理位置統計請求"
 
 #: src/labels.h:260
 msgid "Autonomous System Numbers/Organizations (ASNs)"
@@ -558,9 +567,8 @@ msgid "HTTP Status Codes"
 msgstr "HTTP 狀態碼"
 
 #: src/labels.h:267
-#, fuzzy
 msgid "Requests by HTTP status code"
-msgstr "HTTP 狀態碼"
+msgstr "依 HTTP 狀態碼統計請求"
 
 #: src/labels.h:269
 msgid "Status Codes"
@@ -572,7 +580,7 @@ msgstr "MIME 類型"
 
 #: src/labels.h:274
 msgid "Requests by media type"
-msgstr ""
+msgstr "依媒體類型統計請求"
 
 #: src/labels.h:279
 msgid "Encryption settings"
@@ -580,7 +588,7 @@ msgstr "加密設定"
 
 #: src/labels.h:281
 msgid "TLS version, cipher suite, and key exchange group"
-msgstr ""
+msgstr "TLS 版本、加密套件與金鑰交換群組"
 
 #: src/labels.h:283
 msgid "TLS Settings"
@@ -617,11 +625,11 @@ msgstr "(utm_term 未設定)"
 
 #: src/labels.h:304 src/labels.h:308
 msgid "IP Version"
-msgstr ""
+msgstr "IP 版本"
 
 #: src/labels.h:306
 msgid "Client address family from the access log"
-msgstr ""
+msgstr "存取日誌中記錄的來源 IP 位址類型"
 
 #: src/labels.h:312
 msgid "[ ] case sensitive"
@@ -694,7 +702,7 @@ msgstr "[↑/↓] 捲動 - [q] 離開"
 
 #: src/labels.h:360
 msgid "Persistence Warning"
-msgstr ""
+msgstr "持久儲存警告"
 
 #: src/labels.h:362
 msgid ""
@@ -702,6 +710,29 @@ msgid ""
 "--http-method and --http-protocol cannot be validated.\n"
 "Rebuild it if request rows are grouped unexpectedly."
 msgstr ""
+"此資料庫建立時尚未記錄請求分組的中繼資料。\n"
+"無法驗證 --http-method 和 --http-protocol。\n"
+"如果請求的分組結果不如預期，請重建資料庫。"
+
+#: src/labels.h:366
+msgid ""
+"This database uses legacy IP anonymization. IPv4-mapped IPv6 addresses "
+"remain grouped under ::. Rebuild from the original logs in an empty --db-"
+"path to group them by IPv4 network."
+msgstr ""
+"此資料庫使用舊版 IP 匿名化方式。IPv4 對映的 IPv6 位址仍會歸入 :: 群組。"
+"若要依 IPv4 網路分組，請用 --db-path 指定空目錄，"
+"並使用原始日誌重建資料庫。"
+
+#: src/labels.h:369
+msgid ""
+"Legacy masking groups IPv4-mapped hosts under ::. Rebuild from logs to "
+"change."
+msgstr "舊版遮罩將使用 IPv4 對映位址的主機歸入 :: 群組。請從日誌重建以變更分組。"
+
+#: src/labels.h:371
+msgid "Legacy mask groups mapped IPs under ::"
+msgstr "舊版遮罩將對映位址歸入 :: 群組"
 
 #: src/labels.h:368
 msgid "In-Memory with On-Disk Persistent Storage."
@@ -766,7 +797,6 @@ msgid "'%1$s' panel is disabled"
 msgstr "'%1$s' 面板已停用"
 
 #: src/labels.h:400
-#, fuzzy
 msgid "No input data was provided nor was there data to restore."
 msgstr "未提供輸入資料，也沒有可還原的資料。"
 
@@ -1334,35 +1364,34 @@ msgstr "WebSocket 狀態：已斷線"
 
 #: src/labels.h:686
 msgid "Selected interval"
-msgstr ""
+msgstr "所選區間"
 
 #: src/labels.h:687
-#, fuzzy
 msgid "Previous interval"
-msgstr "上一頁"
+msgstr "前一區間"
 
 #: src/labels.h:688
 msgid "In progress"
-msgstr ""
+msgstr "進行中"
 
 #: src/labels.h:689
 #, c-format
 msgid "Interval: %s"
-msgstr ""
+msgstr "區間：%s"
 
 #: src/labels.h:690
 msgid "Comparison totals and changes use completed periods."
-msgstr ""
+msgstr "比較時的總計與變化僅採用已結束的時段。"
 
 #: src/labels.h:691
 msgid ""
 "Charts also include the current hour, with the latest interval in progress."
-msgstr ""
+msgstr "圖表也包含日誌的最後一小時，最後一個區間仍在進行中。"
 
 #: src/labels.h:692
 msgid ""
 "Charts also include the current day, with the latest interval in progress."
-msgstr ""
+msgstr "圖表也包含日誌的最後一天，最後一個區間仍在進行中。"
 
 #~ msgid "Excl. IP / ASN Hits"
 #~ msgstr "排除 IP / ASN 命中數"
