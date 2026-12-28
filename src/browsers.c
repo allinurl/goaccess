@@ -728,8 +728,9 @@ parse_browser (char *match, char *type, int i, char ***hash) {
   if (strstr (match, "rv:11") && strstr (match, "Trident/7.0")) {
     return alloc_string ("MSIE/11.0");
   }
-  /* Opera +15 uses OPR/# */
-  if (strstr (match, "OPR") != NULL && (slh = strrchr (match, '/'))) {
+  /* Opera +15 uses OPR/#, which an edition may follow, e.g., "(Edition GX)" */
+  if ((op = strstr (match, "OPR")) != NULL && (slh = strchr (op, '/'))) {
+    slh[1 + strspn (slh + 1, "0123456789.")] = '\0';
     return parse_opera (slh);
   }
   /* Opera has the version number at the end */
