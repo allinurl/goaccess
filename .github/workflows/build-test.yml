@@ -129,5 +129,12 @@ jobs:
           jq -e '[.hosts.data[] | [.data, .hits.count, .visitors.count]] | sort ==
             [["::ffff:192.0.0.0", 2, 1], ["::ffff:198.51.0.0", 1, 1]]' "${output_dir}/resumed.json"
 
+      - name: Run default static files
+        run: |
+          printf '1.2.3.4 - - [01/Jul/2013:06:20:38 -0500] "GET /file%s HTTP/1.1" 200 1 "-" "static-test"\n' .css .js .svg .ttf .gz /page > static.log
+          ./goaccess static.log --no-global-config --log-format=COMBINED -o ${output_dir}/static.json
+          jq -e '([.static_requests.data[].data] | sort) == ["/file.css", "/file.gz", "/file.js", "/file.svg", "/file.ttf"]' ${output_dir}/static.json
+          jq -e '[.requests.data[].data] == ["/file/page"]' ${output_dir}/static.json
+
       - name: Make distclean
         run: sudo make distclean
