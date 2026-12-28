@@ -112,6 +112,7 @@ static const char *const browsers[][2] = {
   {"Opera", "Opera"},
   {"OPR", "Opera"},
   {"OPiOS", "Opera"},
+  {"OPT/", "Opera"},
   {"Coast", "Opera"},
 
   {"FBAV", "Facebook App"},
@@ -343,6 +344,7 @@ static const char *const browsers[][2] = {
   {"Focus", "Firefox"},
   {"Klar", "Firefox"},
   {"Zen/", "Zen"},
+  {"FxiOS", "Firefox"},
   {"Firefox", "Firefox"},
 
   /* Based on Chromium: place all Chromium-based browsers here, including BeakerBrowser under Others for consistency */
