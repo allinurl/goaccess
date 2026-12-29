@@ -93,6 +93,12 @@ jobs:
           ./goaccess vcommon.log --log-format=VCOMMON -o ${output_dir}/vcommon.json --json-pretty-print
           jq -e '(.general.valid_requests == 1) and any(.vhosts.data[]; .data == "test")' ${output_dir}/vcommon.json
 
+      - name: Run config file with aligned values
+        run: |
+          printf '%-23s%s\n' log-format VCOMBINED date-format %d/%b/%Y time-format %H:%M:%S > aligned.conf
+          ./goaccess access.log -p aligned.conf -o ${output_dir}/aligned.json
+          jq -e '.general.valid_requests == 5' ${output_dir}/aligned.json
+
       - name: Run non-standard status codes
         run: |
           printf '1.2.3.4 - - [01/Jul/2013:06:20:38 -0500] "GET / HTTP/1.1" %s 1 "-" "status-test"\n' 460 463 464 527 529 530 > status.log
