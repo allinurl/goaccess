@@ -330,8 +330,6 @@ parse_conf_file (int *argc, char ***argv) {
     /* value */
     val = line + (idx + 1);
     idx = strspn (val, " \t");
-    if (strlen (line) == idx)
-      FATAL ("Malformed config value at line: %d", n);
     val = val + idx;
     val = trim_str (val);
 
