@@ -1854,11 +1854,16 @@ persist_igsl (GSMetric metric, const char *path, int module) {
     if (!(hash = get_hash (module, date, metric)))
       return -1;
     kh_foreach (hash, key, node, {
+      /* Restore prepends each agent, so write longer lists in reverse. */
+      GSLList *copy = node && node->next ? list_copy (node) : NULL;
+      if (copy)
+        node = copy;
       while (node) {
         val = (*(uint32_t *) node->data);
+        tpl_pack (tn, 2);
         node = node->next;
       }
-      tpl_pack (tn, 2);
+      list_remove_nodes (copy);
     });
     tpl_pack (tn, 1);
   });
