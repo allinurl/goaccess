@@ -642,6 +642,46 @@ parse_opera (char *token) {
   return val;
 }
 
+/* Return the length of a dotted version, or zero for a malformed token. */
+static size_t
+get_safari_version_len (const char *str) {
+  const char *p = str;
+  size_t digits;
+
+  for (;;) {
+    if (!(digits = strspn (p, "0123456789")))
+      return 0;
+    p += digits;
+    if (*p != '.')
+      break;
+    p++;
+  }
+  return (!*p || strchr (" +;)\\", *p)) ? (size_t) (p - str) : 0;
+}
+
+/* Safari reports its release in Version/ and its build in Safari/, with
+ * an optional Mobile/ token between them. Return NULL to fall back to
+ * the original browser token when either number is missing. */
+static char *
+parse_safari (const char *str, const char *match) {
+  const char *version = strstr (str, "Version/"), *build = match + strlen ("Safari/");
+  size_t vlen, blen, len;
+  char *val;
+
+  if (!version || version >= match || !strchr (" +", match[-1]))
+    return NULL;
+  if (version != str && !strchr (" +", version[-1]))
+    return NULL;
+  version += strlen ("Version/");
+  if (!(vlen = get_safari_version_len (version)) || !(blen = get_safari_version_len (build)))
+    return NULL;
+
+  len = sizeof ("Safari  ()") + vlen + blen;
+  val = xmalloc (len);
+  snprintf (val, len, "Safari %.*s (%.*s)", (int) vlen, version, (int) blen, build);
+  return val;
+}
+
 /* Given the original user agent string, and a partial crawler match, iterate
  * back until the next delimiter is found and return occurrence.
  *
@@ -771,8 +811,13 @@ verify_browser (char *str, char *type) {
     return parse_browser (match, type, i, conf.user_browsers_hash);
 
   /* fallback to default browser list */
-  if ((match = find_browser (&browsers_index, browsers_hash, ARRAY_SIZE (browsers), str, &i)))
+  if ((match = find_browser (&browsers_index, browsers_hash, ARRAY_SIZE (browsers), str, &i))) {
+    if (!strncmp (match, "Safari/", 7) && (token = parse_safari (str, match))) {
+      xstrncpy (type, browsers_hash[i][1], BROWSER_TYPE_LEN);
+      return token;
+    }
     return parse_browser (match, type, i, browsers_hash);
+  }
 
   /* try heuristics */
   if ((match = check_http_crawler (str)) && (token = parse_crawler (str, match, type)))
