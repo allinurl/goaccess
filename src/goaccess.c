@@ -1075,7 +1075,7 @@ parse_tail_follow (GLog *glog, GFileHandle *fh) {
   while (gfile_gets (buf, LINE_BUFFER, fh) == GFILE_READ_OK) {
 #endif
     pthread_mutex_lock (&gdns_thread.mutex);
-    if ((parse_line (glog, buf, 0, &logitem)) == 0 && logitem != NULL)
+    if ((parse_line (glog, buf, glog->read, 0, &logitem)) == 0 && logitem != NULL)
       process_log (logitem);
     if (logitem != NULL) {
       free_glog (logitem);
