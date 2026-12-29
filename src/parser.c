@@ -2026,17 +2026,28 @@ get_logitem_ts (const GLogItem *logitem, int64_t *ts) {
   static _Thread_local time_t minute = (time_t) -1;
   const struct tm *dt = &logitem->dt;
   struct tm tm;
+  time_t converted;
 
   if (minute == (time_t) -1 || dt->tm_min != last.tm_min || dt->tm_hour != last.tm_hour ||
       dt->tm_mday != last.tm_mday || dt->tm_mon != last.tm_mon || dt->tm_year != last.tm_year ||
       dt->tm_isdst != last.tm_isdst) {
     last = tm = *dt;
     tm.tm_sec = 0;
-    if ((minute = mktime (&tm)) == (time_t) -1)
-      return 1;
+    minute = mktime (&tm);
   }
 
-  *ts = (int64_t) minute + dt->tm_sec;
+  if (minute != (time_t) -1) {
+    converted = minute + dt->tm_sec;
+  } else {
+    /* the clock may have skipped the start of the minute, but not all of it */
+    tm = *dt;
+    converted = mktime (&tm);
+  }
+
+  if (converted == (time_t) -1)
+    return 1;
+
+  *ts = converted;
 
   return 0;
 }
