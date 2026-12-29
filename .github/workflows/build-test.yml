@@ -111,6 +111,15 @@ jobs:
           done
           jq -e --arg date "01/Jul/$(date +%Y)" '.general | .start_date == $date and .valid_requests == 2' "${output_dir}/noyear.json"
 
+      - name: Restore user agents for the same host and day
+        run: |
+          printf '192.0.2.10 - - [01/Jul/2013:06:20:38 -0500] "GET / HTTP/1.1" 200 1 "-" "%s"\n' Firefox/120.0 curl/8.0 Wget/1.21 Firefox/120.0 > agents.log
+          db="${output_dir}/agents-db"
+          mkdir "$db"
+          ./goaccess agents.log --log-format=COMBINED -a --db-path="$db" --persist -o "${output_dir}/agents.json"
+          ./goaccess agents.log --log-format=COMBINED -a --db-path="$db" --restore -o "${output_dir}/restored.json"
+          jq -e '.hosts.data[0].items == ["Firefox/120.0", "curl/8.0", "Wget/1.21"]' "${output_dir}/restored.json"
+
       - name: Run static output resolver
         run: |
           printf '%s\n' '127.0.0.1 - - [01/Jul/2013:06:20:38 -0500] "GET / HTTP/1.1" 200 1 "-" "resolver-test"' > resolver.log
