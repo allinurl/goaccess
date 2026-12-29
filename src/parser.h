@@ -106,6 +106,7 @@ typedef struct GLogItem_ {
 
   uint32_t asn_number;
   uint32_t numdate;
+  uint32_t line_num;
   uint32_t agent_hash;
   int asn_resolved;             /* 0: not run, 1: not found, 2: found. */
   int ignorelevel;
@@ -176,6 +177,7 @@ typedef struct Logs_ {
 /* Pthread jobs for multi-thread */
 typedef struct GJob_ {
   _Atomic uint32_t cnt;         // Make atomic
+  uint32_t line_num;            /* next record in file order, zero based */
   int p, test, dry_run, running;
   GLog *glog;
   GLogItem **logitems;
@@ -211,7 +213,7 @@ typedef struct GRawData_ {
 char *extract_by_delim (const char **str, const char *end);
 char **test_format (Logs * logs, int *len);
 GFileRead gfile_getline (GFileHandle * fh, char **out);
-int parse_line (GLog * glog, char *line, int dry_run, GLogItem ** logitem_out);
+int parse_line (GLog * glog, char *line, uint32_t line_num, int dry_run, GLogItem ** logitem_out);
 int parse_log (Logs * logs, int dry_run);
 int set_glog (Logs * logs, const char *filename);
 int set_initial_persisted_data (GLog * glog, GFileHandle * fh, const char *fn);

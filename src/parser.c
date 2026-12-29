@@ -2051,7 +2051,7 @@ update_last_ts (GLog *glog, int64_t ts) {
  * Returns 1 if it thinks the record it's being restored from disk
  * Returns 0 if we need to parse the record */
 static int
-should_restore_from_disk (GLog *glog, int64_t ts) {
+should_restore_from_disk (GLog *glog, uint32_t line_num, int64_t ts) {
   GLastParse lp = { 0 };
 
   if (!conf.restore)
@@ -2064,10 +2064,9 @@ should_restore_from_disk (GLog *glog, int64_t ts) {
   if (!lp.ts)
     return 0;
 
-  /* If our current line is greater or equal (zero indexed) to the last parsed
-   * line and have equal timestamps, then keep parsing then */
+  /* In a growing file, the saved count is the index of the first new record. */
   if (glog->props.inode && is_likely_same_log (glog, &lp)) {
-    if (glog->props.size > lp.size && glog->read >= lp.line)
+    if (glog->props.size > lp.size && line_num >= lp.line)
       return 0;
     return 1;
   }
@@ -2110,11 +2109,9 @@ process_invalid (GLog *glog, GLogItem *logitem, const char *line) {
 
   lp = ht_get_last_parse (glog->props.inode);
 
-  /* If our current line is greater or equal (zero indexed) to the last parsed
-   * line then keep parsing then */
+  /* Invalid records use the same saved position as valid ones. */
   if (glog->props.inode && is_likely_same_log (glog, &lp)) {
-    /* only count invalids if we're past the last parsed line */
-    if (glog->props.size > lp.size && glog->read >= lp.line)
+    if (glog->props.size > lp.size && logitem->line_num >= lp.line)
       count_process_and_invalid (glog, logitem, line);
     return;
   }
@@ -2134,7 +2131,7 @@ process_invalid (GLog *glog, GLogItem *logitem, const char *line) {
   /* check if we were able to at least parse the date/time, if no date/time
    * then we simply don't count the entry as proceed & invalid to attempt over
    * counting restored data */
-  if (should_restore_from_disk (glog, ts) == 0)
+  if (should_restore_from_disk (glog, logitem->line_num, ts) == 0)
     count_process_and_invalid (glog, logitem, line);
 }
 
@@ -2243,7 +2240,7 @@ apply_post_parse_processing (GLog *glog, GLogItem *logitem) {
   update_last_ts (glog, ts);
 
   /* Skip if we should restore from disk */
-  return should_restore_from_disk (glog, ts);
+  return should_restore_from_disk (glog, logitem->line_num, ts);
 }
 
 /* Enrich a valid logitem with additional metadata.
@@ -2286,7 +2283,7 @@ enrich_logitem (GLogItem *logitem) {
  *
  * On error, logitem->errstr will contains the error message. */
 int
-parse_line (GLog *glog, char *line, int dry_run, GLogItem **logitem_out) {
+parse_line (GLog *glog, char *line, uint32_t line_num, int dry_run, GLogItem **logitem_out) {
   int ret = 0;
   GLogItem *logitem = NULL;
 
@@ -2295,6 +2292,7 @@ parse_line (GLog *glog, char *line, int dry_run, GLogItem **logitem_out) {
     return -1;
 
   logitem = init_log_item (glog);
+  logitem->line_num = line_num;
 
   /* Validate and parse the log format */
   ret = validate_and_parse_line (line, logitem);
@@ -2334,24 +2332,26 @@ parse_line (GLog *glog, char *line, int dry_run, GLogItem **logitem_out) {
  * On error, NULL is returned.
  * On success or soft ignores, GLogItem is returned. */
 static GLogItem *
-read_line (GLog *glog, char *line, int *test, uint32_t *cnt, int dry_run) {
+read_line (GJob *job, char *line, uint32_t *cnt) {
+  GLog *glog = job->glog;
   GLogItem *logitem = NULL;
   int ret = 0;
 
-  if ((ret = parse_line (glog, line, dry_run, &logitem)) == 0)
-    *test = 0;
+  if ((ret = parse_line (glog, line, job->line_num, job->dry_run, &logitem)) == 0)
+    job->test = 0;
 
   if (ret == -1)
     return NULL;
 
   /* Increment local counter (will be synchronized later) */
-  if (conf.num_tests && ++(*cnt) >= conf.num_tests && *test) {
+  if (conf.num_tests && ++(*cnt) >= conf.num_tests && job->test) {
     uncount_processed (glog);
     uncount_invalid (glog);
     return NULL;
   }
 
-  atomic_fetch_add (&glog->read, 1); // Only 2 arguments!
+  job->line_num++;
+  atomic_fetch_add (&glog->read, 1);
   return logitem;
 }
 
@@ -2386,7 +2386,7 @@ read_lines_thread (void *arg) {
       break;
     }
 
-    job->logitems[i] = read_line (job->glog, job->lines[i], &job->test, &local_cnt, job->dry_run);
+    job->logitems[i] = read_line (job, job->lines[i], &local_cnt);
 
 #ifdef WITH_GETLINE
     free (job->lines[i]);
@@ -2544,15 +2544,21 @@ static GFileRead
 read_lines_from_file (GFileHandle *fh, GLog *glog, GJob jobs[2][conf.jobs], int b) {
   GFileRead status = GFILE_READ_OK;
   GJob *job = NULL;
+  uint32_t line_num = glog->read;
   int k = 0;
 
   for (k = 0; k < conf.jobs; k++) {
     job = &jobs[b][k];
+    job->line_num = line_num;
 
     while (job->p < conf.chunk_size) {
       if ((status = read_job_line (fh, job)) != GFILE_READ_OK)
         return status;
 
+      /* Workers may finish out of order. Count the same records as read_line,
+       * excluding comments and empty lines, to locate the next job. */
+      if (!valid_line (job->lines[job->p]))
+        line_num++;
       glog->bytes += strlen (job->lines[job->p++]);
     }
   }

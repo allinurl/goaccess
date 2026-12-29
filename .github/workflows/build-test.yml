@@ -119,6 +119,22 @@ jobs:
           printf '%s\n' "${resolver_output}" | tr '\r' '\n' | grep -F '1/1 (0 pending)'
           jq -e '(.hosts.data | length) == 1 and (.hosts.data[0].hostname | type) == "string" and (.hosts.data[0].hostname | length) > 0' ${output_dir}/resolver.json
 
+      - name: Restore a growing log with two parsing jobs
+        run: |
+          db="${output_dir}/jobs-db"
+          mkdir "$db"
+          # The saved position falls inside the second 1024-line chunk.
+          printf '# comment\n\n' > jobs.log
+          for i in {1..1500}; do
+            echo '192.0.2.1 - - [01/Jul/2013:06:20:38 -0500] "GET /old HTTP/1.1" 200 1 "-" "test"'
+          done >> jobs.log
+          ./goaccess jobs.log --log-format=COMBINED --db-path="$db" --persist -o "${output_dir}/old.json"
+          for i in {1..548}; do
+            echo '192.0.2.1 - - [01/Jul/2013:06:20:38 -0500] "GET /new HTTP/1.1" 200 2 "-" "test"'
+          done >> jobs.log
+          ./goaccess jobs.log --log-format=COMBINED --db-path="$db" --restore --persist -j 2 -o "${output_dir}/jobs.json"
+          jq -e '[.requests.data[] | [.data, .hits.count]] | sort == [["/new", 548], ["/old", 1500]]' "${output_dir}/jobs.json"
+
       - name: Run anonymized IPv4-mapped hosts
         run: |
           printf '%s\n' \
