@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: goaccess 1.13.1\n"
 "Report-Msgid-Bugs-To: hello@goaccess.io\n"
-"POT-Creation-Date: 2026-12-07 10:15-0600\n"
+"POT-Creation-Date: 2026-12-25 19:02-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -693,661 +693,678 @@ msgid ""
 "Rebuild it if request rows are grouped unexpectedly."
 msgstr ""
 
-#: src/labels.h:368
+#: src/labels.h:366
+msgid ""
+"This database uses legacy IP anonymization. IPv4-mapped IPv6 addresses "
+"remain grouped under ::. Rebuild from the original logs in an empty --db-"
+"path to group them by IPv4 network."
+msgstr ""
+
+#: src/labels.h:369
+msgid ""
+"Legacy masking groups IPv4-mapped hosts under ::. Rebuild from logs to "
+"change."
+msgstr ""
+
+#: src/labels.h:371
+msgid "Legacy mask groups mapped IPs under ::"
+msgstr ""
+
+#: src/labels.h:375
 msgid "In-Memory with On-Disk Persistent Storage."
 msgstr ""
 
-#: src/labels.h:372
+#: src/labels.h:379
 msgid "Format Errors - Verify your log/date/time format"
 msgstr ""
 
-#: src/labels.h:374
+#: src/labels.h:381
 msgid "Use --invalid-requests option to store such lines in a file."
 msgstr ""
 
-#: src/labels.h:376
+#: src/labels.h:383
 msgid "No date format was found on your conf file."
 msgstr ""
 
-#: src/labels.h:378
+#: src/labels.h:385
 msgid "No log format was found on your conf file."
 msgstr ""
 
-#: src/labels.h:380
+#: src/labels.h:387
 msgid "No time format was found on your conf file."
 msgstr ""
 
-#: src/labels.h:382
+#: src/labels.h:389
 msgid "No default config file found."
 msgstr ""
 
-#: src/labels.h:384
+#: src/labels.h:391
 msgid "You may specify one with"
 msgstr ""
 
-#: src/labels.h:386
+#: src/labels.h:393
 msgid "producing the following errors"
 msgstr ""
 
-#: src/labels.h:388
+#: src/labels.h:395
 #, c-format
 msgid "Parsed %1$d lines"
 msgstr ""
 
-#: src/labels.h:390
+#: src/labels.h:397
 msgid "Please report it by opening an issue on GitHub"
 msgstr ""
 
-#: src/labels.h:392
+#: src/labels.h:399
 msgid "Select a time format."
 msgstr ""
 
-#: src/labels.h:394
+#: src/labels.h:401
 msgid "Select a date format."
 msgstr ""
 
-#: src/labels.h:396
+#: src/labels.h:403
 msgid "Select a log format."
 msgstr ""
 
-#: src/labels.h:398
+#: src/labels.h:405
 #, c-format
 msgid "'%1$s' panel is disabled"
 msgstr ""
 
-#: src/labels.h:400
+#: src/labels.h:407
 msgid "No input data was provided nor was there data to restore."
 msgstr ""
 
-#: src/labels.h:402
+#: src/labels.h:409
 msgid "Unable to allocate memory for a log instance."
 msgstr ""
 
-#: src/labels.h:404
+#: src/labels.h:411
 msgid "Unable to find the given log."
 msgstr ""
 
-#: src/labels.h:408
+#: src/labels.h:415
 msgid "For more details visit"
 msgstr ""
 
-#: src/labels.h:410
+#: src/labels.h:417
 msgid "Last Updated"
 msgstr ""
 
-#: src/labels.h:412
+#: src/labels.h:419
 msgid "WebSocket server ready to accept new client connections"
 msgstr ""
 
-#: src/labels.h:415
+#: src/labels.h:422
 msgid "The following options can also be supplied to the command"
 msgstr ""
 
-#: src/labels.h:417
+#: src/labels.h:424
 msgid "Examples can be found by running"
 msgstr ""
 
-#: src/labels.h:420
+#: src/labels.h:427
 msgid "Server Statistics"
 msgstr ""
 
-#: src/labels.h:422
+#: src/labels.h:429
 msgid "Theme"
 msgstr ""
 
-#: src/labels.h:424
+#: src/labels.h:431
 msgid "Dark Gray"
 msgstr ""
 
-#: src/labels.h:426
+#: src/labels.h:433
 msgid "Bright"
 msgstr ""
 
-#: src/labels.h:428
+#: src/labels.h:435
 msgid "Dark Blue"
 msgstr ""
 
-#: src/labels.h:430
+#: src/labels.h:437
 msgid "Dark Purple"
 msgstr ""
 
-#: src/labels.h:432
+#: src/labels.h:439
 msgid "Panels"
 msgstr ""
 
-#: src/labels.h:434
+#: src/labels.h:441
 msgid "Items per Page"
 msgstr ""
 
-#: src/labels.h:436
+#: src/labels.h:443
 msgid "Tables"
 msgstr ""
 
-#: src/labels.h:438
+#: src/labels.h:445
 msgid "Display Tables"
 msgstr ""
 
-#: src/labels.h:440
+#: src/labels.h:447
 msgid "Auto-Hide on Small Devices"
 msgstr ""
 
-#: src/labels.h:442
+#: src/labels.h:449
 msgid "Automatically hide tables on small screen devices"
 msgstr ""
 
-#: src/labels.h:444
+#: src/labels.h:451
 msgid "Toggle Panel"
 msgstr ""
 
-#: src/labels.h:446
+#: src/labels.h:453
 msgid "Layout"
 msgstr ""
 
-#: src/labels.h:448
+#: src/labels.h:455
 msgid "Horizontal"
 msgstr ""
 
-#: src/labels.h:450
+#: src/labels.h:457
 msgid "Vertical"
 msgstr ""
 
-#: src/labels.h:452
+#: src/labels.h:459
 msgid "WideScreen"
 msgstr ""
 
-#: src/labels.h:454
+#: src/labels.h:461
 msgid "File Options"
 msgstr ""
 
-#: src/labels.h:456
+#: src/labels.h:463
 msgid "Export as JSON"
 msgstr ""
 
-#: src/labels.h:458
+#: src/labels.h:465
 msgid "Panel Options"
 msgstr ""
 
-#: src/labels.h:460
+#: src/labels.h:467
 msgid "Previous"
 msgstr ""
 
-#: src/labels.h:462
+#: src/labels.h:469
 msgid "Next"
 msgstr ""
 
-#: src/labels.h:464
+#: src/labels.h:471
 msgid "First"
 msgstr ""
 
-#: src/labels.h:466
+#: src/labels.h:473
 msgid "Last"
 msgstr ""
 
-#: src/labels.h:468
+#: src/labels.h:475
 msgid "Chart Options"
 msgstr ""
 
-#: src/labels.h:470
+#: src/labels.h:477
 msgid "Chart"
 msgstr ""
 
-#: src/labels.h:472
+#: src/labels.h:479
 msgid "Type"
 msgstr ""
 
-#: src/labels.h:474
+#: src/labels.h:481
 msgid "Area Spline"
 msgstr ""
 
-#: src/labels.h:476
+#: src/labels.h:483
 msgid "Bar"
 msgstr ""
 
-#: src/labels.h:478
+#: src/labels.h:485
 msgid "World Map"
 msgstr ""
 
-#: src/labels.h:480
+#: src/labels.h:487
 msgid "Azimuthal/Globe"
 msgstr ""
 
-#: src/labels.h:482
+#: src/labels.h:489
 msgid "Plot Metric"
 msgstr ""
 
-#: src/labels.h:484
+#: src/labels.h:491
 msgid "Table Columns"
 msgstr ""
 
-#: src/labels.h:488
+#: src/labels.h:495
 msgid "0xx Unofficial Codes"
 msgstr ""
 
-#: src/labels.h:490
+#: src/labels.h:497
 msgid "1xx Informational"
 msgstr ""
 
-#: src/labels.h:492
+#: src/labels.h:499
 msgid "2xx Success"
 msgstr ""
 
-#: src/labels.h:494
+#: src/labels.h:501
 msgid "3xx Redirection"
 msgstr ""
 
-#: src/labels.h:496
+#: src/labels.h:503
 msgid "4xx Client Errors"
 msgstr ""
 
-#: src/labels.h:498
+#: src/labels.h:505
 msgid "5xx Server Errors"
 msgstr ""
 
-#: src/labels.h:501
+#: src/labels.h:508
 msgid "0 - Caddy: Unhandled - No configured routes"
 msgstr ""
 
-#: src/labels.h:503
+#: src/labels.h:510
 msgid "100 - Continue: Server received the initial part of the request"
 msgstr ""
 
-#: src/labels.h:505
+#: src/labels.h:512
 msgid "101 - Switching Protocols: Client asked to switch protocols"
 msgstr ""
 
-#: src/labels.h:507
+#: src/labels.h:514
 msgid "200 - OK: The request sent by the client was successful"
 msgstr ""
 
-#: src/labels.h:509
+#: src/labels.h:516
 msgid "201 - Created: The request has been fulfilled and created"
 msgstr ""
 
-#: src/labels.h:511
+#: src/labels.h:518
 msgid "202 - Accepted: The request has been accepted for processing"
 msgstr ""
 
-#: src/labels.h:513
+#: src/labels.h:520
 msgid "203 - Non-authoritative Information: Response from a third party"
 msgstr ""
 
-#: src/labels.h:515
+#: src/labels.h:522
 msgid "204 - No Content: Request did not return any content"
 msgstr ""
 
-#: src/labels.h:517
+#: src/labels.h:524
 msgid "205 - Reset Content: Server asked the client to reset the document"
 msgstr ""
 
-#: src/labels.h:519
+#: src/labels.h:526
 msgid "206 - Partial Content: The partial GET has been successful"
 msgstr ""
 
-#: src/labels.h:521
+#: src/labels.h:528
 msgid "207 - Multi-Status: WebDAV; RFC 4918"
 msgstr ""
 
-#: src/labels.h:523
+#: src/labels.h:530
 msgid "208 - Already Reported: WebDAV; RFC 5842"
 msgstr ""
 
-#: src/labels.h:525
+#: src/labels.h:532
 msgid "218 - This is fine: Apache servers. A catch-all error condition"
 msgstr ""
 
-#: src/labels.h:527
+#: src/labels.h:534
 msgid "300 - Multiple Choices: Multiple options for the resource"
 msgstr ""
 
-#: src/labels.h:529
+#: src/labels.h:536
 msgid "301 - Moved Permanently: Resource has permanently moved"
 msgstr ""
 
-#: src/labels.h:531
+#: src/labels.h:538
 msgid "302 - Moved Temporarily (redirect)"
 msgstr ""
 
-#: src/labels.h:533
+#: src/labels.h:540
 msgid "303 - See Other Document: The response is at a different URI"
 msgstr ""
 
-#: src/labels.h:535
+#: src/labels.h:542
 msgid "304 - Not Modified: Resource has not been modified"
 msgstr ""
 
-#: src/labels.h:537
+#: src/labels.h:544
 msgid "305 - Use Proxy: Can only be accessed through the proxy"
 msgstr ""
 
-#: src/labels.h:539
+#: src/labels.h:546
 msgid "307 - Temporary Redirect: Resource temporarily moved"
 msgstr ""
 
-#: src/labels.h:541
+#: src/labels.h:548
 msgid "308 - Permanent Redirect"
 msgstr ""
 
-#: src/labels.h:543
+#: src/labels.h:550
 msgid "400 - Bad Request: The syntax of the request is invalid"
 msgstr ""
 
-#: src/labels.h:545
+#: src/labels.h:552
 msgid "401 - Unauthorized: Request needs user authentication"
 msgstr ""
 
-#: src/labels.h:547
+#: src/labels.h:554
 msgid "402 - Payment Required"
 msgstr ""
 
-#: src/labels.h:549
+#: src/labels.h:556
 msgid "403 - Forbidden: Server is refusing to respond to it"
 msgstr ""
 
-#: src/labels.h:551
+#: src/labels.h:558
 msgid "404 - Not Found: Requested resource could not be found"
 msgstr ""
 
-#: src/labels.h:553
+#: src/labels.h:560
 msgid "405 - Method Not Allowed: Request method not supported"
 msgstr ""
 
-#: src/labels.h:555
+#: src/labels.h:562
 msgid "406 - Not Acceptable"
 msgstr ""
 
-#: src/labels.h:557
+#: src/labels.h:564
 msgid "407 - Proxy Authentication Required"
 msgstr ""
 
-#: src/labels.h:559
+#: src/labels.h:566
 msgid "408 - Request Timeout: Server timed out waiting for the request"
 msgstr ""
 
-#: src/labels.h:561
+#: src/labels.h:568
 msgid "409 - Conflict: Conflict in the request"
 msgstr ""
 
-#: src/labels.h:563
+#: src/labels.h:570
 msgid "410 - Gone: Resource requested is no longer available"
 msgstr ""
 
-#: src/labels.h:565
+#: src/labels.h:572
 msgid "411 - Length Required: Invalid Content-Length"
 msgstr ""
 
-#: src/labels.h:567
+#: src/labels.h:574
 msgid "412 - Precondition Failed: Server does not meet preconditions"
 msgstr ""
 
-#: src/labels.h:569
+#: src/labels.h:576
 msgid "413 - Payload Too Large"
 msgstr ""
 
-#: src/labels.h:571
+#: src/labels.h:578
 msgid "414 - Request-URI Too Long"
 msgstr ""
 
-#: src/labels.h:573
+#: src/labels.h:580
 msgid "415 - Unsupported Media Type: Media type is not supported"
 msgstr ""
 
-#: src/labels.h:575
+#: src/labels.h:582
 msgid "416 - Requested Range Not Satisfiable: Cannot supply that portion"
 msgstr ""
 
-#: src/labels.h:577
+#: src/labels.h:584
 msgid "417 - Expectation Failed"
 msgstr ""
 
-#: src/labels.h:579
+#: src/labels.h:586
 msgid "418 - I'm a teapot"
 msgstr ""
 
-#: src/labels.h:581
+#: src/labels.h:588
 msgid "419 - Page Expired: Laravel Framework when a CSRF Token is missing"
 msgstr ""
 
-#: src/labels.h:583
+#: src/labels.h:590
 msgid "420 - Method Failure: Spring Framework when a method has failed"
 msgstr ""
 
-#: src/labels.h:585
+#: src/labels.h:592
 msgid "421 - Misdirected Request"
 msgstr ""
 
-#: src/labels.h:587
+#: src/labels.h:594
 msgid "422 - Unprocessable Entity due to semantic errors: WebDAV"
 msgstr ""
 
-#: src/labels.h:589
+#: src/labels.h:596
 msgid "423 - The resource that is being accessed is locked"
 msgstr ""
 
-#: src/labels.h:591
+#: src/labels.h:598
 msgid "424 - Failed Dependency: WebDAV"
 msgstr ""
 
-#: src/labels.h:593
+#: src/labels.h:600
 msgid "426 - Upgrade Required: Client should switch to a different protocol"
 msgstr ""
 
-#: src/labels.h:595
+#: src/labels.h:602
 msgid "428 - Precondition Required"
 msgstr ""
 
-#: src/labels.h:597
+#: src/labels.h:604
 msgid "429 - Too Many Requests: The user has sent too many requests"
 msgstr ""
 
-#: src/labels.h:599
+#: src/labels.h:606
 msgid ""
 "430 - Request Header Fields Too Large: Too many URLs are requested within a "
 "certain time frame"
 msgstr ""
 
-#: src/labels.h:601
+#: src/labels.h:608
 msgid "431 - Request Header Fields Too Large"
 msgstr ""
 
-#: src/labels.h:603
+#: src/labels.h:610
 msgid "440 - Login Time-out: The client's session has expired"
 msgstr ""
 
-#: src/labels.h:605
+#: src/labels.h:612
 msgid "449 - Retry With: The server cannot honour the request"
 msgstr ""
 
-#: src/labels.h:607
+#: src/labels.h:614
 msgid ""
 "450 - Blocked by Windows Parental Controls: The Microsoft extension code "
 "indicated"
 msgstr ""
 
-#: src/labels.h:609
+#: src/labels.h:616
 msgid "451 - Unavailable For Legal Reasons"
 msgstr ""
 
-#: src/labels.h:611
+#: src/labels.h:618
 msgid "444 - (Nginx) Connection closed without sending any headers"
 msgstr ""
 
-#: src/labels.h:613
+#: src/labels.h:620
 msgid "460 - AWS Elastic Load Balancing: Client closed the connection "
 msgstr ""
 
-#: src/labels.h:615
+#: src/labels.h:622
 msgid ""
 "463 - AWS Elastic Load Balancing: The load balancer received more than 30 IP "
 "addresses"
 msgstr ""
 
-#: src/labels.h:617
+#: src/labels.h:624
 msgid "464 - AWS Elastic Load Balancing: Incompatible protocol versions"
 msgstr ""
 
-#: src/labels.h:619
+#: src/labels.h:626
 msgid "494 - (Nginx) Request Header Too Large"
 msgstr ""
 
-#: src/labels.h:621
+#: src/labels.h:628
 msgid "495 - (Nginx) SSL client certificate error"
 msgstr ""
 
-#: src/labels.h:623
+#: src/labels.h:630
 msgid "496 - (Nginx) Client didn't provide certificate"
 msgstr ""
 
-#: src/labels.h:625
+#: src/labels.h:632
 msgid "497 - (Nginx) HTTP request sent to HTTPS port"
 msgstr ""
 
-#: src/labels.h:627
+#: src/labels.h:634
 msgid "498 - Invalid Token: an expired or otherwise invalid token"
 msgstr ""
 
-#: src/labels.h:629
+#: src/labels.h:636
 msgid "499 - (Nginx) Connection closed by client while processing request"
 msgstr ""
 
-#: src/labels.h:631
+#: src/labels.h:638
 msgid "500 - Internal Server Error"
 msgstr ""
 
-#: src/labels.h:633
+#: src/labels.h:640
 msgid "501 - Not Implemented"
 msgstr ""
 
-#: src/labels.h:635
+#: src/labels.h:642
 msgid "502 - Bad Gateway: Received an invalid response from the upstream"
 msgstr ""
 
-#: src/labels.h:637
+#: src/labels.h:644
 msgid "503 - Service Unavailable: The server is currently unavailable"
 msgstr ""
 
-#: src/labels.h:639
+#: src/labels.h:646
 msgid "504 - Gateway Timeout: The upstream server failed to send request"
 msgstr ""
 
-#: src/labels.h:641
+#: src/labels.h:648
 msgid "505 - HTTP Version Not Supported"
 msgstr ""
 
-#: src/labels.h:643
+#: src/labels.h:650
 msgid "509 - Bandwidth Limit Exceeded: The server has exceeded the bandwidth"
 msgstr ""
 
-#: src/labels.h:645
+#: src/labels.h:652
 msgid "520 - CloudFlare - Web server is returning an unknown error"
 msgstr ""
 
-#: src/labels.h:647
+#: src/labels.h:654
 msgid "521 - CloudFlare - Web server is down"
 msgstr ""
 
-#: src/labels.h:649
+#: src/labels.h:656
 msgid "522 - CloudFlare - Connection timed out"
 msgstr ""
 
-#: src/labels.h:651
+#: src/labels.h:658
 msgid "523 - CloudFlare - Origin is unreachable"
 msgstr ""
 
-#: src/labels.h:653
+#: src/labels.h:660
 msgid "524 - CloudFlare - A timeout occurred"
 msgstr ""
 
-#: src/labels.h:655
+#: src/labels.h:662
 msgid ""
 "525 - SSL Handshake Failed: Cloudflare could not negotiate a SSL/TLS "
 "handshake"
 msgstr ""
 
-#: src/labels.h:657
+#: src/labels.h:664
 msgid ""
 "526 - Invalid SSL Certificate: Cloudflare could not validate the SSL "
 "certificate"
 msgstr ""
 
-#: src/labels.h:659
+#: src/labels.h:666
 msgid "527 - Railgun Error: An interrupted connection"
 msgstr ""
 
-#: src/labels.h:661
+#: src/labels.h:668
 msgid "529 - Site is overloaded: A site can not process the request"
 msgstr ""
 
-#: src/labels.h:663
+#: src/labels.h:670
 msgid "530 - Site is frozen: A site has been frozen due to inactivity"
 msgstr ""
 
-#: src/labels.h:665
+#: src/labels.h:672
 msgid ""
 "540 - Temporarily Disabled: The requested endpoint has been temporarily "
 "disabled"
 msgstr ""
 
-#: src/labels.h:667
+#: src/labels.h:674
 msgid "561 - Unauthorized: An error around authentication"
 msgstr ""
 
-#: src/labels.h:669
+#: src/labels.h:676
 msgid ""
 "598 - Network read timeout error: some HTTP proxies to signal a network read "
 "timeout"
 msgstr ""
 
-#: src/labels.h:671
+#: src/labels.h:678
 msgid "599 - Network Connect Timeout Error: An error used by some HTTP proxies"
 msgstr ""
 
-#: src/labels.h:673
+#: src/labels.h:680
 msgid "783 - Unexpected Token: The request includes a JSON syntax error"
 msgstr ""
 
-#: src/labels.h:677
+#: src/labels.h:684
 msgid "Menu"
 msgstr ""
 
-#: src/labels.h:679
+#: src/labels.h:686
 msgid "Settings"
 msgstr ""
 
-#: src/labels.h:681
+#: src/labels.h:688
 msgid "WebSocket Status: Connected"
 msgstr ""
 
-#: src/labels.h:683
+#: src/labels.h:690
 msgid "WebSocket Status: Disconnected"
 msgstr ""
 
-#: src/labels.h:686
+#: src/labels.h:693
 msgid "Selected interval"
 msgstr ""
 
-#: src/labels.h:687
+#: src/labels.h:694
 msgid "Previous interval"
 msgstr ""
 
-#: src/labels.h:688
+#: src/labels.h:695
 msgid "In progress"
 msgstr ""
 
-#: src/labels.h:689
+#: src/labels.h:696
 #, c-format
 msgid "Interval: %s"
 msgstr ""
 
-#: src/labels.h:690
+#: src/labels.h:697
 msgid "Comparison totals and changes use completed periods."
 msgstr ""
 
-#: src/labels.h:691
+#: src/labels.h:698
 msgid ""
 "Charts also include the current hour, with the latest interval in progress."
 msgstr ""
 
-#: src/labels.h:692
+#: src/labels.h:699
 msgid ""
 "Charts also include the current day, with the latest interval in progress."
 msgstr ""
