@@ -769,6 +769,24 @@ release:
   return;
 }
 
+/* Convert the given date/time, along with its UTC offset, to the timezone set
+ * with --tz. It is left as is if there is no such timezone. */
+void
+convert_to_tz (struct tm *tm) {
+  time_t t;
+
+  if (!conf.tz_name)
+    return;
+
+  if ((t = tm2time (tm)) == -1) {
+    LOG_DEBUG (("Can't set time via tm2time(): %s\n", strerror (errno)));
+    return;
+  }
+
+  set_tz ();
+  localtime_r (&t, tm);
+}
+
 #if defined(__linux__) && !defined(__GLIBC__)
 static int
 parse_tz_specifier (const char *str, const char *fmt, struct tm *tm) {
@@ -824,7 +842,6 @@ parse_tz_specifier (const char *str, const char *fmt, struct tm *tm) {
 #pragma GCC diagnostic ignored "-Wformat-nonliteral"
 int
 str_to_time (const char *str, const char *fmt, struct tm *tm, int tz) {
-  time_t t;
   char *end = NULL, *sEnd = NULL;
   unsigned long long ts = 0;
   int us, ms;
@@ -875,16 +892,8 @@ str_to_time (const char *str, const char *fmt, struct tm *tm, int tz) {
     return 1;
 #endif
 
-  if (!tz || !conf.tz_name)
-    return 0;
-
-  if ((t = tm2time (tm)) == -1) {
-    LOG_DEBUG (("Can't set time via tm2time() %s: %s\n", str, strerror (errno)));
-    return 0;
-  }
-
-  set_tz ();
-  localtime_r (&t, tm);
+  if (tz)
+    convert_to_tz (tm);
 
   return 0;
 }

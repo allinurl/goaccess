@@ -97,6 +97,9 @@ enum GTLSVersionCode {
   TLS_VERSION_1_3 = 0x0304,
 };
 
+/* UTC offset of the system timezone, taken before --tz replaces it. */
+static long sys_gmtoff = 0;
+
 /* Allocate memory for a new GRawData instance.
  *
  * On success, the newly allocated GRawData is returned . */
@@ -231,7 +234,12 @@ Logs *
 init_logs (int size) {
   Logs *logs = NULL;
   GLog *glog = NULL;
+  struct tm tm;
+  time_t now = time (0);
   int i = 0, ret = 0;
+
+  localtime_r (&now, &tm);
+  sys_gmtoff = tm.tm_gmtoff;
 
   /* if no logs no a pipe nor restoring, nothing to do then */
   if (!size && !conf.restore)
@@ -969,6 +977,45 @@ set_numeric_date (uint32_t *numdate, const char *date) {
   *numdate = res;
 }
 
+/* Determine if the given format is a Unix timestamp, i.e., a full date and time.
+ *
+ * If it is, 1 is returned, otherwise, 0 is returned. */
+static int
+is_unix_format (const char *fmt) {
+  return fmt && (has_timestamp (fmt) || strcmp ("%*", fmt) == 0);
+}
+
+/* Determine if the date and the time have to be converted to the timezone set
+ * with --tz together, as neither of them is a full timestamp.
+ *
+ * If they do, 1 is returned, otherwise, 0 is returned. */
+static int
+has_tz_pair (void) {
+  return conf.tz_name && !is_unix_format (conf.date_format) && !is_unix_format (conf.time_format);
+}
+
+/* Convert the date and time of a record to the timezone set with --tz once both
+ * have been parsed, since the time decides whether the date changes. */
+static void
+set_tz_logitem (GLogItem *logitem) {
+  char *fdate = NULL, *ftime = NULL;
+
+  if (!logitem->date || !logitem->time)
+    return;
+
+  convert_to_tz (&logitem->dt);
+  if (set_date (&fdate, logitem->dt) != 0 || set_time (&ftime, logitem->dt) != 0) {
+    free (fdate);
+    return;
+  }
+
+  free (logitem->date);
+  free (logitem->time);
+  logitem->date = fdate;
+  logitem->time = ftime;
+  set_numeric_date (&logitem->numdate, logitem->date);
+}
+
 static void
 set_agent_hash (GLogItem *logitem) {
   logitem->agent_hash = djb2 ((unsigned char *) logitem->agent);
@@ -1144,7 +1191,8 @@ parse_specifier (GLogItem *logitem, const char **str, const char *p, const char 
     if (!(tkn = parse_string (&(*str), end, MAX (dspc, fmtspcs) + 1)))
       return spec_err (logitem, ERR_SPEC_TOKN_NUL, *p, NULL);
 
-    if (str_to_time (tkn, dfmt, &tm, 1) != 0 || set_date (&logitem->date, tm) != 0) {
+    if (str_to_time (tkn, dfmt, &tm, !has_tz_pair ()) != 0 ||
+        set_date (&logitem->date, tm) != 0) {
       spec_err (logitem, ERR_SPEC_TOKN_INV, *p, tkn);
       free (tkn);
       return 1;
@@ -1152,6 +1200,11 @@ parse_specifier (GLogItem *logitem, const char **str, const char *p, const char 
 
     set_numeric_date (&logitem->numdate, logitem->date);
     set_tm_dt_logitem (logitem, tm);
+    if (has_tz_pair ()) {
+      if (!logitem->time || strstr (dfmt, "%z"))
+        logitem->dt.tm_gmtoff = tm.tm_gmtoff;
+      set_tz_logitem (logitem);
+    }
     free (tkn);
     break;
     /* time */
@@ -1161,13 +1214,20 @@ parse_specifier (GLogItem *logitem, const char **str, const char *p, const char 
     if (!(tkn = parse_string (&(*str), end, 1)))
       return spec_err (logitem, ERR_SPEC_TOKN_NUL, *p, NULL);
 
-    if (str_to_time (tkn, tfmt, &tm, 1) != 0 || set_time (&logitem->time, tm) != 0) {
+    if (str_to_time (tkn, tfmt, &tm, !has_tz_pair ()) != 0 ||
+        set_time (&logitem->time, tm) != 0) {
       spec_err (logitem, ERR_SPEC_TOKN_INV, *p, tkn);
       free (tkn);
       return 1;
     }
 
     set_tm_tm_logitem (logitem, tm);
+    if (has_tz_pair ()) {
+      /* macOS converts to local time on %z, which may change the date as well */
+      if (!logitem->date || strstr (tfmt, "%z"))
+        logitem->dt = tm;
+      set_tz_logitem (logitem);
+    }
     free (tkn);
     break;
     /* date/time as decimal, i.e., timestamps, ms/us  */
@@ -2024,22 +2084,25 @@ static int
 get_logitem_ts (const GLogItem *logitem, int64_t *ts) {
   static _Thread_local struct tm last = { 0 };
   static _Thread_local time_t minute = (time_t) -1;
-  const struct tm *dt = &logitem->dt;
-  struct tm tm;
+  struct tm dt = logitem->dt, tm;
   time_t converted;
 
-  if (minute == (time_t) -1 || dt->tm_min != last.tm_min || dt->tm_hour != last.tm_hour ||
-      dt->tm_mday != last.tm_mday || dt->tm_mon != last.tm_mon || dt->tm_year != last.tm_year ||
-      dt->tm_isdst != last.tm_isdst) {
-    last = tm = *dt;
+  /* a date without a valid time is still in the timezone of the log */
+  if (has_tz_pair () && logitem->date && !logitem->time)
+    convert_to_tz (&dt);
+
+  if (minute == (time_t) -1 || dt.tm_min != last.tm_min || dt.tm_hour != last.tm_hour ||
+      dt.tm_mday != last.tm_mday || dt.tm_mon != last.tm_mon || dt.tm_year != last.tm_year ||
+      dt.tm_isdst != last.tm_isdst) {
+    last = tm = dt;
     tm.tm_sec = 0;
     minute = mktime (&tm);
   }
 
   /* A clock change can skip the start of a minute, and the range of time_t
    * can end partway through one. Let mktime decide for the exact second. */
-  if (minute == (time_t) -1 || __builtin_add_overflow (minute, dt->tm_sec, &converted)) {
-    tm = *dt;
+  if (minute == (time_t) -1 || __builtin_add_overflow (minute, dt.tm_sec, &converted)) {
+    tm = dt;
     converted = mktime (&tm);
   }
 
@@ -2803,6 +2866,8 @@ set_initial_persisted_data (GLog *glog, GFileHandle *fh, const char *fn) {
   }
 
   localtime_r (&now, &glog->start_time);
+  /* --tz may have replaced the system timezone by now */
+  glog->start_time.tm_gmtoff = sys_gmtoff;
   gfile_seek (fh, 0, SEEK_SET);
 
   return 0;

@@ -120,6 +120,7 @@ uint64_t visitor_fingerprint (const char *host, uint32_t agent_hash);
 void add_ignore_ip (const char *str);
 void decode_hex(char *url, char *out, int decode_plus);
 void genstr (char *dest, size_t len);
+void convert_to_tz (struct tm *tm);
 void set_tz (void);
 void strip_newlines (char *str);
 void u64decode (uint64_t n, uint32_t * x, uint32_t * y);
