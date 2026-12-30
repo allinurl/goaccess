@@ -39,6 +39,9 @@
 #define MAX_BATCH_LINES 8192u /* max number of lines to read per batch before a reflow */
 #define MAX_MIME_OUT    256
 
+/* Comments and empty lines do not occupy a record position on restore. */
+#define PARSE_LINE_IGNORED -1
+
 #define LINE_LEN          23
 #define ERROR_LEN        255
 #define REF_SITE_LEN     511 /* maximum length of a referring site */
@@ -142,7 +145,7 @@ typedef struct GLastParse_ {
 typedef struct GLog_ {
   uint8_t piping:1;
   _Atomic uint8_t log_erridx;
-  _Atomic uint32_t read;        /* lines read/parsed */
+  _Atomic uint32_t read;        /* records read, including invalid records */
   uint64_t bytes;               /* bytes read on each iteration */
   uint64_t length;              /* length read from the log so far */
   _Atomic uint64_t invalid;     /* invalid lines for this log */

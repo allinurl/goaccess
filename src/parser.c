@@ -2299,19 +2299,17 @@ enrich_logitem (GLogItem *logitem) {
   logitem->uniq_key = get_uniq_visitor_key (logitem);
 }
 
-/* Parse a line from the log and store it accordingly taking into
- * account multiple parsing options prior to setting data into the
- * corresponding data structure.
+/* Parse a log record and return its item if it needs further processing.
  *
- * On error, logitem->errstr will contains the error message. */
+ * On success, 0 is returned, including for records already restored.
+ * On failure, 1 is returned. Comments and empty lines return PARSE_LINE_IGNORED. */
 int
 parse_line (GLog *glog, char *line, uint32_t line_num, int dry_run, GLogItem **logitem_out) {
   int ret = 0;
   GLogItem *logitem = NULL;
 
-  /* soft ignore these lines */
   if (valid_line (line))
-    return -1;
+    return PARSE_LINE_IGNORED;
 
   logitem = init_log_item (glog);
   logitem->line_num = line_num;
@@ -2362,7 +2360,7 @@ read_line (GJob *job, char *line, uint32_t *cnt) {
   if ((ret = parse_line (glog, line, job->line_num, job->dry_run, &logitem)) == 0)
     job->test = 0;
 
-  if (ret == -1)
+  if (ret == PARSE_LINE_IGNORED)
     return NULL;
 
   /* Increment local counter (will be synchronized later) */

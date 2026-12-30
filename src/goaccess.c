@@ -1057,10 +1057,12 @@ read_client (void *ptr_data) {
   return NULL;
 }
 
-/* Parse tailed lines */
+/* Parse one batch of newly appended lines. */
 static void
 parse_tail_follow (GLog *glog, GFileHandle *fh) {
   GLogItem *logitem = NULL;
+  uint32_t batch_lines = 0;
+  int ret;
 #ifdef WITH_GETLINE
   char *buf = NULL;
 #else
@@ -1074,8 +1076,10 @@ parse_tail_follow (GLog *glog, GFileHandle *fh) {
 #else
   while (gfile_gets (buf, LINE_BUFFER, fh) == GFILE_READ_OK) {
 #endif
+    glog->bytes += strlen (buf);
     pthread_mutex_lock (&gdns_thread.mutex);
-    if ((parse_line (glog, buf, glog->read, 0, &logitem)) == 0 && logitem != NULL)
+    ret = parse_line (glog, buf, glog->read, 0, &logitem);
+    if (ret == 0 && logitem != NULL)
       process_log (logitem);
     if (logitem != NULL) {
       free_glog (logitem);
@@ -1083,14 +1087,15 @@ parse_tail_follow (GLog *glog, GFileHandle *fh) {
     }
     pthread_mutex_unlock (&gdns_thread.mutex);
 
-    glog->bytes += strlen (buf);
 #ifdef WITH_GETLINE
     free (buf);
 #endif
 
-    /* If the ingress rate is greater than MAX_BATCH_LINES,
-     * then we break and allow to re-render the UI */
-    if (++glog->read % MAX_BATCH_LINES == 0)
+    /* The byte offset and refresh limit include every line. The saved
+     * record position must match the batch parser on restart. */
+    if (ret != PARSE_LINE_IGNORED)
+      glog->read++;
+    if (++batch_lines >= MAX_BATCH_LINES)
       break;
   }
 }
@@ -1104,7 +1109,6 @@ reset_log_position (GFileHandle *fh, GLog *glog) {
   glog->length = glog->bytes = 0;
   glog->read = 0;
   memset (&glog->lp, 0, sizeof (glog->lp));
-  glog->lp.size = glog->props.size;
   set_initial_persisted_data (glog, fh, glog->props.filename);
 }
 
@@ -1120,7 +1124,7 @@ verify_inode (GFileHandle *fh, GLog *glog) {
 
   reset = fdstat.st_ino != glog->props.inode || (uint64_t) fdstat.st_size < glog->length ||
     glog->snippet[0] == '\0';
-  glog->props.size = glog->lp.size = fdstat.st_size;
+  glog->props.size = fdstat.st_size;
   glog->props.inode = fdstat.st_ino;
   if (reset)
     reset_log_position (fh, glog);
@@ -1208,17 +1212,21 @@ perform_tail_follow (GLog *glog) {
   if (glog->snippet[0] != '\0' && buf[0] != '\0' && memcmp (glog->snippet, buf, len) != 0)
     reset_log_position (fh, glog);
 
-  if (!gfile_seek (fh, glog->length, SEEK_SET))
-    parse_tail_follow (glog, fh);
+  if (gfile_seek (fh, glog->length, SEEK_SET) != 0) {
+    gfile_close (fh);
+    return 0;
+  }
 
+  parse_tail_follow (glog, fh);
   gfile_close (fh);
 
   glog->length += glog->bytes;
 
-  /* insert the inode of the file parsed and the last line parsed */
+  /* A refresh may stop before EOF. Saving the full file size would make
+   * --restore skip the remaining batches as already processed. */
   if (glog->props.inode) {
     glog->lp.line = glog->read;
-    glog->lp.size = glog->props.size;
+    glog->lp.size = glog->length;
     ht_insert_last_parse (glog->props.inode, &glog->lp);
   }
 
