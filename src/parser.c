@@ -1093,20 +1093,6 @@ parse_status_code (const char *tkn, int *status) {
   return 0;
 }
 
-/* Convert a whole-number duration into microseconds.
- *
- * On success, the duration in microseconds is returned.
- * On a malformed, signed or unrepresentable duration, 0 is returned. */
-static uint64_t
-parse_usecs (const char *tkn, uint64_t usecs_per_unit) {
-  uint64_t duration = 0;
-
-  if (str_to_uint64 (tkn, &duration) || duration > UINT64_MAX / usecs_per_unit)
-    return 0;
-
-  return duration * usecs_per_unit;
-}
-
 /* Parse the log string given log format rule.
  *
  * On error, or unable to parse it, 1 is returned.
@@ -1435,7 +1421,7 @@ parse_specifier (GLogItem *logitem, const char **str, const char *p, const char 
       return spec_err (logitem, ERR_SPEC_TOKN_NUL, *p, NULL);
 
     /* convert it to microseconds */
-    logitem->serve_time = parse_usecs (tkn, MILS);
+    logitem->serve_time = parse_millis_to_usecs (tkn);
 
     /* Determine if time-served data was stored on-disk. */
     {

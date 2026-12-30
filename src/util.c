@@ -1127,7 +1127,7 @@ str_to_uint64 (const char *str, uint64_t *value) {
  * On success, the position is updated and 0 is returned.
  * On a malformed exponent or overflow, 1 is returned. */
 static int
-apply_seconds_exponent (const char *suffix, int64_t *point) {
+apply_exponent (const char *suffix, int64_t *point) {
   char *end = NULL;
   int64_t exponent = 0;
 
@@ -1174,15 +1174,17 @@ rounded_usecs (const uint8_t *digits, int64_t point) {
   return usecs == UINT64_MAX ? 0 : usecs + 1;
 }
 
-/* Parse decimal seconds without rounding through a binary floating point value.
+/* Parse a decimal duration without rounding through a binary floating point
+ * value. The unit is given as a power of ten of a second, e.g., -3 for
+ * milliseconds.
  *
  * On success, the duration rounded to the nearest microsecond is returned.
  * On a malformed, signed or unrepresentable duration, 0 is returned. */
-uint64_t
-parse_secs_to_usecs (const char *str) {
+static uint64_t
+parse_decimal_to_usecs (const char *str, int unit) {
   uint8_t digits[UINT64_DECIMAL_DIGITS + 1] = { 0 };
   size_t count = 0;
-  int64_t point = 0;
+  int64_t point = unit;
   int fractional = 0;
 
   for (; *str; ++str) {
@@ -1207,10 +1209,28 @@ parse_secs_to_usecs (const char *str) {
       digits[count++] = *str - '0';
   }
 
-  if (!count || (*str && apply_seconds_exponent (str, &point)))
+  if (!count || (*str && apply_exponent (str, &point)))
     return 0;
 
   return rounded_usecs (digits, point);
+}
+
+/* Parse decimal seconds.
+ *
+ * On success, the duration rounded to the nearest microsecond is returned.
+ * On a malformed, signed or unrepresentable duration, 0 is returned. */
+uint64_t
+parse_secs_to_usecs (const char *str) {
+  return parse_decimal_to_usecs (str, 0);
+}
+
+/* Parse decimal milliseconds.
+ *
+ * On success, the duration rounded to the nearest microsecond is returned.
+ * On a malformed, signed or unrepresentable duration, 0 is returned. */
+uint64_t
+parse_millis_to_usecs (const char *str) {
+  return parse_decimal_to_usecs (str, -3);
 }
 
 /* Checks if the given string is within the given array.
