@@ -44,7 +44,7 @@ jobs:
       - name: Setup env.
         run: ${{ matrix.setup-env }}
 
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v3.7.0
 
       - name: Check Architecture
         run: |
