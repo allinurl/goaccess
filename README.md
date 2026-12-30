@@ -717,4 +717,9 @@ discuss and submit code changes.
 
 You can contribute to our translations by editing the .po files directly in the [`po/` directory](https://github.com/allinurl/goaccess/tree/master/po).
 
+If you change a `uses:` line in a workflow, update `.github/workflows/actions.lock`
+too: install GitHub's extension once with
+`gh extension install github/gh-actions-lock`, run `gh actions-lock` from the root
+of the repository and commit the file with your change.
+
 Enjoy!
