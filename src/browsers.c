@@ -110,7 +110,7 @@ static const char *const browsers[][2] = {
   {"Opera Mini", "Opera"},
   {"Opera Mobi", "Opera"},
   {"Opera", "Opera"},
-  {"OPR", "Opera"},
+  {"OPR/", "Opera"},
   {"OPiOS", "Opera"},
   {"OPT/", "Opera"},
   {"Coast", "Opera"},
@@ -771,7 +771,7 @@ parse_browser (char *match, char *type, int i, char ***hash) {
     return alloc_string ("MSIE/11.0");
   }
   /* Opera +15 uses OPR/#, which an edition may follow, e.g., "(Edition GX)" */
-  if ((op = strstr (match, "OPR")) != NULL && (slh = strchr (op, '/'))) {
+  if ((op = strstr (match, "OPR/")) != NULL && (slh = strchr (op, '/'))) {
     slh[1 + strspn (slh + 1, "0123456789.")] = '\0';
     return parse_opera (slh);
   }
