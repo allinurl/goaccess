@@ -3,6 +3,9 @@ name: .deb packaging buildx
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build_job:
     runs-on: ubuntu-latest
