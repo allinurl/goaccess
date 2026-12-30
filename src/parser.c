@@ -2036,10 +2036,9 @@ get_logitem_ts (const GLogItem *logitem, int64_t *ts) {
     minute = mktime (&tm);
   }
 
-  if (minute != (time_t) -1) {
-    converted = minute + dt->tm_sec;
-  } else {
-    /* the clock may have skipped the start of the minute, but not all of it */
+  /* A clock change can skip the start of a minute, and the range of time_t
+   * can end partway through one. Let mktime decide for the exact second. */
+  if (minute == (time_t) -1 || __builtin_add_overflow (minute, dt->tm_sec, &converted)) {
     tm = *dt;
     converted = mktime (&tm);
   }
