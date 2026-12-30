@@ -1608,7 +1608,9 @@ The time taken to serve the request in unsigned decimal seconds. Scientific
 notation is accepted. GoAccess rounds to the nearest microsecond, with ties
 rounded up. For example, 0.0001255 seconds becomes 126 microseconds.
 .IP %L
-The time taken to serve the request, in milliseconds as a decimal number.
+The time taken to serve the request, in milliseconds as a decimal number. A
+fraction and scientific notation are accepted and rounded as for %T. For
+example, 260.403 milliseconds becomes 260403 microseconds.
 .IP %n
 The time taken to serve the request, in nanoseconds.
 .IP %^
