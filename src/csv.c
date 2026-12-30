@@ -321,8 +321,9 @@ print_csv_summary (FILE *fp) {
 
   /* log path */
   source = get_log_source_str (0);
-  fmt = "\"%d\",,\"%s\",,,,,,,,\"%s\",\"%s\"\r\n";
-  fprintf (fp, fmt, i++, GENER_ID, source, OVERALL_LOG);
+  fprintf (fp, "\"%d\",,\"%s\",,,,,,,,\"", i++, GENER_ID);
+  escape_csv_output (fp, source);
+  fprintf (fp, "\",\"%s\"\r\n", OVERALL_LOG);
   free (source);
 }
 
