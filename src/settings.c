@@ -977,6 +977,8 @@ set_log_format_str (const char *oarg) {
   /* free log format if it was previously set */
   if (conf.log_format)
     free (conf.log_format);
+  /* the format being replaced may have been JSON, e.g., from the config file */
+  conf.is_json_log_format = 0;
 
   if (type == -1 && is_json_log_format (oarg)) {
     conf.is_json_log_format = 1;
