@@ -139,11 +139,16 @@ typedef struct GLastParse_ {
   uint64_t size;
   uint16_t snippetlen;
   uint8_t fingerprint[SHA256_DIGEST_SIZE];
+  /* Not saved to disk. A log may grow while it is read, so length can be past
+   * size, which is taken before the first read. */
+  uint64_t length;              /* bytes read */
+  uint64_t tail;                /* hash of the last bytes before length */
 } GLastParse;
 
 /* Overall parsed log properties */
 typedef struct GLog_ {
   uint8_t piping:1;
+  uint8_t resumed:1;            /* continued a log renamed to this name */
   _Atomic uint8_t log_erridx;
   _Atomic uint32_t read;        /* records read, including invalid records */
   uint64_t bytes;               /* bytes read on each iteration */
@@ -216,11 +221,13 @@ typedef struct GRawData_ {
 char *extract_by_delim (const char **str, const char *end);
 char **test_format (Logs * logs, int *len);
 GFileRead gfile_getline (GFileHandle * fh, char **out);
+int is_likely_same_log (GLog * glog, const GLastParse * lp);
 int parse_line (GLog * glog, char *line, uint32_t line_num, int dry_run, GLogItem ** logitem_out);
 int parse_log (Logs * logs, int dry_run);
 int set_glog (Logs * logs, const char *filename);
 int set_initial_persisted_data (GLog * glog, GFileHandle * fh, const char *fn);
 int set_log (Logs * logs, const char *value);
+uint64_t hash_log_tail (GFileHandle * fh, uint64_t size);
 void free_glog (GLogItem * logitem);
 void free_logerrors (GLog * glog);
 void free_logs (Logs * logs);

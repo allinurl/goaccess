@@ -1108,6 +1108,7 @@ reset_log_position (GFileHandle *fh, GLog *glog) {
 
   glog->length = glog->bytes = 0;
   glog->read = 0;
+  glog->resumed = 0;
   memset (&glog->lp, 0, sizeof (glog->lp));
   set_initial_persisted_data (glog, fh, glog->props.filename);
 }
@@ -1128,6 +1129,27 @@ verify_inode (GFileHandle *fh, GLog *glog) {
   glog->props.inode = fdstat.st_ino;
   if (reset)
     reset_log_position (fh, glog);
+}
+
+/* Continue where a renamed log was last read under its previous name, unless it
+ * was overwritten since then.
+ *
+ * If that position is the end of the log, 1 is returned.
+ * If there is something to read, 0 is returned. */
+static int
+resume_log_position (GLog *glog, GFileHandle *fh) {
+  GLastParse lp = ht_get_last_parse (glog->props.inode);
+
+  if (!lp.tail || lp.length <= glog->length || lp.length > glog->props.size ||
+      !is_likely_same_log (glog, &lp) || lp.tail != hash_log_tail (fh, lp.length))
+    return 0;
+
+  glog->length = lp.length;
+  glog->read = lp.line;
+  glog->lp.ts = lp.ts;
+  glog->resumed = 1;
+
+  return glog->length == glog->props.size;
 }
 
 /* Check if a file is gzipped by examining magic bytes or extension
@@ -1165,6 +1187,7 @@ is_gzipped_file_check (const char *filename) {
 static int
 perform_tail_follow (GLog *glog) {
   GFileHandle *fh = NULL;
+  struct stat fdstat;
   char buf[READ_BYTES + 1] = { 0 };
   uint16_t len = 0;
   uint64_t length = 0;
@@ -1189,8 +1212,12 @@ perform_tail_follow (GLog *glog) {
 
   /* file hasn't changed */
   /* ###NOTE: This assumes the log file being read can be of smaller size, e.g.,
-   * rotated/truncated file or larger when data is appended */
-  if (length == glog->length)
+   * rotated/truncated file or larger when data is appended. A renamed log
+   * reaches its end at once, so also check that no other log of the same size
+   * took its name since then. */
+  if (length == glog->length &&
+      (!glog->resumed || stat (glog->props.filename, &fdstat) == -1 ||
+       fdstat.st_ino == glog->props.inode))
     return 0;
 
   if (!(fh = gfile_open (glog->props.filename, "r")))
@@ -1212,13 +1239,12 @@ perform_tail_follow (GLog *glog) {
   if (glog->snippet[0] != '\0' && buf[0] != '\0' && memcmp (glog->snippet, buf, len) != 0)
     reset_log_position (fh, glog);
 
-  if (gfile_seek (fh, glog->length, SEEK_SET) != 0) {
+  if (resume_log_position (glog, fh) || gfile_seek (fh, glog->length, SEEK_SET) != 0) {
     gfile_close (fh);
     return 0;
   }
 
   parse_tail_follow (glog, fh);
-  gfile_close (fh);
 
   glog->length += glog->bytes;
 
@@ -1226,9 +1252,11 @@ perform_tail_follow (GLog *glog) {
    * --restore skip the remaining batches as already processed. */
   if (glog->props.inode) {
     glog->lp.line = glog->read;
-    glog->lp.size = glog->length;
+    glog->lp.size = glog->lp.length = glog->length;
+    glog->lp.tail = hash_log_tail (fh, glog->length);
     ht_insert_last_parse (glog->props.inode, &glog->lp);
   }
+  gfile_close (fh);
 
 out:
   return 1;
