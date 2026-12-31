@@ -100,6 +100,13 @@ jobs:
           jq -e '.general.failed_requests == 0' ${output_dir}/status.json
           jq -e '[.status_codes.data[].items[].data[0:3]] | sort == ["460", "463", "464", "527", "529", "530"]' ${output_dir}/status.json
 
+      - name: Run Squid logs with and without a syslog prefix
+        run: |
+          squid='1767182400.123    125 192.0.2.10 TCP_MISS/200 4512 GET http://example.com/index.html - HIER_DIRECT/198.51.100.34 text/html'
+          printf '%s\n' "$squid" "Dec 31 12:00:00 proxy squid[123]: $squid" "2025-12-31T12:00:00+00:00 proxy squid[123]: $squid" > squid.log
+          ./goaccess squid.log --log-format=SQUID -o ${output_dir}/squid.json
+          jq -e '.general.valid_requests == 3 and any(.requests.data[]; .data == "http://example.com/index.html" and .hits.count == 2)' ${output_dir}/squid.json
+
       - name: Run piped log without a year
         run: |
           printf 'Jul 01 06:20:%s 192.0.2.10 "GET / HTTP/1.1" 200 1\n' 38 39 > noyear.log

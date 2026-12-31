@@ -258,6 +258,7 @@ typedef struct GConf_
 char *get_selected_date_str (size_t idx);
 char *get_selected_format_str (size_t idx);
 char *get_selected_time_str (size_t idx);
+const char *get_line_log_format (const char *line);
 const char *verify_formats (void);
 int is_json_log_format (const char *fmt);
 int parse_json_string (void *userdata, const char *str, int (*cb) (void *, char *, char *));

@@ -2195,7 +2195,7 @@ cleanup_logitem (int ret, GLogItem *logitem) {
  * On success, 0 is returned. */
 static int
 validate_and_parse_line (char *line, GLogItem *logitem) {
-  char *fmt = conf.log_format;
+  const char *fmt = get_line_log_format (line);
   int ret = 0;
 
   /* Parse a line of log, and fill structure with appropriate values */
