@@ -23,6 +23,7 @@ jobs:
           - "--with-getline --enable-asan"
           - "--enable-utf8 --enable-debug --with-getline"
           - "--enable-utf8 --with-getline --enable-asan"
+          - "--with-openssl"
         include:
           - os: ubuntu-latest
             setup-env: |
@@ -31,10 +32,14 @@ jobs:
           - os: macos-latest
             setup-env: |
               brew install ncurses gettext autoconf automake libmaxminddb openssl@3 jq
+              echo "CPPFLAGS=-I$(brew --prefix openssl@3)/include" >> $GITHUB_ENV
+              echo "LDFLAGS=-L$(brew --prefix openssl@3)/lib" >> $GITHUB_ENV
           - os: macos-15
             setup-env: |
               brew update
               brew install ncurses gettext autoconf automake openssl@3 libmaxminddb jq
+              echo "CPPFLAGS=-I$(brew --prefix openssl@3)/include" >> $GITHUB_ENV
+              echo "LDFLAGS=-L$(brew --prefix openssl@3)/lib" >> $GITHUB_ENV
 
     runs-on: ${{ matrix.os }}
     steps:

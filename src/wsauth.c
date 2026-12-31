@@ -52,6 +52,11 @@
 #include "settings.h"
 #include "xmalloc.h"
 
+/* Not defined on macOS, where host names are up to 255 bytes. */
+#ifndef HOST_NAME_MAX
+#define HOST_NAME_MAX 255
+#endif
+
 /* JWT claim names and values issued by GoAccess. */
 #define JWT_CLAIM_ISSUER "iss"
 #define JWT_CLAIM_SUBJECT "sub"
