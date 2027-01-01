@@ -87,6 +87,13 @@ jobs:
       - name: Run goaccess multi-thread
         run: ./goaccess access.log --log-format='%v:%p %h %^[%x] "%r" %s %b "%R" "%u"' --datetime-format='%d/%b/%Y:%H:%M:%S %z' -o ${output_dir}/report.html -j 2 -a --tz="Europe/Berlin"
 
+      - name: Run log format override
+        run: |
+          printf '%s\n' '1.2.3.4 - - [01/Jul/2013:06:20:38 -0500] "GET / HTTP/1.1" 200 1 "-" "override-test"' > override.log
+          printf '%s\n' 'log-format CADDY' > override.conf
+          ./goaccess override.log -p override.conf --log-format=COMBINED -o ${output_dir}/override.json
+          jq -e '.general.valid_requests == 1' ${output_dir}/override.json
+
       - name: Run goaccess multi-thread JSON output
         run: |
           ./goaccess access.log --log-format=VCOMBINED -o ${output_dir}/report.json -j 2 -a --json-pretty-print

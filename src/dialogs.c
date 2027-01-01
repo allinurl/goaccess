@@ -564,8 +564,7 @@ set_formats (char *date_format, char *log_format, char *time_format) {
     conf.log_format = unescape_str (log_format);
   }
 
-  if (is_json_log_format (conf.log_format))
-    conf.is_json_log_format = 1;
+  conf.is_json_log_format = is_json_log_format (conf.log_format);
 
   set_spec_date_format ();
   return NULL;
