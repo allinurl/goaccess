@@ -1978,7 +1978,7 @@ get_uniq_visitor_key (GLogItem *logitem) {
  *
  * On a matching prefix, or absent prior file size, non-zero is returned.
  * On a different or unavailable prefix, 0 is returned. */
-static int
+int
 is_likely_same_log (GLog *glog, const GLastParse *lp) {
   const uint8_t *fingerprint = NULL;
 
@@ -1997,6 +1997,33 @@ is_likely_same_log (GLog *glog, const GLastParse *lp) {
     return memcmp (fingerprint, lp->fingerprint, SHA256_DIGEST_SIZE) == 0;
 
   return 0;
+}
+
+/* Hash the last bytes before the given position, to notice a rewritten log.
+ *
+ * On error, or if the position is never used, 0 is returned.
+ * On success, the hash is returned. */
+uint64_t
+hash_log_tail (GFileHandle *fh, uint64_t size) {
+  char buf[READ_BYTES];
+  uint8_t digest[SHA256_DIGEST_SIZE];
+  uint64_t hash = 0;
+  size_t len = MIN (size, READ_BYTES);
+
+#ifdef HAVE_ZLIB
+  /* compressed logs are not followed */
+  if (fh->is_gzipped)
+    return 0;
+#endif
+
+  if (!conf.restore || !size || gfile_seek (fh, size - len, SEEK_SET) != 0 ||
+      gfile_read (buf, len, 1, fh) != 1)
+    return 0;
+
+  sha256_digest (buf, len, digest);
+  memcpy (&hash, digest, sizeof (hash));
+
+  return hash;
 }
 
 /* Convert the date and time of a record into a timestamp.
@@ -2796,9 +2823,12 @@ set_initial_persisted_data (GLog *glog, GFileHandle *fh, const char *fn) {
 
 /* Store the position and fingerprint of the last parsed log. */
 static void
-persist_last_parse (GLog *glog) {
+persist_last_parse (GLog *glog, GFileHandle *fh) {
   if (glog->props.inode && glog->props.size) {
     glog->lp.line = glog->read;
+    glog->lp.length = glog->bytes;
+    /* An interrupted read leaves lines behind, so do not continue there. */
+    glog->lp.tail = conf.stop_processing ? 0 : hash_log_tail (fh, glog->bytes);
     ht_insert_last_parse (glog->props.inode, &glog->lp);
   }
   /* probably from a pipe */
@@ -2862,7 +2892,7 @@ read_log (GLog *glog, int dry_run) {
     return 1;
   }
 
-  persist_last_parse (glog);
+  persist_last_parse (glog, fh);
 
   /* close log file if not a pipe, which is read again when following it */
   if (!piping)

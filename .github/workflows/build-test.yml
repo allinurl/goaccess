@@ -171,6 +171,35 @@ jobs:
           ./goaccess jobs.log --log-format=COMBINED --db-path="$db" --restore --persist -j 2 -o "${output_dir}/jobs.json"
           jq -e '[.requests.data[] | [.data, .hits.count]] | sort == [["/new", 548], ["/old", 1500]]' "${output_dir}/jobs.json"
 
+      - name: Restore a rotated log across live batches
+        run: |
+          db="${output_dir}/rotation-db"
+          mkdir "$db"
+          line='192.0.2.1 - - [01/Jul/2013:06:20:38 -0500] "GET /old HTTP/1.1" 200 1 "-" "test"'
+          # One old request falls beyond the first 8192-line refresh.
+          for i in {1..8193}; do echo "$line"; done > active.log
+          echo "${line/old/prior}" > active.log.1
+          ./goaccess active.log active.log.1 --log-format=COMBINED --db-path="$db" --restore --persist \
+            --real-time-html --addr=127.0.0.1 --invalid-requests="$db/invalid.log" -o "${output_dir}/live.html" &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..100}; do test -s "${output_dir}/live.html" && break; sleep 0.1; done
+          test -s "${output_dir}/live.html"
+          # Rotate without a moment where either path is missing.
+          ln active.log old.log
+          touch new.log
+          mv old.log active.log.1
+          mv new.log active.log
+          # Wait for the reader to reach the new records after rotation.
+          printf '%s\n' "${line/old/new}" invalid >> active.log.1
+          for i in {1..100}; do test -s "$db/invalid.log" && break; sleep 0.1; done
+          test -s "$db/invalid.log"
+          kill "$pid"
+          wait "$pid"
+          trap - EXIT
+          ./goaccess active.log.1 --log-format=COMBINED --db-path="$db" --restore -o "${output_dir}/rotated.json"
+          jq -e '[.requests.data[] | [.data, .hits.count]] | sort == [["/new", 1], ["/old", 8193], ["/prior", 1]]' "${output_dir}/rotated.json"
+
       - name: Run anonymized IPv4-mapped hosts
         run: |
           printf '%s\n' \
