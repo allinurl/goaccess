@@ -79,6 +79,22 @@ base64_encode (const void *buf, size_t size) {
   return str;
 }
 
+/* Return the 6-bit value for a standard Base64 character, or -1 if invalid. */
+static int
+base64_value (unsigned char c) {
+  if (c >= 'A' && c <= 'Z')
+    return c - 'A';
+  if (c >= 'a' && c <= 'z')
+    return c - 'a' + 26;
+  if (c >= '0' && c <= '9')
+    return c - '0' + 52;
+  if (c == '+')
+    return 62;
+  if (c == '/')
+    return 63;
+  return -1;
+}
+
 /*
  * base64_decode
  *
@@ -87,7 +103,7 @@ base64_encode (const void *buf, size_t size) {
  * in *out_len. The caller is responsible for freeing the returned buffer.
  *
  * Returns NULL on error (for example, if the data's length is not a multiple
- * of 4).
+ * of 4, if it contains invalid characters, or if padding is misplaced).
  */
 char *
 base64_decode (const char *data, size_t *out_len) {
@@ -95,41 +111,15 @@ base64_decode (const char *data, size_t *out_len) {
   char *out = NULL;
   uint32_t triple = 0;
 
-  /* Create a lookup table for decoding.
-   * For valid Base64 characters 'A'-'Z', 'a'-'z', '0'-'9', '+', '/',
-   * we place their value; for '=' we simply return 0.
-   * All other characters are marked as 0x80 (an invalid marker).
-   */
-  static const unsigned char dtable[256] = {
-    ['A'] = 0,['B'] = 1,['C'] = 2,['D'] = 3,
-    ['E'] = 4,['F'] = 5,['G'] = 6,['H'] = 7,
-    ['I'] = 8,['J'] = 9,['K'] = 10,['L'] = 11,
-    ['M'] = 12,['N'] = 13,['O'] = 14,['P'] = 15,
-    ['Q'] = 16,['R'] = 17,['S'] = 18,['T'] = 19,
-    ['U'] = 20,['V'] = 21,['W'] = 22,['X'] = 23,
-    ['Y'] = 24,['Z'] = 25,
-    ['a'] = 26,['b'] = 27,['c'] = 28,['d'] = 29,
-    ['e'] = 30,['f'] = 31,['g'] = 32,['h'] = 33,
-    ['i'] = 34,['j'] = 35,['k'] = 36,['l'] = 37,
-    ['m'] = 38,['n'] = 39,['o'] = 40,['p'] = 41,
-    ['q'] = 42,['r'] = 43,['s'] = 44,['t'] = 45,
-    ['u'] = 46,['v'] = 47,['w'] = 48,['x'] = 49,
-    ['y'] = 50,['z'] = 51,
-    ['0'] = 52,['1'] = 53,['2'] = 54,['3'] = 55,
-    ['4'] = 56,['5'] = 57,['6'] = 58,['7'] = 59,
-    ['8'] = 60,['9'] = 61,
-    ['+'] = 62,['/'] = 63,
-    ['='] = 0,
-    /* All other values are implicitly 0 (or you can mark them as invalid
-       by setting them to 0x80 if you prefer stricter checking). */
-  };
+  if (!data)
+    return NULL;
 
   len = strlen (data);
   /* Validate length: Base64 encoded data must be a multiple of 4 */
   if (len % 4 != 0)
     return NULL;
 
-  /* Count padding characters at the end */
+  /* Count padding characters at the end (at most two in valid Base64) */
   if (len) {
     if (data[len - 1] == '=')
       pad++;
@@ -137,15 +127,21 @@ base64_decode (const char *data, size_t *out_len) {
       pad++;
   }
 
+  /* Reject invalid characters and '=' outside the trailing padding bytes. */
+  for (i = 0; i < len - pad; i++) {
+    if (base64_value ((unsigned char) data[i]) < 0)
+      return NULL;
+  }
+
   /* Calculate the length of the decoded data */
   decoded_len = (len / 4) * 3 - pad;
   out = (char *) xmalloc (decoded_len + 1); /* +1 for a null terminator if needed */
 
   for (i = 0, j = 0; i < len;) {
-    unsigned int sextet_a = data[i] == '=' ? 0 : dtable[(unsigned char) data[i]];
-    unsigned int sextet_b = data[i + 1] == '=' ? 0 : dtable[(unsigned char) data[i + 1]];
-    unsigned int sextet_c = data[i + 2] == '=' ? 0 : dtable[(unsigned char) data[i + 2]];
-    unsigned int sextet_d = data[i + 3] == '=' ? 0 : dtable[(unsigned char) data[i + 3]];
+    unsigned int sextet_a = i < len - pad ? (unsigned int) base64_value ((unsigned char) data[i]) : 0;
+    unsigned int sextet_b = i + 1 < len - pad ? (unsigned int) base64_value ((unsigned char) data[i + 1]) : 0;
+    unsigned int sextet_c = i + 2 < len - pad ? (unsigned int) base64_value ((unsigned char) data[i + 2]) : 0;
+    unsigned int sextet_d = i + 3 < len - pad ? (unsigned int) base64_value ((unsigned char) data[i + 3]) : 0;
     i += 4;
 
     triple = (sextet_a << 18) | (sextet_b << 12) | (sextet_c << 6) | sextet_d;
@@ -227,6 +223,10 @@ base64UrlDecode (const char *base64Url) {
 
   // Calculate the padding required (base64 length must be a multiple of 4)
   len = strlen (base64);
+  if (len % 4 == 1) {
+    free (base64);
+    return NULL;
+  }
   padding = (4 - (len % 4)) % 4;
   padded = xmalloc (len + padding + 1);
   if (!padded) {
