@@ -147,6 +147,13 @@ jobs:
           ./goaccess agents.log --log-format=COMBINED -a --db-path="$db" --restore -o "${output_dir}/restored.json"
           jq -e '.hosts.data[0].items == ["Firefox/120.0", "curl/8.0", "Wget/1.21"]' "${output_dir}/restored.json"
 
+      - name: Run separate date and time with a timezone
+        run: |
+          printf '192.0.2.10 - - [01/Jul/2013:%s:30:00 +0000] "GET / HTTP/1.1" 200 1 "-" "tz-test"\n' 00 23 > tz1.log
+          sed 's|01/Jul|04/Jul|' tz1.log > tz2.log
+          TZ=UTC ./goaccess tz1.log tz2.log --log-format=COMBINED --tz=America/Los_Angeles --date-spec=min -o ${output_dir}/tz.json
+          jq -e '[.visitors.data[].data] | sort == ["201306301730", "201307011630", "201307031730", "201307041630"]' ${output_dir}/tz.json
+
       - name: Run static output resolver
         run: |
           printf '%s\n' '127.0.0.1 - - [01/Jul/2013:06:20:38 -0500] "GET / HTTP/1.1" 200 1 "-" "resolver-test"' > resolver.log
