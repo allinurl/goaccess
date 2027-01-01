@@ -55,6 +55,11 @@
 
 #include "xmalloc.h"
 
+/* At least one job must read the log. Each additional job needs its own
+ * parsing thread and two buffers of log lines. */
+#define MIN_PARSE_JOBS 1
+#define MAX_PARSE_JOBS 12
+
 typedef struct GLogSourceIdentity_ {
   dev_t device;
   ino_t inode;
@@ -295,8 +300,8 @@ cmd_help (void)
   "  -d --with-output-resolver       - Enable IP resolver on HTML|JSON|CSV output.\n"
   "  -e --exclude-ip=<IP>            - Exclude one or multiple IPv4/6. Allows IP\n"
   "                                    ranges. e.g., 192.168.0.1-192.168.0.10\n"
-  "  -j --jobs=<1-6>                 - Thread count for parsing log. Defaults to 1.\n"
-  "                                    The use of 2-4 threads is recommended.\n"
+  "  -j --jobs=<%d-%d>                - Parsing threads. Defaults to 1.\n"
+  "                                    We recommend 2 to 4 for parallel parsing.\n"
   "  -H --http-protocol=<yes|no>     - Set/unset HTTP request protocol if found.\n"
   "  -M --http-method=<yes|no>       - Set/unset HTTP request method if found.\n"
   "  -o --output=<format|filename>   - Output to stdout or the specified file.\n"
@@ -395,7 +400,7 @@ cmd_help (void)
   "%s: %s\n"
   "GoAccess Copyright (C) 2009-2026 by Gerardo Orellana"
   "\n\n"
-  , INFO_HELP_EXAMPLES, INFO_MORE_INFO, GO_WEBSITE
+  , MIN_PARSE_JOBS, MAX_PARSE_JOBS, INFO_HELP_EXAMPLES, INFO_MORE_INFO, GO_WEBSITE
   );
   exit (EXIT_FAILURE);
 }
@@ -1251,6 +1256,7 @@ add_dash_filename (void) {
 void
 read_option_args (int argc, char **argv) {
   GLogSourceIdentity identities[MAX_FILENAMES] = { 0 };
+  uint64_t jobs = 0;
   int o, idx = 0;
 
 #ifdef HAVE_LIBGEOIP
@@ -1298,10 +1304,9 @@ read_option_args (int argc, char **argv) {
       conf.hl_header = 1;
       break;
     case 'j':
-      /* Recommended 4 threads, soft limit is 6, hard limit is 12. */
-      conf.jobs = atoi (optarg);
-      if (conf.jobs > 12)
-        FATAL ("The hard limit of --jobs is 12.");
+      if (str_to_uint64 (optarg, &jobs) || jobs < MIN_PARSE_JOBS || jobs > MAX_PARSE_JOBS)
+        FATAL ("Invalid --jobs value. Expected an integer from %d to %d.", MIN_PARSE_JOBS, MAX_PARSE_JOBS);
+      conf.jobs = (int) jobs;
       break;
     case 'q':
       conf.ignore_qstr = 1;

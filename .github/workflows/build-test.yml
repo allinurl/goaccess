@@ -99,6 +99,24 @@ jobs:
           ./goaccess access.log -p aligned.conf -o ${output_dir}/aligned.json
           jq -e '.general.valid_requests == 5' ${output_dir}/aligned.json
 
+      - name: Validate parsing job counts
+        run: |
+          for jobs in '' 0 -1 two 2x 13 4294967297 18446744073709551617; do
+            if ./goaccess access.log --no-global-config --log-format=VCOMBINED --jobs="$jobs" -o json > /dev/null 2>jobs.err; then
+              echo "Unexpectedly accepted --jobs=$jobs"
+              exit 1
+            fi
+            grep -F 'Invalid --jobs' jobs.err
+          done
+          printf 'log-format VCOMBINED\njobs     \n' > jobs.conf
+          if ./goaccess access.log -p jobs.conf -o json > /dev/null 2>jobs.err; then
+            echo "Unexpectedly accepted an empty jobs value"
+            exit 1
+          fi
+          grep -F 'Invalid --jobs' jobs.err
+          ./goaccess access.log --no-global-config --log-format=VCOMBINED -j 12 --chunk-size=32 -o json |
+            jq -e '.general.valid_requests == 5'
+
       - name: Run non-standard status codes
         run: |
           printf '1.2.3.4 - - [01/Jul/2013:06:20:38 -0500] "GET / HTTP/1.1" %s 1 "-" "status-test"\n' 460 463 464 527 529 530 > status.log
