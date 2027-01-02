@@ -146,11 +146,13 @@ escape_csv_output (FILE *fp, const char *s) {
   }
 }
 
-/* Output metrics.
+/* Output metrics, closing the row with the nesting depth of the item, 0 for a
+ * first-level one. The depth goes last so that every row has the same number
+ * of fields and the ones before it keep their position.
  *
  * On success, outputs item value. */
 static void
-print_csv_metric_block (FILE *fp, GMetrics *nmetrics) {
+print_csv_metric_block (FILE *fp, GMetrics *nmetrics, int depth) {
   /* basic metrics */
   fprintf (fp, "\"%" PRIu64 "\",", nmetrics->hits);
   fprintf (fp, "\"%4.2f%%\",", nmetrics->hits_perc);
@@ -183,7 +185,10 @@ print_csv_metric_block (FILE *fp, GMetrics *nmetrics) {
   /* data field */
   fprintf (fp, "\"");
   escape_csv_output (fp, nmetrics->data);
-  fprintf (fp, "\"\r\n");
+  fprintf (fp, "\",");
+
+  /* depth */
+  fprintf (fp, "\"%d\"\r\n", depth);
 }
 
 /* Output a sublist (double linked-list) items for a particular parent node.
@@ -207,10 +212,9 @@ print_csv_sub_items (FILE *fp, GSubList *sub_list, GModule module, int parent_id
     fprintf (fp, "\"%u\",", i); /* idx */
     fprintf (fp, "\"%d\",", parent_idx); /* parent idx */
     fprintf (fp, "\"%s\",", module_to_id (module));
-    fprintf (fp, "\"%d\",", depth); /* depth */
 
     /* output metrics */
-    print_csv_metric_block (fp, nmetrics);
+    print_csv_metric_block (fp, nmetrics, depth);
 
     /* recurse into nested sub-items */
     if (iter->sub_list != NULL)
@@ -236,7 +240,7 @@ print_csv_data (FILE *fp, GHolder *h, GPercTotals totals) {
     fprintf (fp, "\"%s\",", module_to_id (h->module));
 
     /* output metrics */
-    print_csv_metric_block (fp, nmetrics);
+    print_csv_metric_block (fp, nmetrics, 0);
 
     if (h->sub_items_size)
       print_csv_sub_items (fp, h->items[i].sub_list, h->module, i, totals, 1);
@@ -246,7 +250,8 @@ print_csv_data (FILE *fp, GHolder *h, GPercTotals totals) {
 }
 
 #pragma GCC diagnostic ignored "-Wformat-nonliteral"
-/* Output general statistics information. */
+/* Output general statistics information, leaving the last field, the depth,
+ * empty. */
 static void
 print_csv_summary (FILE *fp) {
   char now[DATE_TIME];
@@ -260,16 +265,16 @@ print_csv_summary (FILE *fp) {
   strftime (now, DATE_TIME, "%Y-%m-%d %H:%M:%S %z", &now_tm);
 
   /* generated date time */
-  fmt = "\"%d\",,\"%s\",,,,,,,,\"%s\",\"%s\"\r\n";
+  fmt = "\"%d\",,\"%s\",,,,,,,,\"%s\",\"%s\",\r\n";
   fprintf (fp, fmt, i++, GENER_ID, now, OVERALL_DATETIME);
 
   /* total requests */
-  fmt = "\"%d\",,\"%s\",,,,,,,,\"%" PRIu64 "\",\"%s\"\r\n";
+  fmt = "\"%d\",,\"%s\",,,,,,,,\"%" PRIu64 "\",\"%s\",\r\n";
   total = ht_get_processed ();
   fprintf (fp, fmt, i++, GENER_ID, total, OVERALL_REQ);
 
   /* valid requests */
-  fmt = "\"%d\",,\"%s\",,,,,,,,\"%" PRIu64 "\",\"%s\"\r\n";
+  fmt = "\"%d\",,\"%s\",,,,,,,,\"%" PRIu64 "\",\"%s\",\r\n";
   total = ht_sum_valid ();
   fprintf (fp, fmt, i++, GENER_ID, total, OVERALL_VALID);
 
@@ -278,12 +283,12 @@ print_csv_summary (FILE *fp) {
   fprintf (fp, fmt, i++, GENER_ID, total, OVERALL_FAILED);
 
   /* generated time */
-  fmt = "\"%d\",,\"%s\",,,,,,,,\"%u\",\"%s\"\r\n";
+  fmt = "\"%d\",,\"%s\",,,,,,,,\"%u\",\"%s\",\r\n";
   t = ht_get_processing_time ();
   fprintf (fp, fmt, i++, GENER_ID, t, OVERALL_GENTIME);
 
   /* visitors */
-  fmt = "\"%d\",,\"%s\",,,,,,,,\"%" PRIu64 "\",\"%s\"\r\n";
+  fmt = "\"%d\",,\"%s\",,,,,,,,\"%" PRIu64 "\",\"%s\",\r\n";
   total = ht_sum_uniq_visitors ();
   fprintf (fp, fmt, i++, GENER_ID, total, OVERALL_VISITORS);
 
@@ -323,7 +328,7 @@ print_csv_summary (FILE *fp) {
   source = get_log_source_str (0);
   fprintf (fp, "\"%d\",,\"%s\",,,,,,,,\"", i++, GENER_ID);
   escape_csv_output (fp, source);
-  fprintf (fp, "\",\"%s\"\r\n", OVERALL_LOG);
+  fprintf (fp, "\",\"%s\",\r\n", OVERALL_LOG);
   free (source);
 }
 

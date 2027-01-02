@@ -290,7 +290,8 @@ ACLOCAL_AMFLAGS = -I m4
 
 DEFS = -DLOCALEDIR=\"$(localedir)\" @DEFS@
 
-EXTRA_DIST = config.rpath tests/csv-log-path.sh
+EXTRA_DIST = config.rpath tests/csv-log-path.sh tests/csv-row-width.sh
 
 check-local: goaccess$(EXEEXT)
 	$(SHELL) "$(srcdir)/tests/csv-log-path.sh" "./goaccess$(EXEEXT)"
+	$(SHELL) "$(srcdir)/tests/csv-row-width.sh" "./goaccess$(EXEEXT)"
